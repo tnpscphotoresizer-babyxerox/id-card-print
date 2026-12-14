@@ -1,0 +1,5000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Xerox &amp; Online Services — ID Card Xerox Studio &amp; Baby Gifts</title>
+  <style>
+    /* =========================================================================
+       1. STRICT LIGHT THEME & ZERO-DEPENDENCY SYSTEM STYLES
+       ========================================================================= */
+    :root {
+      color-scheme: light only;
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --subtle: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-paper: 0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    /* =========================================================================
+       SMOOTH SITE-WIDE ANIMATIONS & MICRO-INTERACTIONS
+       ========================================================================= */
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDownIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.38); }
+      50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    @keyframes eqBar1 { 0%, 100% { height: 10px; } 50% { height: 24px; } }
+    @keyframes eqBar2 { 0%, 100% { height: 22px; } 50% { height: 9px; } }
+    @keyframes eqBar3 { 0%, 100% { height: 12px; } 50% { height: 20px; } }
+    @keyframes eqBar4 { 0%, 100% { height: 17px; } 50% { height: 7px; } }
+
+    .header { animation: fadeDownIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .preset-strip { animation: fadeUpIn 0.5s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .workspace .col:first-child { animation: fadeUpIn 0.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .workspace .col:last-child { animation: fadeUpIn 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       2. HEADER & PRESET BAR
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-icon {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .biz-strip {
+      background: linear-gradient(90deg, #eff6ff 0%, #faf5ff 50%, #fdf2f8 100%);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .biz-strip-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .biz-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .biz-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .biz-chip:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .biz-chip-wa {
+      color: #15803d;
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .biz-chip-ig {
+      color: #be185d;
+      border-color: #fbcfe8;
+      background: #fdf2f8;
+    }
+
+    .biz-chip-song {
+      color: #ffffff;
+      border-color: transparent;
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-strip {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preset-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+    }
+
+    .preset-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .preset-pill.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+    }
+
+    .preset-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .preset-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .preset-pill .dim-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .preset-pill.active .dim-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .custom-dim-bar {
+      max-width: 1400px;
+      margin: 8px auto 0;
+      padding: 0 16px;
+    }
+
+    .custom-dim-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .custom-dim-box label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-input {
+      width: 78px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    /* =========================================================================
+       3. MAIN RESPONSIVE WORKSPACE
+       ========================================================================= */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+      display: grid;
+      grid-template-columns: minmax(360px, 1.15fr) minmax(320px, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sticky-panel {
+        position: static !important;
+      }
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .sticky-panel {
+      position: sticky;
+      top: 70px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.10);
+    }
+
+    .card.active-target {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16), 0 8px 20px -6px rgba(37, 99, 235, 0.14);
+    }
+
+    .card.active-target {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14), var(--shadow);
+    }
+
+    .card-head {
+      padding: 10px 14px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    /* Multi-Card Pair Switcher Bar (Different IDs on Same A4 Sheet) */
+    .pair-switcher {
+      background: var(--panel);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pair-switcher-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pair-switcher-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pair-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pair-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pair-tab:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .pair-tab.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
+    }
+
+    .pair-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .pair-dot.partial { background: #f59e0b; }
+    .pair-dot.done { background: #22c55e; }
+    .pair-tab.active .pair-dot { border: 1.5px solid #ffffff; }
+
+    .pair-tab-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .pair-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Paste Target Status Banner */
+    .paste-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       4. BUTTONS & CONTROLS
+       ========================================================================= */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--subtle);
+      border-color: #94a3b8;
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 11.5px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+
+    .btn-slate {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-slate:hover:not(:disabled) {
+      background: #0f172a;
+      border-color: #0f172a;
+    }
+
+    .btn-print-big {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-print-big::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3.4s infinite;
+      pointer-events: none;
+    }
+
+    .print-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e3a8a;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .btn-amber:hover {
+      background: #fde68a;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =========================================================================
+       5. DROPZONE & INTERACTIVE CROPPER
+       ========================================================================= */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--subtle);
+      padding: 24px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.22);
+    }
+
+    .dropzone svg {
+      transition: transform 0.25s ease;
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone h3 {
+      margin: 6px 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .dropzone p {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .crop-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .crop-canvas {
+      display: block;
+      cursor: crosshair;
+    }
+
+    .crop-footer {
+      padding: 7px 12px;
+      background: var(--subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tap-banner {
+      padding: 6px 12px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #93c5fd;
+    }
+
+    /* =========================================================================
+       6. ENHANCEMENT & LAYOUT CONTROLS
+       ========================================================================= */
+    .seg-row {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .seg-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-cut { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+
+    @media (max-width: 560px) {
+      .seg-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn:hover { background: var(--subtle); }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .slider-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .slider-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .slider-head span { color: var(--primary); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       7. A4 LIVE PREVIEW & PRINT SHEET
+       ========================================================================= */
+    .a4-wrap {
+      background: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #a4-preview-canvas {
+      background: #ffffff;
+      box-shadow: var(--shadow-paper);
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+    }
+
+    #a4-preview-canvas.clickable {
+      cursor: pointer;
+    }
+
+    .fit-warning {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    #toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* =========================================================================
+       8. BABY GIFTS CUSTOMIZED SONG SHOWCASE & BUSINESS FOOTER
+       ========================================================================= */
+    .promo-section {
+      max-width: 1400px;
+      margin: 6px auto 28px;
+      padding: 0 16px;
+    }
+
+    .promo-wrapper {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 52%, #fdf2f8 100%);
+      border: 1px solid #e9d5ff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 32px -12px rgba(109, 40, 217, 0.14);
+      display: grid;
+      grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 0.95fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .promo-wrapper {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+
+    .biz-info-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .biz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .biz-info-pane h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .biz-info-pane p {
+      margin: 0;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .service-grid { grid-template-columns: 1fr; }
+    }
+
+    .service-tile {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .service-tile:hover {
+      transform: translateY(-3px);
+      border-color: #c4b5fd;
+      box-shadow: 0 10px 20px -10px rgba(109, 40, 217, 0.22);
+    }
+
+    .service-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      background: #f5f3ff;
+    }
+
+    .service-tile strong {
+      display: block;
+      font-size: 13px;
+      color: #0f172a;
+    }
+
+    .service-tile span {
+      display: block;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
+      border-color: var(--primary);
+    }
+
+    /* Vibrant Baby Gifts Custom Song Card (faithful to flyer design) */
+    .song-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      color: #ffffff;
+      background: radial-gradient(circle at 50% 0%, #3b1363 0%, #1c0c36 55%, #120824 100%);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 20px 40px -12px rgba(49, 16, 86, 0.45);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .song-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 48px -12px rgba(88, 28, 135, 0.52);
+    }
+
+    .song-icon-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ec4899 0%, #9333ea 55%, #6366f1 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      padding-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(217, 70, 239, 0.48);
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    .eq-bar {
+      width: 6px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+    .eq-bar:nth-child(1) { height: 22px; animation: eqBar1 1.1s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { height: 14px; animation: eqBar2 0.9s ease-in-out infinite; }
+    .eq-bar:nth-child(3) { height: 10px; animation: eqBar3 1.25s ease-in-out infinite; }
+    .eq-bar:nth-child(4) { height: 16px; animation: eqBar4 1.0s ease-in-out infinite; }
+
+    .song-heading {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .song-price-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.30), rgba(236, 72, 153, 0.24));
+      border: 1px solid rgba(216, 180, 254, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .song-price-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #f0abfc;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .song-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .song-price-now {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .song-price-old {
+      font-size: 15px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .song-details-box {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .song-details-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f472b6;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .song-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .song-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .song-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .occasion-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .occasion-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .occasion-pill:hover, .occasion-pill.active {
+      background: rgba(236, 72, 153, 0.32);
+      border-color: #f472b6;
+      transform: translateY(-2px);
+    }
+
+    .song-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .song-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .song-cta-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.38);
+      margin-bottom: 10px;
+    }
+
+    .song-cta-wa::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3.2s infinite;
+      pointer-events: none;
+    }
+
+    .song-cta-ig {
+      background: linear-gradient(90deg, #ec4899 0%, #f43f5e 50%, #f97316 100%);
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.34);
+    }
+
+    /* Clean Light Business Footer */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* EXACT 1:1 PHYSICAL PRINT RULES (DYNAMICALLY UPDATED FOR A4 / 4x6) */
+    #print-sheet-container { display: none; }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+      body > *:not(#print-sheet-container) {
+        display: none !important;
+      }
+      #print-sheet-container {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #ffffff !important;
+      }
+      #print-sheet-img {
+        display: block;
+        object-fit: contain;
+      }
+    }
+  </style>
+  <style id="dynamic-print-style">
+    @page { size: 210mm 297mm; margin: 0; }
+    @media print {
+      html, body, #print-sheet-container, #print-sheet-img {
+        width: 210mm !important;
+        height: 297mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="11.5" r="2"></circle>
+            <line x1="13" y1="10" x2="18" y2="10"></line>
+            <line x1="13" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>Baby Xerox &amp; Online Services</h1>
+          <p>Exact-Size ID Card &amp; Passport Print Studio • Baby Gifts Customized Songs</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sample-id" type="button" class="btn btn-soft">Sample Standard ID</button>
+        <button id="btn-sample-passport" type="button" class="btn btn-soft">Sample Passport 2-Page</button>
+        <button id="btn-swap-sides" type="button" class="btn">Swap Front ↔ Back</button>
+        <button id="btn-quick-print" type="button" class="btn btn-primary">Direct Print (A4)</button>
+      </div>
+    </div>
+
+    <!-- BUSINESS CONTACT & BABY GIFTS QUICK BAR -->
+    <div class="biz-strip">
+      <div class="biz-strip-inner">
+        <span style="font-weight:700; color:#334155;">
+          Welcome to <strong style="color:#1e3a8a;">Baby Xerox &amp; Online Services</strong> — Send ID photos on WhatsApp for quick print!
+        </span>
+        <div class="biz-links">
+          <a href="https://wa.me/919585351755?text=Hi%20Baby%20Xerox%20%26%20Online%20Services!%20I%20need%20ID%20Card%20Xerox%20%2F%20Print%20service." target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
+            💬 WhatsApp: 9585351755
+          </a>
+          <button id="btn-copy-wa" type="button" class="biz-chip" title="Copy WhatsApp Number">
+            📋 Copy No.
+          </button>
+          <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-ig">
+            📸 @babygifts_2021
+          </a>
+          <a href="#custom-song-section" class="biz-chip biz-chip-song">
+            🎵 Custom Song ₹499/-
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1-CLICK INDIAN ID PRESET BAR -->
+  <section class="preset-strip" aria-label="Card Size Presets">
+    <div class="preset-inner">
+      <button type="button" class="preset-pill active" data-preset="standard">
+        Standard ID <span class="dim-tag">85.6×54 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="id-4x6">
+        ID Card (4×6 Photo) <span class="dim-tag">4×6 in</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="long-aadhaar">
+        Long Aadhaar <span class="dim-tag">85×210 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="vertical-voter">
+        Vertical Voter ID <span class="dim-tag">58×85 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="passport-open">
+        Passport (Open 2-Page) <span class="dim-tag">176×125 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="passport-single">
+        Passport (Single Page) <span class="dim-tag">125×88 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="custom">
+        Custom Size <span class="dim-tag" id="custom-tag">Edit mm</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CUSTOM SIZE BAR (Visible when Custom Size is active) -->
+  <div id="custom-dim-bar" class="custom-dim-bar hidden">
+    <div class="custom-dim-box">
+      <label>Width (mm): <input id="input-w" type="number" class="num-input" min="25" max="206" step="0.1" value="85.6" /></label>
+      <label>Height (mm): <input id="input-h" type="number" class="num-input" min="25" max="290" step="0.1" value="54" /></label>
+      <button id="btn-swap-wh" type="button" class="btn btn-sm">Swap W ↔ H</button>
+    </div>
+  </div>
+
+  <!-- MAIN TWO-COLUMN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: FRONT CARD, BACK CARD & ENHANCEMENTS -->
+    <div class="col">
+
+      <!-- Multi-Card Pair Switcher (Upload Different Cards per Sheet: Aadhaar, PAN, License, etc.) -->
+      <div id="pair-switcher" class="pair-switcher">
+        <div class="pair-switcher-head">
+          <span class="pair-switcher-title">
+            🪪 Cards on This Sheet: <span id="pair-hint" style="font-weight:600; color:#475569;">Edit each card separately (Aadhaar, PAN, License...)</span>
+          </span>
+          <div class="pair-actions">
+            <button id="btn-add-pair" type="button" class="btn btn-sm btn-soft">+ Add Another Card</button>
+            <button id="btn-copy-pair1" type="button" class="btn btn-sm hidden" title="Duplicate Card 1 to all pairs on this sheet">Copy Card 1 to All</button>
+          </div>
+        </div>
+        <div id="pair-tabs" class="pair-tabs" role="tablist" aria-label="Select Card Pair on Sheet"></div>
+      </div>
+
+      <!-- Ctrl+V Paste Status Banner -->
+      <div class="paste-banner">
+        <span>WhatsApp Web Quick Paste (<span class="kbd">Ctrl + V</span>): <strong id="paste-target-label">Front Side</strong></span>
+        <span style="font-size:11.5px; color:#3b82f6;">Click either card below to switch paste target</span>
+      </div>
+
+      <!-- CARD 1: FRONT SIDE -->
+      <section id="card-front" class="card active-target" data-side="front">
+        <div class="card-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 id="title-front" class="card-title">1. Front Side</h2>
+            <button id="orient-front" type="button" class="btn btn-sm btn-amber hidden" data-action="rot-right" data-side="front">Sideways? Rotate 90°</button>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm btn-primary" data-action="auto-edges" data-side="front">Auto Edges</button>
+            <button id="nextfit-front" type="button" class="btn btn-sm btn-soft hidden" data-action="next-fit" data-side="front">Next Fit (1/3)</button>
+            <button id="tap4-front" type="button" class="btn btn-sm" data-action="tap4" data-side="front">Tap 4 Corners</button>
+            <button type="button" class="btn btn-sm" data-action="rot-left" data-side="front" title="Rotate 90° Left">↺ 90°</button>
+            <button type="button" class="btn btn-sm" data-action="rot-right" data-side="front" title="Rotate 90° Right">↻ 90°</button>
+            <button type="button" class="btn btn-sm" data-action="reset-box" data-side="front">Reset Box</button>
+            <button type="button" class="btn btn-sm" data-action="browse" data-side="front">Replace</button>
+            <button type="button" class="btn btn-sm btn-danger" data-action="clear" data-side="front">Clear</button>
+          </div>
+        </div>
+
+        <div id="tap-banner-front" class="tap-banner hidden">Tap Corner 1 (Top-Left) on the photo...</div>
+
+        <div id="upload-front" class="card-body">
+          <div id="dropzone-front" class="dropzone" data-side="front">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h3 id="drop-title-front">Upload Front Side Photo</h3>
+            <p>Click to browse, Drag &amp; Drop, or press <span class="kbd">Ctrl + V</span></p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="browse" data-side="front">Choose Photo</button>
+            <input id="file-front" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div id="cropper-front" class="hidden">
+          <div id="stage-front" class="crop-stage">
+            <canvas id="canvas-front" class="crop-canvas"></canvas>
+          </div>
+          <div class="crop-footer">
+            <span>Drag corners (<strong>1-TL</strong>–<strong>4-BL</strong>), white edge bars, or inside box to move.</span>
+            <span id="status-front" style="font-weight:700; color:#2563eb;"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 2: BACK SIDE -->
+      <section id="card-back" class="card" data-side="back">
+        <div class="card-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 id="title-back" class="card-title">2. Back Side</h2>
+            <button id="orient-back" type="button" class="btn btn-sm btn-amber hidden" data-action="rot-right" data-side="back">Sideways? Rotate 90°</button>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm btn-primary" data-action="auto-edges" data-side="back">Auto Edges</button>
+            <button id="nextfit-back" type="button" class="btn btn-sm btn-soft hidden" data-action="next-fit" data-side="back">Next Fit (1/3)</button>
+            <button id="tap4-back" type="button" class="btn btn-sm" data-action="tap4" data-side="back">Tap 4 Corners</button>
+            <button type="button" class="btn btn-sm" data-action="rot-left" data-side="back" title="Rotate 90° Left">↺ 90°</button>
+            <button type="button" class="btn btn-sm" data-action="rot-right" data-side="back" title="Rotate 90° Right">↻ 90°</button>
+            <button type="button" class="btn btn-sm" data-action="reset-box" data-side="back">Reset Box</button>
+            <button type="button" class="btn btn-sm" data-action="browse" data-side="back">Replace</button>
+            <button type="button" class="btn btn-sm btn-danger" data-action="clear" data-side="back">Clear</button>
+          </div>
+        </div>
+
+        <div id="tap-banner-back" class="tap-banner hidden">Tap Corner 1 (Top-Left) on the photo...</div>
+
+        <div id="upload-back" class="card-body">
+          <div id="dropzone-back" class="dropzone" data-side="back">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h3 id="drop-title-back">Upload Back Side Photo</h3>
+            <p>Click to browse, Drag &amp; Drop, or click here &amp; press <span class="kbd">Ctrl + V</span></p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="browse" data-side="back">Choose Photo</button>
+            <input id="file-back" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div id="cropper-back" class="hidden">
+          <div id="stage-back" class="crop-stage">
+            <canvas id="canvas-back" class="crop-canvas"></canvas>
+          </div>
+          <div class="crop-footer">
+            <span>Drag corners (<strong>1-TL</strong>–<strong>4-BL</strong>), white edge bars, or inside box to move.</span>
+            <span id="status-back" style="font-weight:700; color:#2563eb;"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENHANCEMENT & SCAN CONTROLS -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Enhancement &amp; Scan Controls</h2>
+          <button id="btn-reset-filters" type="button" class="btn btn-sm">Reset Filters</button>
+        </div>
+        <div class="card-body">
+          <div class="seg-row seg-4">
+            <button type="button" class="seg-btn active" data-filter="original">Original Color</button>
+            <button type="button" class="seg-btn" data-filter="magic">Magic Scan</button>
+            <button type="button" class="seg-btn" data-filter="bw">Crisp B&amp;W Xerox</button>
+            <button type="button" class="seg-btn" data-filter="grayscale">Clean Grayscale</button>
+          </div>
+          <div class="slider-grid">
+            <div>
+              <div class="slider-head"><label for="sl-bright">Brightness</label><span id="val-bright">0</span></div>
+              <input id="sl-bright" type="range" min="-50" max="50" value="0" />
+            </div>
+            <div>
+              <div class="slider-head"><label for="sl-contrast">Contrast</label><span id="val-contrast">0</span></div>
+              <input id="sl-contrast" type="range" min="-50" max="50" value="0" />
+            </div>
+            <div>
+              <div class="slider-head"><label for="sl-sharp">Sharpness</label><span id="val-sharp">15</span></div>
+              <input id="sl-sharp" type="range" min="0" max="100" value="15" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN (STICKY): LIVE SHEET PREVIEW & PRINT PANEL -->
+    <div class="col sticky-panel">
+      <section class="card">
+        <div class="card-head">
+          <h2 id="preview-title" class="card-title">Live A4 Sheet Preview (210 × 297 mm)</h2>
+          <span id="preview-badge" style="font-size:11.5px; font-weight:700; color:#2563eb;">85.6 × 54 mm</span>
+        </div>
+
+        <div class="card-body">
+          <div class="a4-wrap">
+            <canvas id="a4-preview-canvas" width="460" height="650"></canvas>
+          </div>
+
+          <div id="fit-warning" class="fit-warning hidden">
+            Warning: Selected card dimensions or spacing exceed A4 (210 × 297 mm). Reduce size, copies, or margin.
+          </div>
+
+          <!-- Primary Export & Direct Print Action Bar -->
+          <div style="margin-top:12px;">
+            <button id="btn-print-main" type="button" class="btn btn-primary btn-print-big">
+              Direct Print (A4 1:1)
+            </button>
+            <div class="dl-grid">
+              <button id="btn-dl-jpg" type="button" class="btn btn-green">Download JPG (300 DPI)</button>
+              <button id="btn-dl-pdf" type="button" class="btn btn-slate">Download PDF (A4 300 DPI)</button>
+            </div>
+            <div id="print-tip-box" class="print-tip">
+              Print Tip: Print dialog-la <strong>Paper Size: A4</strong>, <strong>Margins: None</strong>, <strong>Scale: 100% (Actual Size)</strong> set pannunga.
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border-light); margin:14px 0;" />
+
+          <!-- Sheet Layout Controls -->
+          <span class="field-label">Arrangement</span>
+          <div class="seg-row seg-2">
+            <button id="btn-arr-side" type="button" class="seg-btn active">Side-by-Side</button>
+            <button id="btn-arr-top" type="button" class="seg-btn">Top &amp; Bottom (Stacked)</button>
+          </div>
+
+          <div class="slider-grid-2">
+            <div>
+              <label class="field-label" for="sel-copies">Cards (Pairs) per Sheet</label>
+              <select id="sel-copies" class="select-box">
+                <option value="1" selected>1 Pair (1 Card — Front &amp; Back)</option>
+                <option value="2">2 Pairs (2 Different Cards)</option>
+                <option value="3">3 Pairs (3 Different Cards)</option>
+                <option value="4">4 Pairs (4 Different Cards)</option>
+              </select>
+            </div>
+            <div>
+              <div class="slider-head"><label for="sl-top">Top Margin (mm)</label><span id="val-top">12 mm</span></div>
+              <input id="sl-top" type="range" min="4" max="60" value="12" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <div class="slider-head"><label for="sl-gap">Card Gap (mm)</label><span id="val-gap">8 mm</span></div>
+            <input id="sl-gap" type="range" min="2" max="30" value="8" />
+          </div>
+
+          <span class="field-label">Cut Guide</span>
+          <div class="seg-row seg-cut" style="margin-bottom:0;">
+            <button type="button" class="seg-btn active" data-cut="border">Thin Border</button>
+            <button type="button" class="seg-btn" data-cut="offset">Offset Frame</button>
+            <button type="button" class="seg-btn" data-cut="dashed">Dashed Cut</button>
+            <button type="button" class="seg-btn" data-cut="crop">Crop Marks</button>
+            <button type="button" class="seg-btn" data-cut="none">None</button>
+          </div>
+
+          <div id="offset-slider-wrap" class="hidden" style="margin-top:10px;">
+            <div class="slider-head"><label for="sl-offset">Outer Line Space from Card (mm)</label><span id="val-offset">2.0 mm</span></div>
+            <input id="sl-offset" type="range" min="1" max="5" step="0.5" value="2" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- BABY GIFTS CUSTOMIZED SONG SHOWCASE & BUSINESS SERVICES -->
+  <section id="custom-song-section" class="promo-section reveal" aria-label="Baby Gifts Customized Song & Business Details">
+    <div class="promo-wrapper">
+
+      <!-- Left Column: Business Details & Services -->
+      <div class="biz-info-pane">
+        <span class="biz-badge">✨ Baby Xerox &amp; Online Services • Baby Gifts</span>
+        <h2>All Xerox, Online Services &amp; Personalized Gift Songs in One Place!</h2>
+        <p>
+          Fast, crisp exact-size ID card prints, passport spreads, 4×6 laminated photo cards, online e-services, and heartfelt
+          <strong>Customized Songs by Baby Gifts</strong> crafted specially for your loved ones.
+        </p>
+
+        <div class="service-grid">
+          <div class="service-tile">
+            <div class="service-ico">🪪</div>
+            <div>
+              <strong>ID Card &amp; Passport Print</strong>
+              <span>Aadhaar, PAN, Voter ID, License &amp; 2-Page Passport exact size</span>
+            </div>
+          </div>
+          <div class="service-tile">
+            <div class="service-ico">🖼️</div>
+            <div>
+              <strong>4×6 Photo Sheet &amp; Lamination</strong>
+              <span>Clean outer cut border ready for crisp photo-paper prints</span>
+            </div>
+          </div>
+          <div class="service-tile">
+            <div class="service-ico">💻</div>
+            <div>
+              <strong>Online Services</strong>
+              <span>Fast digital document editing, scanning &amp; WhatsApp print support</span>
+            </div>
+          </div>
+          <div class="service-tile">
+            <div class="service-ico">🎁</div>
+            <div>
+              <strong>Baby Gifts Custom Songs</strong>
+              <span>Unique custom-lyrics songs for every special celebration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cards">
+          <a href="https://wa.me/919585351755" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <span style="color:#16a34a;">💬</span> WhatsApp: 9585351755
+          </a>
+          <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <span style="color:#db2777;">📸</span> Instagram: @babygifts_2021
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Customized Song Package Card (Matching Flyer) -->
+      <div class="song-card">
+        <div class="song-icon-box" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+
+        <h3 class="song-heading">✨ Turn your beautiful story into a song with Baby Gifts.</h3>
+
+        <div class="song-price-box">
+          <div class="song-price-label">Customized Song Package</div>
+          <div class="song-price-row">
+            <span class="song-price-now">Rs. 499/-</span>
+            <span class="song-price-old">Rs. 999/-</span>
+          </div>
+        </div>
+
+        <div class="song-details-box">
+          <div class="song-details-title">🎵 SONG DETAILS:</div>
+          <ul class="song-list">
+            <li><span class="song-check">✓</span><span><strong>Price:</strong> Rs. 499/- Only</span></li>
+            <li><span class="song-check">✓</span><span><strong>Duration:</strong> Up to 5 minutes</span></li>
+            <li><span class="song-check">✓</span><span><strong>Vocals:</strong> Male &amp; Female voices available</span></li>
+            <li><span class="song-check">✓</span><span>High-quality audio &amp; custom lyrics</span></li>
+          </ul>
+        </div>
+
+        <div class="occasion-row" role="group" aria-label="Select Song Occasion">
+          <button type="button" class="occasion-pill active" data-occasion="Birthday">🎂 Birthday</button>
+          <button type="button" class="occasion-pill" data-occasion="Wedding">💍 Wedding</button>
+          <button type="button" class="occasion-pill" data-occasion="Anniversary">💗 Anniversary</button>
+          <button type="button" class="occasion-pill" data-occasion="Baby Shower">👶 Baby Shower</button>
+        </div>
+
+        <a id="btn-order-song-wa" href="https://wa.me/919585351755?text=Hi%20Baby%20Gifts!%20I%20would%20like%20to%20order%20a%20Customized%20Birthday%20Song%20(Rs.%20499%2F-)." target="_blank" rel="noopener noreferrer" class="song-cta song-cta-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 13.97c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.41z"/>
+          </svg>
+          <span id="song-wa-label">Order Custom Song on WhatsApp</span>
+        </a>
+
+        <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="song-cta song-cta-ig">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Listen Samples on @babygifts_2021
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLEAN LIGHT BUSINESS FOOTER -->
+  <footer class="site-footer reveal">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-brand">Baby Xerox &amp; Online Services</span> • Fast ID Card Xerox, Passport Print &amp; Baby Gifts Custom Songs
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/919585351755" target="_blank" rel="noopener noreferrer">WhatsApp: 9585351755</a>
+        <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer">Instagram: @babygifts_2021</a>
+        <a href="#custom-song-section">Custom Song Package (₹499/-)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast">Ready</div>
+
+  <!-- Dedicated Print-Only Container -->
+  <div id="print-sheet-container">
+    <img id="print-sheet-img" alt="Exact-Size 300 DPI A4 Print Sheet" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, INDIAN ID / PASSPORT / 4x6 PRESETS & APPLICATION STATE
+      // =========================================================================
+      const PRINT_MM_PX = 300 / 25.4; // Exact 300 DPI pixels per millimeter
+      const PREV_MM_PX = 4.2;         // Crisp, responsive preview warp resolution
+      const HANDLE_COLORS = ['#ef4444', '#2563eb', '#16a34a', '#d97706'];
+      const HANDLE_LABELS = ['1-TL', '2-TR', '3-BR', '4-BL'];
+      const TAP_NAMES = ['1 (Top-Left)', '2 (Top-Right)', '3 (Bottom-Right)', '4 (Bottom-Left)'];
+      const PAIR_HINTS = ['Aadhaar', 'PAN', 'License', 'Voter ID'];
+      const MAX_PAIR_SLOTS = 4;
+
+      const PRESETS = {
+        standard: {
+          name: 'Standard ID (Aadhaar / PAN / DL / Voter)',
+          slug: 'A4-Standard-ID',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 85.6,
+          h: 54,
+          layout: 'side-by-side',
+          cut: 'border',
+          cutOffset: 2.0,
+          topMargin: 12,
+          gap: 8,
+          copies: 1,
+          frontTitle: '1. Front Side',
+          backTitle: '2. Back Side',
+          frontPh: 'FRONT SIDE',
+          backPh: 'BACK SIDE'
+        },
+        'id-4x6': {
+          name: 'ID Card (4×6 Photo Sheet)',
+          slug: '4x6-Photo-ID',
+          paperName: '4×6',
+          paperLabel: '4×6 Photo Sheet (101.6 × 152.4 mm)',
+          printTipPaper: '4×6 inch (10×15 cm)',
+          paperW: 101.6,
+          paperH: 152.4,
+          cssW: '4in',
+          cssH: '6in',
+          w: 85.6,
+          h: 54,
+          layout: 'top-bottom',
+          cut: 'offset',
+          cutOffset: 2.0,
+          topMargin: 15,
+          gap: 14,
+          copies: 1,
+          frontTitle: '1. Front Side (Top)',
+          backTitle: '2. Back Side (Bottom)',
+          frontPh: 'FRONT SIDE',
+          backPh: 'BACK SIDE'
+        },
+        'long-aadhaar': {
+          name: 'Long Aadhaar Card',
+          slug: 'A4-Long-Aadhaar',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 85,
+          h: 210,
+          layout: 'side-by-side',
+          cut: 'border',
+          cutOffset: 2.0,
+          topMargin: 20,
+          gap: 10,
+          copies: 1,
+          frontTitle: '1. Front Side',
+          backTitle: '2. Back Side',
+          frontPh: 'LONG FRONT',
+          backPh: 'LONG BACK'
+        },
+        'vertical-voter': {
+          name: 'Vertical Voter ID (Old Model)',
+          slug: 'A4-Vertical-Voter',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 58,
+          h: 85,
+          layout: 'side-by-side',
+          cut: 'border',
+          cutOffset: 2.0,
+          topMargin: 15,
+          gap: 10,
+          copies: 1,
+          frontTitle: '1. Front Side',
+          backTitle: '2. Back Side',
+          frontPh: 'VOTER FRONT',
+          backPh: 'VOTER BACK'
+        },
+        'passport-open': {
+          name: 'Passport (Open 2-Page Spread)',
+          slug: 'A4-Passport-2Page',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 176,
+          h: 125,
+          layout: 'top-bottom',
+          cut: 'none',
+          cutOffset: 2.0,
+          topMargin: 14,
+          gap: 14,
+          copies: 1,
+          frontTitle: '1. Front Open Spread (Photo / Bio)',
+          backTitle: '2. Back Open Spread (Address)',
+          frontPh: 'PASSPORT FRONT SPREAD',
+          backPh: 'PASSPORT BACK SPREAD'
+        },
+        'passport-single': {
+          name: 'Passport (Single Page)',
+          slug: 'A4-Passport-Single',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 125,
+          h: 88,
+          layout: 'top-bottom',
+          cut: 'border',
+          cutOffset: 2.0,
+          topMargin: 16,
+          gap: 12,
+          copies: 1,
+          frontTitle: '1. Front Bio Page (Top)',
+          backTitle: '2. Back Address Page (Bottom)',
+          frontPh: 'PASSPORT BIO',
+          backPh: 'PASSPORT ADDRESS'
+        },
+        custom: {
+          name: 'Custom Card Size',
+          slug: 'A4-Custom-ID',
+          paperName: 'A4',
+          paperLabel: 'A4 Sheet (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 85.6,
+          h: 54,
+          layout: 'side-by-side',
+          cut: 'border',
+          cutOffset: 2.0,
+          topMargin: 12,
+          gap: 8,
+          copies: 1,
+          frontTitle: '1. Front Side',
+          backTitle: '2. Back Side',
+          frontPh: 'FRONT SIDE',
+          backPh: 'BACK SIDE'
+        }
+      };
+
+      function createSide() {
+        return {
+          srcCanvas: null,
+          corners: null,
+          candidates: [],
+          candIdx: 0,
+          previewWarped: null,
+          previewEnhanced: null,
+          cropRect: { x: 0, y: 0, w: 1, h: 1 },
+          dragType: null,
+          dragIdx: -1,
+          dragLast: null,
+          tapMode: false,
+          tapPts: []
+        };
+      }
+
+      const state = {
+        preset: 'standard',
+        paperW: 210,
+        paperH: 297,
+        cardW: 85.6,
+        cardH: 54,
+        layout: 'side-by-side',
+        copies: 1,
+        activePair: 0,
+        topMargin: 12,
+        gap: 8,
+        cut: 'border',
+        cutOffset: 2.0,
+        pasteTarget: 'front',
+        enhance: { filter: 'original', brightness: 0, contrast: 0, sharpness: 15 },
+        pairs: Array.from({ length: MAX_PAIR_SLOTS }, () => ({
+          front: createSide(),
+          back: createSide()
+        }))
+      };
+
+      // Active pair helpers so all cropper/edit operations cleanly target the selected card pair
+      function currentPair() {
+        return state.pairs[state.activePair];
+      }
+
+      function getSide(sideKey, pairIdx = state.activePair) {
+        return state.pairs[pairIdx][sideKey];
+      }
+
+      // Clickable bounding boxes recorded during live A4 preview rendering
+      let previewSlotRects = [];
+
+      // =========================================================================
+      // 2. DOM REFERENCES & TOAST NOTIFICATION HELPER
+      // =========================================================================
+      function makeSideDom(sideKey) {
+        const canvas = document.getElementById(`canvas-${sideKey}`);
+        return {
+          card: document.getElementById(`card-${sideKey}`),
+          title: document.getElementById(`title-${sideKey}`),
+          orient: document.getElementById(`orient-${sideKey}`),
+          nextfit: document.getElementById(`nextfit-${sideKey}`),
+          tap4: document.getElementById(`tap4-${sideKey}`),
+          tapBanner: document.getElementById(`tap-banner-${sideKey}`),
+          upload: document.getElementById(`upload-${sideKey}`),
+          dropzone: document.getElementById(`dropzone-${sideKey}`),
+          dropTitle: document.getElementById(`drop-title-${sideKey}`),
+          file: document.getElementById(`file-${sideKey}`),
+          cropper: document.getElementById(`cropper-${sideKey}`),
+          stage: document.getElementById(`stage-${sideKey}`),
+          canvas,
+          ctx: canvas.getContext('2d'),
+          status: document.getElementById(`status-${sideKey}`)
+        };
+      }
+
+      const dom = {
+        front: makeSideDom('front'),
+        back: makeSideDom('back')
+      };
+
+      const elDynPrintStyle = document.getElementById('dynamic-print-style');
+      const elCustomBar = document.getElementById('custom-dim-bar');
+      const elCustomTag = document.getElementById('custom-tag');
+      const elInputW = document.getElementById('input-w');
+      const elInputH = document.getElementById('input-h');
+      const elPairSwitcher = document.getElementById('pair-switcher');
+      const elPairTabs = document.getElementById('pair-tabs');
+      const elPairHint = document.getElementById('pair-hint');
+      const elBtnAddPair = document.getElementById('btn-add-pair');
+      const elBtnCopyPair1 = document.getElementById('btn-copy-pair1');
+      const elPasteLabel = document.getElementById('paste-target-label');
+      const elA4Prev = document.getElementById('a4-preview-canvas');
+      const elFitWarn = document.getElementById('fit-warning');
+      const elPrevTitle = document.getElementById('preview-title');
+      const elPrevBadge = document.getElementById('preview-badge');
+      const elSelCopies = document.getElementById('sel-copies');
+      const elSlTop = document.getElementById('sl-top');
+      const elValTop = document.getElementById('val-top');
+      const elSlGap = document.getElementById('sl-gap');
+      const elValGap = document.getElementById('val-gap');
+      const elOffsetWrap = document.getElementById('offset-slider-wrap');
+      const elSlOffset = document.getElementById('sl-offset');
+      const elValOffset = document.getElementById('val-offset');
+      const elSlBright = document.getElementById('sl-bright');
+      const elValBright = document.getElementById('val-bright');
+      const elSlContrast = document.getElementById('sl-contrast');
+      const elValContrast = document.getElementById('val-contrast');
+      const elSlSharp = document.getElementById('sl-sharp');
+      const elValSharp = document.getElementById('val-sharp');
+      const elBtnQuickPrint = document.getElementById('btn-quick-print');
+      const elBtnPrintMain = document.getElementById('btn-print-main');
+      const elBtnDlJpg = document.getElementById('btn-dl-jpg');
+      const elBtnDlPdf = document.getElementById('btn-dl-pdf');
+      const elPrintTip = document.getElementById('print-tip-box');
+      const elToast = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 2600);
+      }
+
+      // =========================================================================
+      // 3. ROBUST MULTI-STRATEGY PERSPECTIVE DOCUMENT EDGE DETECTION ENGINE
+      // =========================================================================
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
+      }
+
+      function orderQuad(pts) {
+        if (!pts || pts.length !== 4) return pts;
+        const cx = (pts[0].x + pts[1].x + pts[2].x + pts[3].x) * 0.25;
+        const cy = (pts[0].y + pts[1].y + pts[2].y + pts[3].y) * 0.25;
+        // Sort clockwise around centroid (screen coords: Y increases downward)
+        const sorted = pts.map(p => ({ x: p.x, y: p.y }))
+          .sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+        // Rotate array so top-left (minimum x + y) is index 0
+        let tlIdx = 0, minSum = Infinity;
+        for (let i = 0; i < 4; i++) {
+          const s = sorted[i].x + sorted[i].y;
+          if (s < minSum) { minSum = s; tlIdx = i; }
+        }
+        return [
+          sorted[tlIdx],
+          sorted[(tlIdx + 1) % 4],
+          sorted[(tlIdx + 2) % 4],
+          sorted[(tlIdx + 3) % 4]
+        ];
+      }
+
+      function smartInsetQuad(w, h) {
+        const targetRatio = state.cardW / state.cardH;
+        const imgRatio = w / h;
+        let qw, qh;
+        if (imgRatio > targetRatio) {
+          qh = h * 0.84;
+          qw = Math.min(w * 0.88, qh * targetRatio);
+        } else {
+          qw = w * 0.84;
+          qh = Math.min(h * 0.88, qw / targetRatio);
+        }
+        const cx = w / 2, cy = h / 2;
+        return [
+          { x: cx - qw / 2, y: cy - qh / 2 },
+          { x: cx + qw / 2, y: cy - qh / 2 },
+          { x: cx + qw / 2, y: cy + qh / 2 },
+          { x: cx - qw / 2, y: cy + qh / 2 }
+        ];
+      }
+
+      function fullFrameQuad(w, h) {
+        const mx = w * 0.015, my = h * 0.015;
+        return [
+          { x: mx, y: my },
+          { x: w - mx, y: my },
+          { x: w - mx, y: h - my },
+          { x: mx, y: h - my }
+        ];
+      }
+
+      function quadArea(q) {
+        let a = 0;
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4;
+          a += q[i].x * q[j].y - q[j].x * q[i].y;
+        }
+        return Math.abs(a) * 0.5;
+      }
+
+      function isValidQuad(q, w, h) {
+        if (!q || q.length !== 4) return false;
+        for (let i = 0; i < 4; i++) {
+          if (!isFinite(q[i].x) || !isFinite(q[i].y)) return false;
+        }
+        const area = quadArea(q);
+        const imgArea = w * h;
+        if (area < imgArea * 0.08 || area > imgArea * 0.992) return false;
+
+        // Must be strictly convex with reasonable interior angles (48°..132°)
+        let sign = 0;
+        for (let i = 0; i < 4; i++) {
+          const p0 = q[(i + 3) % 4], p1 = q[i], p2 = q[(i + 1) % 4];
+          const v1x = p0.x - p1.x, v1y = p0.y - p1.y;
+          const v2x = p2.x - p1.x, v2y = p2.y - p1.y;
+          const len1 = Math.hypot(v1x, v1y);
+          const len2 = Math.hypot(v2x, v2y);
+          if (len1 < Math.min(w, h) * 0.1 || len2 < Math.min(w, h) * 0.1) return false;
+          const cross = v1x * v2y - v1y * v2x;
+          if (Math.abs(cross) < 1e-2) return false;
+          const s = cross > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (sign !== s) return false;
+          const cosAng = (v1x * v2x + v1y * v2y) / (len1 * len2);
+          if (Math.abs(cosAng) > 0.67) return false; // reject angles sharper than ~48°
+        }
+        return true;
+      }
+
+      function lineIntersection(p1, p2, p3, p4) {
+        const d = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
+        if (Math.abs(d) < 1e-5) return null;
+        const a = p1.x * p2.y - p1.y * p2.x;
+        const b = p3.x * p4.y - p3.y * p4.x;
+        const x = (a * (p3.x - p4.x) - (p1.x - p2.x) * b) / d;
+        const y = (a * (p3.y - p4.y) - (p1.y - p2.y) * b) / d;
+        if (!isFinite(x) || !isFinite(y)) return null;
+        return { x, y };
+      }
+
+      function convexHull(points) {
+        if (points.length <= 3) return points.slice();
+        const pts = points.slice().sort((a, b) => (a.x - b.x) || (a.y - b.y));
+        const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+        const lower = [];
+        for (let i = 0; i < pts.length; i++) {
+          while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], pts[i]) <= 0) {
+            lower.pop();
+          }
+          lower.push(pts[i]);
+        }
+        const upper = [];
+        for (let i = pts.length - 1; i >= 0; i--) {
+          while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], pts[i]) <= 0) {
+            upper.pop();
+          }
+          upper.push(pts[i]);
+        }
+        lower.pop();
+        upper.pop();
+        return lower.concat(upper);
+      }
+
+      // Reduce convex hull into an EXACT 4-corner perspective quad (handles trapezoids & rounded PVC corners)
+      function simplifyHullToQuad(hull, w, h) {
+        if (!hull || hull.length < 4) return null;
+        let poly = hull.map(p => ({ x: p.x, y: p.y }));
+
+        // Ensure consistent positive signed area orientation
+        let signedA = 0;
+        for (let i = 0; i < poly.length; i++) {
+          const j = (i + 1) % poly.length;
+          signedA += poly[i].x * poly[j].y - poly[j].x * poly[i].y;
+        }
+        if (signedA < 0) poly.reverse();
+
+        // Remove near-collinear/tiny-step vertices first
+        const cleaned = [];
+        for (let i = 0; i < poly.length; i++) {
+          const prev = poly[(i - 1 + poly.length) % poly.length];
+          const curr = poly[i];
+          const next = poly[(i + 1) % poly.length];
+          if (Math.hypot(curr.x - prev.x, curr.y - prev.y) < 1.5) continue;
+          const area = Math.abs((curr.x - prev.x) * (next.y - prev.y) - (curr.y - prev.y) * (next.x - prev.x)) * 0.5;
+          if (area < 0.8 && poly.length > 8) continue;
+          cleaned.push(curr);
+        }
+        if (cleaned.length >= 4) poly = cleaned;
+
+        // Iteratively remove the edge whose outward extension adds the smallest triangle area
+        const cross2 = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+        while (poly.length > 4) {
+          const n = poly.length;
+          let bestIdx = -1;
+          let bestPt = null;
+          let bestArea = Infinity;
+
+          for (let i = 0; i < n; i++) {
+            const p0 = poly[(i - 1 + n) % n];
+            const p1 = poly[i];
+            const p2 = poly[(i + 1) % n];
+            const p3 = poly[(i + 2) % n];
+            const q = lineIntersection(p0, p1, p2, p3);
+            if (!q) continue;
+            if (q.x < -w * 0.28 || q.x > w * 1.28 || q.y < -h * 0.28 || q.y > h * 1.28) continue;
+            // Verify q is strictly outward so convexity is preserved
+            const c1 = cross2(p1, p2, q);
+            if (c1 >= 0) continue; // for positive signed area, outward lies on negative side
+            const addArea = Math.abs(c1) * 0.5;
+            if (addArea < bestArea) {
+              bestArea = addArea;
+              bestIdx = i;
+              bestPt = q;
+            }
+          }
+
+          if (bestIdx !== -1 && bestPt) {
+            const nextIdx = (bestIdx + 1) % n;
+            if (nextIdx > bestIdx) {
+              poly.splice(bestIdx, 2, bestPt);
+            } else {
+              // Edge wraps around end -> start
+              poly.pop();
+              poly[0] = bestPt;
+            }
+          } else {
+            // Fallback: drop vertex forming smallest interior triangle
+            let minV = 0, minA = Infinity;
+            for (let i = 0; i < n; i++) {
+              const a = Math.abs(cross2(poly[(i - 1 + n) % n], poly[i], poly[(i + 1) % n]));
+              if (a < minA) { minA = a; minV = i; }
+            }
+            poly.splice(minV, 1);
+          }
+        }
+
+        const clamped = poly.map(p => ({
+          x: clamp(p.x, 0, w - 1),
+          y: clamp(p.y, 0, h - 1)
+        }));
+        return orderQuad(clamped);
+      }
+
+      // 3x3 Gaussian blur on RGBA image to suppress WhatsApp JPEG noise & desk texture
+      function blurRGBA(src, w, h) {
+        const out = new Uint8ClampedArray(src.length);
+        const stride = w * 4;
+        for (let y = 0; y < h; y++) {
+          const ym = Math.max(0, y - 1) * stride;
+          const yc = y * stride;
+          const yp = Math.min(h - 1, y + 1) * stride;
+          for (let x = 0; x < w; x++) {
+            const xm = Math.max(0, x - 1) * 4;
+            const xc = x * 4;
+            const xp = Math.min(w - 1, x + 1) * 4;
+            const idx = yc + xc;
+            for (let c = 0; c < 3; c++) {
+              out[idx + c] = (
+                src[ym + xm + c] + 2 * src[ym + xc + c] + src[ym + xp + c] +
+                2 * src[yc + xm + c] + 4 * src[yc + xc + c] + 2 * src[yc + xp + c] +
+                src[yp + xm + c] + 2 * src[yp + xc + c] + src[yp + xp + c]
+              ) >> 4;
+            }
+            out[idx + 3] = 255;
+          }
+        }
+        return out;
+      }
+
+      // Color-aware Sobel gradient (picks strongest gradient across R, G, B channels)
+      function computeColorSobel(data, w, h) {
+        const gx = new Float32Array(w * h);
+        const gy = new Float32Array(w * h);
+        const mag = new Float32Array(w * h);
+        const stride = w * 4;
+
+        for (let y = 1; y < h - 1; y++) {
+          const ym = (y - 1) * stride;
+          const yc = y * stride;
+          const yp = (y + 1) * stride;
+          for (let x = 1; x < w - 1; x++) {
+            const xm = (x - 1) * 4;
+            const xc = x * 4;
+            const xp = (x + 1) * 4;
+            let bestM2 = -1, bestX = 0, bestY = 0;
+
+            for (let c = 0; c < 3; c++) {
+              const vx =
+                -data[ym + xm + c] + data[ym + xp + c] +
+                -2 * data[yc + xm + c] + 2 * data[yc + xp + c] +
+                -data[yp + xm + c] + data[yp + xp + c];
+              const vy =
+                -data[ym + xm + c] - 2 * data[ym + xc + c] - data[ym + xp + c] +
+                data[yp + xm + c] + 2 * data[yp + xc + c] + data[yp + xp + c];
+              const m2 = vx * vx + vy * vy;
+              if (m2 > bestM2) {
+                bestM2 = m2;
+                bestX = vx;
+                bestY = vy;
+              }
+            }
+            const i = y * w + x;
+            gx[i] = bestX;
+            gy[i] = bestY;
+            mag[i] = Math.sqrt(bestM2) * 0.25;
+          }
+        }
+        return { gx, gy, mag };
+      }
+
+      // Extract largest clean connected foreground component from a binary mask & fit 4-corner quad
+      function largestMaskComponentQuad(mask, w, h) {
+        // 3x3 morphological open (erode then dilate) to detach thin shadows/fingers & remove specks
+        const tmp = new Uint8Array(w * h);
+        const clean = new Uint8Array(w * h);
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const p = y * w + x;
+            if (mask[p] && mask[p - 1] && mask[p + 1] && mask[p - w] && mask[p + w]) {
+              tmp[p] = 1;
+            }
+          }
+        }
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const p = y * w + x;
+            if (tmp[p] || tmp[p - 1] || tmp[p + 1] || tmp[p - w] || tmp[p + w]) {
+              clean[p] = 1;
+            }
+          }
+        }
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let bestCount = 0;
+        let bestBoundary = null;
+
+        for (let start = 0; start < w * h; start++) {
+          if (!clean[start] || visited[start]) continue;
+          let head = 0, tail = 0;
+          queue[tail++] = start;
+          visited[start] = 1;
+          const boundary = [];
+
+          while (head < tail) {
+            const cur = queue[head++];
+            const cx = cur % w;
+            const cy = (cur - cx) / w;
+            let isEdge = (cx === 0 || cy === 0 || cx === w - 1 || cy === h - 1);
+
+            const nbs = [
+              cx > 0 ? cur - 1 : -1,
+              cx < w - 1 ? cur + 1 : -1,
+              cy > 0 ? cur - w : -1,
+              cy < h - 1 ? cur + w : -1
+            ];
+            for (let k = 0; k < 4; k++) {
+              const nb = nbs[k];
+              if (nb < 0) continue;
+              if (!clean[nb]) {
+                isEdge = true;
+              } else if (!visited[nb]) {
+                visited[nb] = 1;
+                queue[tail++] = nb;
+              }
+            }
+            if (isEdge) boundary.push({ x: cx, y: cy });
+          }
+
+          const areaFrac = tail / (w * h);
+          if (areaFrac > 0.08 && areaFrac < 0.96 && tail > bestCount && boundary.length >= 20) {
+            bestCount = tail;
+            bestBoundary = boundary;
+          }
+        }
+
+        if (!bestBoundary) return null;
+        const hull = convexHull(bestBoundary);
+        return simplifyHullToQuad(hull, w, h);
+      }
+
+      // STRATEGY A: Adaptive Border-Seeded Flood Fill (handles uneven lighting, wood grain & shadows)
+      function detectByFloodFill(data, mag, w, h, stepTol, seedTol) {
+        const bg = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        const seedR = new Uint8Array(w * h);
+        const seedG = new Uint8Array(w * h);
+        const seedB = new Uint8Array(w * h);
+        let head = 0, tail = 0;
+
+        function enqueueSeed(x, y) {
+          const p = y * w + x;
+          if (bg[p]) return;
+          const i = p * 4;
+          bg[p] = 1;
+          seedR[p] = data[i];
+          seedG[p] = data[i + 1];
+          seedB[p] = data[i + 2];
+          queue[tail++] = p;
+        }
+
+        // Seed from outer image border
+        for (let x = 0; x < w; x++) {
+          enqueueSeed(x, 0);
+          enqueueSeed(x, h - 1);
+        }
+        for (let y = 1; y < h - 1; y++) {
+          enqueueSeed(0, y);
+          enqueueSeed(w - 1, y);
+        }
+
+        const stepTol2 = stepTol * stepTol;
+        const seedTol2 = seedTol * seedTol;
+        const edgeStop = stepTol * 0.95;
+
+        while (head < tail) {
+          const cur = queue[head++];
+          const cx = cur % w;
+          const cy = (cur - cx) / w;
+          const ci = cur * 4;
+          const cr = data[ci], cg = data[ci + 1], cb = data[ci + 2];
+          const sr = seedR[cur], sg = seedG[cur], sb = seedB[cur];
+
+          const nbs = [
+            cx > 0 ? cur - 1 : -1,
+            cx < w - 1 ? cur + 1 : -1,
+            cy > 0 ? cur - w : -1,
+            cy < h - 1 ? cur + w : -1
+          ];
+          for (let k = 0; k < 4; k++) {
+            const nb = nbs[k];
+            if (nb < 0 || bg[nb]) continue;
+            if (mag[nb] > edgeStop) continue; // Stop cleanly at real card edges
+            const ni = nb * 4;
+            const dr1 = data[ni] - cr, dg1 = data[ni + 1] - cg, db1 = data[ni + 2] - cb;
+            if (dr1 * dr1 + dg1 * dg1 + db1 * db1 > stepTol2) continue;
+            const dr2 = data[ni] - sr, dg2 = data[ni + 1] - sg, db2 = data[ni + 2] - sb;
+            if (dr2 * dr2 + dg2 * dg2 + db2 * db2 > seedTol2) continue;
+
+            bg[nb] = 1;
+            seedR[nb] = sr;
+            seedG[nb] = sg;
+            seedB[nb] = sb;
+            queue[tail++] = nb;
+          }
+        }
+
+        // Foreground = everything not reached by background flood fill
+        const fg = new Uint8Array(w * h);
+        for (let i = 0; i < fg.length; i++) fg[i] = bg[i] ? 0 : 1;
+        return largestMaskComponentQuad(fg, w, h);
+      }
+
+      // STRATEGY B: Oriented Polar Hough Transform (excels on white-on-white passport scans & cluttered desks)
+      function detectByHoughQuads(gx, gy, mag, w, h) {
+        const mags = [];
+        const pad = 3;
+        for (let y = pad; y < h - pad; y++) {
+          for (let x = pad; x < w - pad; x++) {
+            const m = mag[y * w + x];
+            if (m > 8) mags.push(m);
+          }
+        }
+        if (mags.length < 50) return [];
+        mags.sort((a, b) => a - b);
+        const edgeThresh = Math.max(12, mags[Math.floor(mags.length * 0.78)]);
+        const capMag = edgeThresh * 3.2;
+
+        const numTheta = 120; // 1.5 degree resolution over [0, 180)
+        const diag = Math.ceil(Math.hypot(w, h));
+        const rhoStep = 2;
+        const numRho = Math.ceil((2 * diag) / rhoStep) + 1;
+        const acc = new Float32Array(numTheta * numRho);
+
+        const cosT = new Float32Array(numTheta);
+        const sinT = new Float32Array(numTheta);
+        for (let t = 0; t < numTheta; t++) {
+          const rad = (t / numTheta) * Math.PI;
+          cosT[t] = Math.cos(rad);
+          sinT[t] = Math.sin(rad);
+        }
+
+        // Gradient-oriented voting: only vote within ±4.5° of the pixel's edge normal
+        for (let y = pad; y < h - pad; y++) {
+          for (let x = pad; x < w - pad; x++) {
+            const idx = y * w + x;
+            const m = mag[idx];
+            if (m < edgeThresh) continue;
+            let ang = Math.atan2(gy[idx], gx[idx]);
+            if (ang < 0) ang += Math.PI;
+            const baseT = Math.round((ang / Math.PI) * numTheta) % numTheta;
+            const weight = Math.min(m, capMag);
+
+            for (let dt = -3; dt <= 3; dt++) {
+              const t = (baseT + dt + numTheta) % numTheta;
+              const rho = x * cosT[t] + y * sinT[t];
+              const rIdx = Math.round((rho + diag) / rhoStep);
+              if (rIdx >= 0 && rIdx < numRho) {
+                acc[t * numRho + rIdx] += weight;
+              }
+            }
+          }
+        }
+
+        // Collect local peaks via Non-Maximum Suppression
+        const peaks = [];
+        for (let t = 0; t < numTheta; t++) {
+          for (let r = 2; r < numRho - 2; r++) {
+            const val = acc[t * numRho + r];
+            if (val < edgeThresh * 14) continue;
+            let isMax = true;
+            for (let dt = -3; dt <= 3 && isMax; dt++) {
+              const nt = (t + dt + numTheta) % numTheta;
+              for (let dr = -3; dr <= 3; dr++) {
+                if (dt === 0 && dr === 0) continue;
+                const nr = r + dr;
+                if (nr >= 0 && nr < numRho && acc[nt * numRho + nr] > val) {
+                  isMax = false;
+                  break;
+                }
+              }
+            }
+            if (isMax) {
+              const rad = (t / numTheta) * Math.PI;
+              const rhoVal = r * rhoStep - diag;
+              peaks.push({ t, rad, cos: cosT[t], sin: sinT[t], rho: rhoVal, score: val });
+            }
+          }
+        }
+
+        peaks.sort((a, b) => b.score - a.score);
+        // Keep diverse top 22 lines
+        const lines = [];
+        for (const p of peaks) {
+          const tooClose = lines.some(l => {
+            let da = Math.abs(p.rad - l.rad);
+            if (da > Math.PI * 0.5) da = Math.PI - da;
+            const c1 = (w * 0.5) * p.cos + (h * 0.5) * p.sin - p.rho;
+            const c2 = (w * 0.5) * l.cos + (h * 0.5) * l.sin - l.rho;
+            return da < 0.11 && Math.abs(Math.abs(c1) - Math.abs(c2)) < 9 && Math.abs(p.rho - l.rho) < 12;
+          });
+          if (!tooClose) lines.push(p);
+          if (lines.length >= 22) break;
+        }
+
+        function intersectPolar(l1, l2) {
+          const det = l1.cos * l2.sin - l2.cos * l1.sin;
+          if (Math.abs(det) < 0.25) return null;
+          return {
+            x: (l1.rho * l2.sin - l2.rho * l1.sin) / det,
+            y: (l1.cos * l2.rho - l2.cos * l1.rho) / det
+          };
+        }
+
+        // Build near-parallel line pairs
+        const minSep = Math.min(w, h) * 0.16;
+        const pairs = [];
+        for (let i = 0; i < lines.length; i++) {
+          for (let j = i + 1; j < lines.length; j++) {
+            const l1 = lines[i], l2 = lines[j];
+            let da = Math.abs(l1.rad - l2.rad);
+            let sameDir = true;
+            if (da > Math.PI * 0.5) {
+              da = Math.PI - da;
+              sameDir = false;
+            }
+            if (da > 0.30) continue; // > ~17° difference: not an opposite card pair
+            const d1 = (w * 0.5) * l1.cos + (h * 0.5) * l1.sin - l1.rho;
+            const d2 = (w * 0.5) * l2.cos + (h * 0.5) * l2.sin - l2.rho;
+            const sep = sameDir ? Math.abs(d1 - d2) : Math.abs(d1 + d2);
+            if (sep < minSep) continue;
+            const meanAng = (l1.rad + (sameDir ? l2.rad : (l2.rad > Math.PI * 0.5 ? l2.rad - Math.PI : l2.rad + Math.PI))) * 0.5;
+            pairs.push({
+              l1, l2,
+              ang: ((meanAng % Math.PI) + Math.PI) % Math.PI,
+              score: l1.score + l2.score
+            });
+          }
+        }
+        pairs.sort((a, b) => b.score - a.score);
+        const topPairs = pairs.slice(0, 18);
+
+        // Intersect roughly perpendicular pairs to produce perspective quads
+        const quads = [];
+        const margin = Math.max(w, h) * 0.05;
+        for (let i = 0; i < topPairs.length; i++) {
+          for (let j = i + 1; j < topPairs.length; j++) {
+            const pa = topPairs[i], pb = topPairs[j];
+            let da = Math.abs(pa.ang - pb.ang);
+            if (da > Math.PI * 0.5) da = Math.PI - da;
+            if (da < 1.08) continue; // require >= ~62° between sides
+
+            const c1 = intersectPolar(pa.l1, pb.l1);
+            const c2 = intersectPolar(pa.l1, pb.l2);
+            const c3 = intersectPolar(pa.l2, pb.l2);
+            const c4 = intersectPolar(pa.l2, pb.l1);
+            if (!c1 || !c2 || !c3 || !c4) continue;
+            const pts = [c1, c2, c3, c4];
+            if (pts.some(p => p.x < -margin || p.x > w + margin || p.y < -margin || p.y > h + margin)) continue;
+            const clamped = orderQuad(pts.map(p => ({ x: clamp(p.x, 0, w - 1), y: clamp(p.y, 0, h - 1) })));
+            if (isValidQuad(clamped, w, h)) {
+              quads.push(clamped);
+            }
+          }
+        }
+        return quads;
+      }
+
+      // STRATEGY C: Otsu Luminance Foreground (great for bright card on dark desk/bed or dark card on white)
+      function detectByOtsu(data, w, h) {
+        const hist = new Uint32Array(256);
+        const lum = new Uint8Array(w * h);
+        for (let i = 0, j = 0; i < lum.length; i++, j += 4) {
+          const v = (data[j] * 77 + data[j + 1] * 150 + data[j + 2] * 29) >> 8;
+          lum[i] = v;
+          hist[v]++;
+        }
+        const total = w * h;
+        let sum = 0;
+        for (let t = 0; t < 256; t++) sum += t * hist[t];
+        let sumB = 0, wB = 0, maxVar = -1, thresh = 128;
+        for (let t = 0; t < 256; t++) {
+          wB += hist[t];
+          if (wB === 0) continue;
+          const wF = total - wB;
+          if (wF === 0) break;
+          sumB += t * hist[t];
+          const mB = sumB / wB;
+          const mF = (sum - sumB) / wF;
+          const v = wB * wF * (mB - mF) * (mB - mF);
+          if (v > maxVar) { maxVar = v; thresh = t; }
+        }
+
+        // Determine if outer border is darker or brighter than Otsu threshold
+        let borderLum = 0, bCnt = 0;
+        for (let x = 0; x < w; x += 2) {
+          borderLum += lum[x] + lum[(h - 1) * w + x];
+          bCnt += 2;
+        }
+        for (let y = 0; y < h; y += 2) {
+          borderLum += lum[y * w] + lum[y * w + (w - 1)];
+          bCnt += 2;
+        }
+        const brightFg = (borderLum / bCnt) < thresh;
+        const mask = new Uint8Array(w * h);
+        for (let i = 0; i < lum.length; i++) {
+          mask[i] = brightFg ? (lum[i] >= thresh ? 1 : 0) : (lum[i] <= thresh ? 1 : 0);
+        }
+        return largestMaskComponentQuad(mask, w, h);
+      }
+
+      // Refine each edge of a candidate quad by snapping to the strongest directional gradient ridge
+      function refineQuadByGradient(quad, gx, gy, mag, w, h) {
+        const fittedLines = [];
+        for (let i = 0; i < 4; i++) {
+          const A = quad[i], B = quad[(i + 1) % 4];
+          const dx = B.x - A.x, dy = B.y - A.y;
+          const len = Math.hypot(dx, dy);
+          if (len < 24) { fittedLines.push([A, B]); continue; }
+          const tx = dx / len, ty = dy / len;
+          const nx = ty, ny = -tx; // outward normal
+
+          const hits = [];
+          const samples = 22;
+          for (let s = 0; s < samples; s++) {
+            const frac = 0.12 + (0.76 * s) / (samples - 1);
+            const px = A.x + dx * frac;
+            const py = A.y + dy * frac;
+            let bestScore = -1, bestOff = 0, bestRaw = 0;
+
+            for (let off = -7; off <= 7; off++) {
+              const sx = Math.round(px + nx * off);
+              const sy = Math.round(py + ny * off);
+              if (sx < 1 || sx >= w - 1 || sy < 1 || sy >= h - 1) continue;
+              const idx = sy * w + sx;
+              const dirG = Math.abs(gx[idx] * nx + gy[idx] * ny) * 0.25;
+              const weighted = dirG * (1 - 0.025 * Math.abs(off));
+              if (weighted > bestScore) {
+                bestScore = weighted;
+                bestOff = off;
+                bestRaw = dirG;
+              }
+            }
+            if (bestRaw > 11) {
+              hits.push({
+                off: bestOff,
+                x: px + nx * bestOff,
+                y: py + ny * bestOff
+              });
+            }
+          }
+
+          if (hits.length < 8) {
+            fittedLines.push([A, B]);
+            continue;
+          }
+
+          // Median-filter offsets to reject fingers, glare, or text outliers
+          const sortedOffs = hits.map(pt => pt.off).sort((a, b) => a - b);
+          const medOff = sortedOffs[Math.floor(sortedOffs.length / 2)];
+          const inliers = hits.filter(pt => Math.abs(pt.off - medOff) <= 2.5);
+          if (inliers.length < 6) {
+            fittedLines.push([A, B]);
+            continue;
+          }
+
+          // Orthogonal Total Least Squares (2D PCA) line fit through inliers
+          let mx = 0, my = 0;
+          for (const pt of inliers) { mx += pt.x; my += pt.y; }
+          mx /= inliers.length; my /= inliers.length;
+          let sxx = 0, syy = 0, sxy = 0;
+          for (const pt of inliers) {
+            const ux = pt.x - mx, uy = pt.y - my;
+            sxx += ux * ux; syy += uy * uy; sxy += ux * uy;
+          }
+          const theta = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+          let ftx = Math.cos(theta), fty = Math.sin(theta);
+          // Align direction with original edge & prevent excessive rotation (> 9°)
+          const dot = ftx * tx + fty * ty;
+          if (Math.abs(dot) < 0.987) {
+            fittedLines.push([A, B]);
+          } else {
+            if (dot < 0) { ftx = -ftx; fty = -fty; }
+            fittedLines.push([
+              { x: mx - ftx * 100, y: my - fty * 100 },
+              { x: mx + ftx * 100, y: my + fty * 100 }
+            ]);
+          }
+        }
+
+        const corners = [];
+        for (let i = 0; i < 4; i++) {
+          const lPrev = fittedLines[(i + 3) % 4];
+          const lCurr = fittedLines[i];
+          const pt = lineIntersection(lPrev[0], lPrev[1], lCurr[0], lCurr[1]);
+          if (!pt) return quad;
+          corners.push({ x: clamp(pt.x, 0, w - 1), y: clamp(pt.y, 0, h - 1) });
+        }
+        const refined = orderQuad(corners);
+        return isValidQuad(refined, w, h) ? refined : quad;
+      }
+
+      // Score a candidate quad on real 4-side edge support, inside/outside contrast, area & preset aspect ratio
+      function scoreQuad(quad, data, gx, gy, mag, w, h, edgeRef) {
+        if (!isValidQuad(quad, w, h)) return -1;
+        const edgeSupports = [];
+        let contrastSum = 0, contrastCount = 0;
+
+        for (let i = 0; i < 4; i++) {
+          const A = quad[i], B = quad[(i + 1) % 4];
+          const dx = B.x - A.x, dy = B.y - A.y;
+          const len = Math.hypot(dx, dy);
+          const tx = dx / len, ty = dy / len;
+          const nx = ty, ny = -tx; // outward normal
+
+          let supp = 0;
+          const samples = 18;
+          for (let s = 0; s < samples; s++) {
+            const frac = 0.10 + (0.80 * s) / (samples - 1);
+            const px = A.x + dx * frac;
+            const py = A.y + dy * frac;
+
+            // Peak directional gradient within ±2px of the edge
+            let bestG = 0;
+            for (let off = -2; off <= 2; off++) {
+              const sx = Math.round(px + nx * off);
+              const sy = Math.round(py + ny * off);
+              if (sx >= 1 && sx < w - 1 && sy >= 1 && sy < h - 1) {
+                const idx = sy * w + sx;
+                const g = Math.abs(gx[idx] * nx + gy[idx] * ny) * 0.25;
+                if (g > bestG) bestG = g;
+              }
+            }
+            if (bestG >= edgeRef) supp += 1;
+            else supp += (bestG / edgeRef) * 0.45;
+
+            // Color contrast between 4px inside and 5px outside the edge
+            const ix = Math.round(px - nx * 4), iy = Math.round(py - ny * 4);
+            const ox = Math.round(px + nx * 5), oy = Math.round(py + ny * 5);
+            if (ix >= 0 && ix < w && iy >= 0 && iy < h && ox >= 0 && ox < w && oy >= 0 && oy < h) {
+              const ii = (iy * w + ix) * 4;
+              const oi = (oy * w + ox) * 4;
+              const cd = Math.hypot(data[ii] - data[oi], data[ii + 1] - data[oi + 1], data[ii + 2] - data[oi + 2]);
+              contrastSum += Math.min(1, cd / 55);
+              contrastCount++;
+            }
+          }
+          edgeSupports.push(supp / samples);
+        }
+
+        const avgSupp = (edgeSupports[0] + edgeSupports[1] + edgeSupports[2] + edgeSupports[3]) * 0.25;
+        const minSupp = Math.min(...edgeSupports);
+        const contrastScore = contrastCount > 0 ? contrastSum / contrastCount : 0;
+
+        // Area plausibility: prefer true documents (16%–91% of photo) over tiny inner QR/photos or full border
+        const areaFrac = quadArea(quad) / (w * h);
+        let areaScore = 1.0;
+        if (areaFrac < 0.16) areaScore = areaFrac / 0.16;
+        else if (areaFrac > 0.92) areaScore = Math.max(0.15, (1.0 - areaFrac) / 0.08);
+
+        // Aspect ratio closeness to selected preset (or its 90° rotated orientation)
+        const wEst = (Math.hypot(quad[1].x - quad[0].x, quad[1].y - quad[0].y) +
+                      Math.hypot(quad[2].x - quad[3].x, quad[2].y - quad[3].y)) * 0.5;
+        const hEst = (Math.hypot(quad[3].x - quad[0].x, quad[3].y - quad[0].y) +
+                      Math.hypot(quad[2].x - quad[1].x, quad[2].y - quad[1].y)) * 0.5;
+        const ar = wEst / Math.max(1, hEst);
+        const targetAR = state.cardW / state.cardH;
+        const arErr = Math.min(Math.abs(Math.log(ar / targetAR)), Math.abs(Math.log(ar * targetAR)));
+        const arScore = Math.exp(-arErr * 2.0);
+
+        // Mild penalty if corners sit right on the outer 2px frame border
+        let borderHits = 0;
+        for (const p of quad) {
+          if (p.x <= 2 || p.x >= w - 3 || p.y <= 2 || p.y >= h - 3) borderHits++;
+        }
+        const borderPen = borderHits >= 3 ? 0.12 : 0;
+
+        return avgSupp * 0.42 + minSupp * 0.22 + contrastScore * 0.16 + arScore * 0.12 + areaScore * 0.08 - borderPen;
+      }
+
+      function quadSimilarity(q1, q2, diag) {
+        let sum = 0;
+        for (let i = 0; i < 4; i++) {
+          sum += Math.hypot(q1[i].x - q2[i].x, q1[i].y - q2[i].y);
+        }
+        return (sum / 4) / diag;
+      }
+
+      function detectCandidates(srcCanvas) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const maxSide = 320;
+        const sc = Math.min(1, maxSide / Math.max(w, h));
+        const dw = Math.max(48, Math.round(w * sc));
+        const dh = Math.max(48, Math.round(h * sc));
+
+        const tmp = document.createElement('canvas');
+        tmp.width = dw;
+        tmp.height = dh;
+        const tctx = tmp.getContext('2d', { willReadFrequently: true });
+        tctx.drawImage(srcCanvas, 0, 0, dw, dh);
+        const rawRgba = tctx.getImageData(0, 0, dw, dh).data;
+
+        // Smooth noise once, compute color-aware gradients
+        const smooth = blurRGBA(rawRgba, dw, dh);
+        const { gx, gy, mag } = computeColorSobel(smooth, dw, dh);
+
+        // Adaptive reference edge strength for scoring
+        let magSum = 0, magCnt = 0;
+        for (let i = 0; i < mag.length; i += 3) {
+          if (mag[i] > 4) { magSum += mag[i]; magCnt++; }
+        }
+        const edgeRef = Math.max(12, Math.min(34, magCnt > 0 ? (magSum / magCnt) * 1.15 : 16));
+
+        const rawProposals = [];
+
+        // 1. Border-Seeded Adaptive Flood Fill (tight & medium tolerances)
+        const qFlood1 = detectByFloodFill(smooth, mag, dw, dh, 18, 48);
+        if (isValidQuad(qFlood1, dw, dh)) rawProposals.push({ label: 'Smart Border', quad: qFlood1 });
+        const qFlood2 = detectByFloodFill(smooth, mag, dw, dh, 26, 72);
+        if (isValidQuad(qFlood2, dw, dh)) rawProposals.push({ label: 'Color Region', quad: qFlood2 });
+
+        // 2. Oriented Polar Hough Quads (works on white-on-white & cluttered backgrounds)
+        const houghQuads = detectByHoughQuads(gx, gy, mag, dw, dh);
+        for (const hq of houghQuads) {
+          rawProposals.push({ label: 'Line Scan', quad: hq });
+        }
+
+        // 3. Otsu Foreground Component (great for strong dark/light separation)
+        const qOtsu = detectByOtsu(smooth, dw, dh);
+        if (isValidQuad(qOtsu, dw, dh)) rawProposals.push({ label: 'Contrast Fit', quad: qOtsu });
+
+        // Polish every valid proposal with directional gradient line-snapping & score it
+        const scored = [];
+        for (const prop of rawProposals) {
+          const origScore = scoreQuad(prop.quad, smooth, gx, gy, mag, dw, dh, edgeRef);
+          const refQuad = refineQuadByGradient(prop.quad, gx, gy, mag, dw, dh);
+          const refScore = scoreQuad(refQuad, smooth, gx, gy, mag, dw, dh, edgeRef);
+          const useQuad = refScore >= origScore * 0.96 ? refQuad : prop.quad;
+          const bestScore = Math.max(origScore, refScore);
+          if (bestScore > 0.22) {
+            scored.push({
+              label: prop.label,
+              score: bestScore,
+              quad: useQuad.map(p => ({ x: clamp(p.x / sc, 0, w), y: clamp(p.y / sc, 0, h) }))
+            });
+          }
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+
+        // Deduplicate & keep top 3 distinct auto-detected candidates
+        const diag = Math.hypot(w, h);
+        const unique = [];
+        for (const cand of scored) {
+          if (!unique.some(u => quadSimilarity(u.quad, cand.quad, diag) < 0.035)) {
+            const pct = Math.min(99, Math.max(45, Math.round(cand.score * 108)));
+            unique.push({
+              label: `${cand.label} (${pct}%)`,
+              quad: cand.quad
+            });
+          }
+          if (unique.length >= 3) break;
+        }
+
+        // Always include helpful fallbacks for already-cropped WhatsApp photos
+        const fullQ = fullFrameQuad(w, h);
+        if (!unique.some(u => quadSimilarity(u.quad, fullQ, diag) < 0.04)) {
+          unique.push({ label: 'Full Photo', quad: fullQ });
+        }
+        const insetQ = smartInsetQuad(w, h);
+        if (unique.length === 1 || !unique.some(u => quadSimilarity(u.quad, insetQ, diag) < 0.04)) {
+          unique.push({ label: 'Preset Box', quad: insetQ });
+        }
+
+        return unique;
+      }
+
+      // =========================================================================
+      // 4. PERSPECTIVE WARP (HOMOGRAPHY) & XEROX SCAN ENHANCEMENTS
+      // =========================================================================
+      function solveLinear8(A, b) {
+        const n = 8;
+        const M = A.map((row, i) => row.concat([b[i]]));
+        for (let col = 0; col < n; col++) {
+          let pivot = col;
+          for (let r = col + 1; r < n; r++) {
+            if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+          }
+          const tmp = M[col]; M[col] = M[pivot]; M[pivot] = tmp;
+          const div = M[col][col];
+          if (Math.abs(div) < 1e-10) return null;
+          for (let j = col; j <= n; j++) M[col][j] /= div;
+          for (let r = 0; r < n; r++) {
+            if (r === col) continue;
+            const factor = M[r][col];
+            for (let j = col; j <= n; j++) M[r][j] -= factor * M[col][j];
+          }
+        }
+        return M.map(row => row[n]);
+      }
+
+      function computeHomography(dstPts, srcPts) {
+        const A = [], b = [];
+        for (let i = 0; i < 4; i++) {
+          const x = dstPts[i].x, y = dstPts[i].y;
+          const u = srcPts[i].x, v = srcPts[i].y;
+          A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
+          b.push(u);
+          A.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
+          b.push(v);
+        }
+        const h = solveLinear8(A, b);
+        if (!h) return null;
+        return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+      }
+
+      function warpCanvasToSize(srcCanvas, corners, dstW, dstH) {
+        const out = document.createElement('canvas');
+        out.width = Math.max(16, dstW);
+        out.height = Math.max(16, dstH);
+        const octx = out.getContext('2d');
+
+        if (!srcCanvas || !corners || corners.length !== 4) {
+          if (srcCanvas) octx.drawImage(srcCanvas, 0, 0, out.width, out.height);
+          return out;
+        }
+
+        const dstPts = [
+          { x: 0, y: 0 },
+          { x: out.width - 1, y: 0 },
+          { x: out.width - 1, y: out.height - 1 },
+          { x: 0, y: out.height - 1 }
+        ];
+        const H = computeHomography(dstPts, corners);
+        if (!H) {
+          octx.drawImage(srcCanvas, 0, 0, out.width, out.height);
+          return out;
+        }
+
+        const sw = srcCanvas.width, sh = srcCanvas.height;
+        const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+        const sData = sctx.getImageData(0, 0, sw, sh).data;
+        const oImg = octx.createImageData(out.width, out.height);
+        const oData = oImg.data;
+
+        const h0 = H[0], h1 = H[1], h2 = H[2];
+        const h3 = H[3], h4 = H[4], h5 = H[5];
+        const h6 = H[6], h7 = H[7];
+        const maxX = sw - 1, maxY = sh - 1;
+
+        for (let y = 0; y < out.height; y++) {
+          const hy0 = h1 * y + h2;
+          const hy1 = h4 * y + h5;
+          const hy2 = h7 * y + 1;
+          let outIdx = y * out.width * 4;
+
+          for (let x = 0; x < out.width; x++) {
+            const denom = h6 * x + hy2;
+            const u = (h0 * x + hy0) / denom;
+            const v = (h3 * x + hy1) / denom;
+
+            const cu = clamp(u, 0, maxX);
+            const cv = clamp(v, 0, maxY);
+            const x0 = Math.floor(cu);
+            const y0 = Math.floor(cv);
+            const x1 = x0 < maxX ? x0 + 1 : maxX;
+            const y1 = y0 < maxY ? y0 + 1 : maxY;
+            const fx = cu - x0;
+            const fy = cv - y0;
+            const w00 = (1 - fx) * (1 - fy);
+            const w10 = fx * (1 - fy);
+            const w01 = (1 - fx) * fy;
+            const w11 = fx * fy;
+
+            const i00 = (y0 * sw + x0) * 4;
+            const i10 = (y0 * sw + x1) * 4;
+            const i01 = (y1 * sw + x0) * 4;
+            const i11 = (y1 * sw + x1) * 4;
+
+            oData[outIdx]     = sData[i00]     * w00 + sData[i10]     * w10 + sData[i01]     * w01 + sData[i11]     * w11;
+            oData[outIdx + 1] = sData[i00 + 1] * w00 + sData[i10 + 1] * w10 + sData[i01 + 1] * w01 + sData[i11 + 1] * w11;
+            oData[outIdx + 2] = sData[i00 + 2] * w00 + sData[i10 + 2] * w10 + sData[i01 + 2] * w01 + sData[i11 + 2] * w11;
+            oData[outIdx + 3] = 255;
+            outIdx += 4;
+          }
+        }
+        octx.putImageData(oImg, 0, 0);
+        return out;
+      }
+
+      function enhanceCanvas(srcCanvas) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const out = document.createElement('canvas');
+        out.width = w;
+        out.height = h;
+        const ctx = out.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(srcCanvas, 0, 0);
+
+        const { filter, brightness, contrast, sharpness } = state.enhance;
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        const nPix = w * h;
+
+        // Estimate 94th percentile white-point for Magic Scan / Grayscale whitening
+        let wpR = 255, wpG = 255, wpB = 255;
+        if (filter === 'magic' || filter === 'grayscale') {
+          const histR = new Uint32Array(256);
+          const histG = new Uint32Array(256);
+          const histB = new Uint32Array(256);
+          for (let i = 0; i < d.length; i += 16) {
+            histR[d[i]]++; histG[d[i + 1]]++; histB[d[i + 2]]++;
+          }
+          const target = Math.floor((nPix / 4) * 0.94);
+          const findPct = (hist) => {
+            let acc = 0;
+            for (let v = 0; v < 256; v++) {
+              acc += hist[v];
+              if (acc >= target) return Math.max(150, v);
+            }
+            return 245;
+          };
+          wpR = findPct(histR);
+          wpG = findPct(histG);
+          wpB = findPct(histB);
+        }
+
+        // Integral image for adaptive B&W Xerox mode
+        let integral = null;
+        if (filter === 'bw') {
+          integral = new Float64Array((w + 1) * (h + 1));
+          for (let y = 0; y < h; y++) {
+            let rowSum = 0;
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const lum = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+              rowSum += lum;
+              integral[(y + 1) * (w + 1) + (x + 1)] = integral[y * (w + 1) + (x + 1)] + rowSum;
+            }
+          }
+        }
+
+        const bOff = brightness * 2.2;
+        const cFac = (259 * (contrast * 2.1 + 255)) / (255 * (259 - contrast * 2.1));
+        const rad = Math.max(6, Math.round(Math.min(w, h) * 0.045));
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            let r = d[idx], g = d[idx + 1], b = d[idx + 2];
+
+            if (filter === 'magic') {
+              r = clamp((r / wpR) * 255, 0, 255);
+              g = clamp((g / wpG) * 255, 0, 255);
+              b = clamp((b / wpB) * 255, 0, 255);
+              // Gentle S-contrast & clarity boost
+              r = clamp((r - 128) * 1.15 + 132, 0, 255);
+              g = clamp((g - 128) * 1.15 + 132, 0, 255);
+              b = clamp((b - 128) * 1.15 + 132, 0, 255);
+            } else if (filter === 'grayscale') {
+              let lum = ((r / wpR) * 0.299 + (g / wpG) * 0.587 + (b / wpB) * 0.114) * 255;
+              lum = clamp((lum - 128) * 1.18 + 134, 0, 255);
+              r = g = b = lum;
+            } else if (filter === 'bw') {
+              const x1 = Math.max(0, x - rad), y1 = Math.max(0, y - rad);
+              const x2 = Math.min(w, x + rad + 1), y2 = Math.min(h, y + rad + 1);
+              const area = (x2 - x1) * (y2 - y1);
+              const sum =
+                integral[y2 * (w + 1) + x2] -
+                integral[y1 * (w + 1) + x2] -
+                integral[y2 * (w + 1) + x1] +
+                integral[y1 * (w + 1) + x1];
+              const localMean = sum / area;
+              const lum = r * 0.299 + g * 0.587 + b * 0.114 + bOff;
+              const diff = lum - (localMean - 12);
+              const v = clamp(128 + diff * 6.5, 0, 255);
+              r = g = b = v;
+            }
+
+            if (filter !== 'bw') {
+              r = clamp(cFac * (r + bOff - 128) + 128, 0, 255);
+              g = clamp(cFac * (g + bOff - 128) + 128, 0, 255);
+              b = clamp(cFac * (b + bOff - 128) + 128, 0, 255);
+            } else if (contrast !== 0) {
+              const v = clamp(cFac * (r - 128) + 128, 0, 255);
+              r = g = b = v;
+            }
+
+            d[idx] = r; d[idx + 1] = g; d[idx + 2] = b;
+          }
+        }
+
+        // Fast 3x3 Unsharp Mask when sharpness > 0
+        if (sharpness > 0 && filter !== 'bw') {
+          const amt = (sharpness / 100) * 1.1;
+          const srcCopy = new Uint8ClampedArray(d);
+          const stride = w * 4;
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * stride + x * 4;
+              for (let c = 0; c < 3; c++) {
+                const i = idx + c;
+                const center = srcCopy[i];
+                const blur = (
+                  srcCopy[i - stride] + srcCopy[i + stride] +
+                  srcCopy[i - 4] + srcCopy[i + 4]
+                ) * 0.25;
+                d[i] = clamp(center + (center - blur) * amt, 0, 255);
+              }
+            }
+          }
+        }
+
+        ctx.putImageData(img, 0, 0);
+        return out;
+      }
+
+      function rebuildPreviewSide(sideKey, pairIdx = state.activePair) {
+        const s = getSide(sideKey, pairIdx);
+        if (!s.srcCanvas) {
+          s.previewWarped = null;
+          s.previewEnhanced = null;
+          return;
+        }
+        const dstW = Math.max(40, Math.round(state.cardW * PREV_MM_PX));
+        const dstH = Math.max(40, Math.round(state.cardH * PREV_MM_PX));
+        s.previewWarped = warpCanvasToSize(s.srcCanvas, s.corners, dstW, dstH);
+        s.previewEnhanced = enhanceCanvas(s.previewWarped);
+      }
+
+      function reapplyEnhancementAll() {
+        for (let i = 0; i < MAX_PAIR_SLOTS; i++) {
+          for (const sideKey of ['front', 'back']) {
+            const s = getSide(sideKey, i);
+            if (s.previewWarped) {
+              s.previewEnhanced = enhanceCanvas(s.previewWarped);
+            }
+          }
+        }
+        renderA4Preview();
+      }
+
+      function rebuildAllPairsPreview() {
+        for (let i = 0; i < MAX_PAIR_SLOTS; i++) {
+          for (const sideKey of ['front', 'back']) {
+            if (getSide(sideKey, i).srcCanvas) {
+              rebuildPreviewSide(sideKey, i);
+            }
+          }
+        }
+        renderA4Preview();
+      }
+
+      // =========================================================================
+      // 5. INTERACTIVE 4-CORNER & EDGE-BAR CROPPER WITH 2.6x ZOOM LOUPE
+      // =========================================================================
+      function cloneQuad(q) {
+        return q ? q.map(p => ({ x: p.x, y: p.y })) : null;
+      }
+
+      function checkOrientationWarning(sideKey) {
+        const s = getSide(sideKey);
+        const btn = dom[sideKey].orient;
+        if (!s.srcCanvas || !s.corners) {
+          btn.classList.add('hidden');
+          return;
+        }
+        const c = s.corners;
+        const wEst = (Math.hypot(c[1].x - c[0].x, c[1].y - c[0].y) + Math.hypot(c[2].x - c[3].x, c[2].y - c[3].y)) * 0.5;
+        const hEst = (Math.hypot(c[3].x - c[0].x, c[3].y - c[0].y) + Math.hypot(c[2].x - c[1].x, c[2].y - c[1].y)) * 0.5;
+        const cardLandscape = state.cardW > state.cardH * 1.12;
+        const cardPortrait = state.cardH > state.cardW * 1.12;
+        const quadLandscape = wEst > hEst * 1.12;
+        const quadPortrait = hEst > wEst * 1.12;
+        const mismatch = (cardLandscape && quadPortrait) || (cardPortrait && quadLandscape);
+        btn.classList.toggle('hidden', !mismatch);
+      }
+
+      function updateSideStatus(sideKey) {
+        const s = getSide(sideKey);
+        const d = dom[sideKey];
+        if (!s.srcCanvas) {
+          d.nextfit.classList.add('hidden');
+          d.tapBanner.classList.add('hidden');
+          d.tap4.classList.remove('btn-primary');
+          d.status.textContent = '';
+          return;
+        }
+        if (s.candidates.length > 1) {
+          d.nextfit.classList.remove('hidden');
+          d.nextfit.textContent = `Next Fit (${s.candIdx + 1}/${s.candidates.length})`;
+        } else {
+          d.nextfit.classList.add('hidden');
+        }
+        if (s.tapMode) {
+          d.tapBanner.classList.remove('hidden');
+          d.tapBanner.textContent = `Tap Corner ${TAP_NAMES[s.tapPts.length]} on the photo...`;
+          d.tap4.classList.add('btn-primary');
+        } else {
+          d.tapBanner.classList.add('hidden');
+          d.tap4.classList.remove('btn-primary');
+        }
+        const cand = s.candidates[s.candIdx];
+        d.status.textContent = cand ? cand.label : 'Manual Corners';
+      }
+
+      function syncSideVisibility(sideKey) {
+        const s = getSide(sideKey);
+        const d = dom[sideKey];
+        const hasImg = !!s.srcCanvas;
+        d.upload.classList.toggle('hidden', hasImg);
+        d.cropper.classList.toggle('hidden', !hasImg);
+        updateSideStatus(sideKey);
+        checkOrientationWarning(sideKey);
+        if (hasImg) {
+          renderCropper(sideKey);
+        }
+      }
+
+      function imgToStage(s, pt) {
+        const r = s.cropRect;
+        return {
+          x: r.x + (pt.x / s.srcCanvas.width) * r.w,
+          y: r.y + (pt.y / s.srcCanvas.height) * r.h
+        };
+      }
+
+      function stageToImg(s, pt) {
+        const r = s.cropRect;
+        return {
+          x: clamp(((pt.x - r.x) / r.w) * s.srcCanvas.width, 0, s.srcCanvas.width),
+          y: clamp(((pt.y - r.y) / r.h) * s.srcCanvas.height, 0, s.srcCanvas.height)
+        };
+      }
+
+      function pointInQuad(pt, quad) {
+        let inside = false;
+        for (let i = 0, j = 3; i < 4; j = i++) {
+          const xi = quad[i].x, yi = quad[i].y;
+          const xj = quad[j].x, yj = quad[j].y;
+          const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+            (pt.x < ((xj - xi) * (pt.y - yi)) / (yj - yi + 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function renderCropper(sideKey) {
+        const s = getSide(sideKey);
+        const d = dom[sideKey];
+        if (!s.srcCanvas) return;
+
+        const sw = Math.max(260, d.stage.clientWidth || 480);
+        const sh = Math.max(220, d.stage.clientHeight || 310);
+        if (d.canvas.width !== sw || d.canvas.height !== sh) {
+          d.canvas.width = sw;
+          d.canvas.height = sh;
+        }
+
+        const ctx = d.ctx;
+        ctx.clearRect(0, 0, sw, sh);
+
+        const pad = 16;
+        const scale = Math.min((sw - pad * 2) / s.srcCanvas.width, (sh - pad * 2) / s.srcCanvas.height);
+        const dw = s.srcCanvas.width * scale;
+        const dh = s.srcCanvas.height * scale;
+        const ox = (sw - dw) * 0.5;
+        const oy = (sh - dh) * 0.5;
+        s.cropRect = { x: ox, y: oy, w: dw, h: dh };
+
+        // Draw photo
+        ctx.drawImage(s.srcCanvas, ox, oy, dw, dh);
+
+        if (s.tapMode) {
+          // Draw tapped corners so far
+          for (let i = 0; i < s.tapPts.length; i++) {
+            const p = imgToStage(s, s.tapPts[i]);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+            ctx.fillStyle = HANDLE_COLORS[i];
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+          }
+          return;
+        }
+
+        if (!s.corners || s.corners.length !== 4) return;
+        const pts = s.corners.map(p => imgToStage(s, p));
+
+        // Dim area outside the 4-corner quad
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(ox, oy, dw, dh);
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.lineTo(pts[2].x, pts[2].y);
+        ctx.lineTo(pts[3].x, pts[3].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
+        ctx.fill('evenodd');
+        ctx.restore();
+
+        // Crisp subtle alignment grid inside quad
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        for (const f of [1 / 3, 2 / 3]) {
+          const topX = pts[0].x + (pts[1].x - pts[0].x) * f;
+          const topY = pts[0].y + (pts[1].y - pts[0].y) * f;
+          const botX = pts[3].x + (pts[2].x - pts[3].x) * f;
+          const botY = pts[3].y + (pts[2].y - pts[3].y) * f;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY);
+          ctx.lineTo(botX, botY);
+          ctx.stroke();
+
+          const leftX = pts[0].x + (pts[3].x - pts[0].x) * f;
+          const leftY = pts[0].y + (pts[3].y - pts[0].y) * f;
+          const rightX = pts[1].x + (pts[2].x - pts[1].x) * f;
+          const rightY = pts[1].y + (pts[2].y - pts[1].y) * f;
+          ctx.beginPath();
+          ctx.moveTo(leftX, leftY);
+          ctx.lineTo(rightX, rightY);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Quad border
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.lineTo(pts[2].x, pts[2].y);
+        ctx.lineTo(pts[3].x, pts[3].y);
+        ctx.closePath();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#2563eb';
+        ctx.stroke();
+        ctx.restore();
+
+        // 4 White Edge Midpoint Bars
+        for (let i = 0; i < 4; i++) {
+          const A = pts[i], B = pts[(i + 1) % 4];
+          const mx = (A.x + B.x) * 0.5;
+          const my = (A.y + B.y) * 0.5;
+          const ang = Math.atan2(B.y - A.y, B.x - A.x);
+          ctx.save();
+          ctx.translate(mx, my);
+          ctx.rotate(ang);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(-11, -4, 22, 8, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4 Numbered Colored Corner Handles
+        for (let i = 0; i < 4; i++) {
+          const p = pts[i];
+          const isActive = s.dragType === 'corner' && s.dragIdx === i;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isActive ? 11 : 9, 0, Math.PI * 2);
+          ctx.fillStyle = HANDLE_COLORS[i];
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 9px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(i + 1), p.x, p.y + 0.5);
+
+          // Tiny corner label pill
+          const lx = p.x + (i === 1 || i === 2 ? 15 : -15);
+          const ly = p.y + (i >= 2 ? 14 : -14);
+          ctx.font = 'bold 9.5px system-ui, sans-serif';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+          ctx.beginPath();
+          ctx.roundRect(lx - 14, ly - 7, 28, 14, 4);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(HANDLE_LABELS[i], lx, ly + 0.5);
+          ctx.restore();
+        }
+
+        // 2.6x Zoom Magnifier Loupe when dragging a corner
+        if (s.dragType === 'corner' && s.dragIdx >= 0) {
+          const imgPt = s.corners[s.dragIdx];
+          const stagePt = pts[s.dragIdx];
+          const loupeR = 46;
+          const lx = stagePt.x < sw * 0.5 ? sw - loupeR - 12 : loupeR + 12;
+          const ly = loupeR + 12;
+          const srcHalf = loupeR / (scale * 2.6);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.clip();
+
+          ctx.drawImage(
+            s.srcCanvas,
+            imgPt.x - srcHalf, imgPt.y - srcHalf, srcHalf * 2, srcHalf * 2,
+            lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2
+          );
+
+          // Crosshair inside loupe
+          ctx.strokeStyle = HANDLE_COLORS[s.dragIdx];
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(lx - 14, ly); ctx.lineTo(lx + 14, ly);
+          ctx.moveTo(lx, ly - 14); ctx.lineTo(lx, ly + 14);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = HANDLE_COLORS[s.dragIdx];
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function bindCropperEvents(sideKey) {
+        const canvas = dom[sideKey].canvas;
+        let rafPending = false;
+
+        function getCanvasPoint(e) {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (canvas.width / Math.max(1, rect.width)),
+            y: (e.clientY - rect.top) * (canvas.height / Math.max(1, rect.height))
+          };
+        }
+
+        function scheduleLiveUpdate() {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            rebuildPreviewSide(sideKey);
+            renderA4Preview();
+          });
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          const s = getSide(sideKey);
+          if (!s.srcCanvas) return;
+          setPasteTarget(sideKey);
+
+          const pt = getCanvasPoint(e);
+
+          // Tap 4 Corners quick placement mode
+          if (s.tapMode) {
+            s.tapPts.push(stageToImg(s, pt));
+            if (s.tapPts.length >= 4) {
+              s.corners = orderQuad(s.tapPts);
+              s.tapMode = false;
+              s.tapPts = [];
+              rebuildPreviewSide(sideKey);
+              updateSideStatus(sideKey);
+              checkOrientationWarning(sideKey);
+              renderCropper(sideKey);
+              renderA4Preview();
+              showToast('4 corners locked!');
+            } else {
+              updateSideStatus(sideKey);
+              renderCropper(sideKey);
+            }
+            return;
+          }
+
+          if (!s.corners) return;
+          const stagePts = s.corners.map(p => imgToStage(s, p));
+
+          // 1. Hit-test corner handles
+          let hitCorner = -1, minDist = 24;
+          for (let i = 0; i < 4; i++) {
+            const dist = Math.hypot(pt.x - stagePts[i].x, pt.y - stagePts[i].y);
+            if (dist < minDist) { minDist = dist; hitCorner = i; }
+          }
+          if (hitCorner !== -1) {
+            s.dragType = 'corner';
+            s.dragIdx = hitCorner;
+            canvas.setPointerCapture(e.pointerId);
+            renderCropper(sideKey);
+            return;
+          }
+
+          // 2. Hit-test white edge midpoint bars
+          let hitEdge = -1, minEdgeDist = 20;
+          for (let i = 0; i < 4; i++) {
+            const A = stagePts[i], B = stagePts[(i + 1) % 4];
+            const mx = (A.x + B.x) * 0.5, my = (A.y + B.y) * 0.5;
+            const dist = Math.hypot(pt.x - mx, pt.y - my);
+            if (dist < minEdgeDist) { minEdgeDist = dist; hitEdge = i; }
+          }
+          if (hitEdge !== -1) {
+            s.dragType = 'edge';
+            s.dragIdx = hitEdge;
+            s.dragLast = stageToImg(s, pt);
+            canvas.setPointerCapture(e.pointerId);
+            return;
+          }
+
+          // 3. Hit-test inside quad to drag all 4 corners together
+          if (pointInQuad(pt, stagePts)) {
+            s.dragType = 'move';
+            s.dragIdx = -1;
+            s.dragLast = stageToImg(s, pt);
+            canvas.setPointerCapture(e.pointerId);
+          }
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          const s = getSide(sideKey);
+          if (!s.dragType || !s.srcCanvas || !s.corners) return;
+
+          const pt = getCanvasPoint(e);
+          const imgPt = stageToImg(s, pt);
+          const w = s.srcCanvas.width, h = s.srcCanvas.height;
+
+          if (s.dragType === 'corner') {
+            s.corners[s.dragIdx] = { x: clamp(imgPt.x, 0, w), y: clamp(imgPt.y, 0, h) };
+          } else if (s.dragType === 'edge' && s.dragLast) {
+            const dx = imgPt.x - s.dragLast.x;
+            const dy = imgPt.y - s.dragLast.y;
+            const i1 = s.dragIdx;
+            const i2 = (s.dragIdx + 1) % 4;
+            s.corners[i1] = { x: clamp(s.corners[i1].x + dx, 0, w), y: clamp(s.corners[i1].y + dy, 0, h) };
+            s.corners[i2] = { x: clamp(s.corners[i2].x + dx, 0, w), y: clamp(s.corners[i2].y + dy, 0, h) };
+            s.dragLast = imgPt;
+          } else if (s.dragType === 'move' && s.dragLast) {
+            let dx = imgPt.x - s.dragLast.x;
+            let dy = imgPt.y - s.dragLast.y;
+            for (const p of s.corners) {
+              if (p.x + dx < 0) dx = -p.x;
+              if (p.x + dx > w) dx = w - p.x;
+              if (p.y + dy < 0) dy = -p.y;
+              if (p.y + dy > h) dy = h - p.y;
+            }
+            for (let i = 0; i < 4; i++) {
+              s.corners[i] = { x: s.corners[i].x + dx, y: s.corners[i].y + dy };
+            }
+            s.dragLast = imgPt;
+          }
+
+          renderCropper(sideKey);
+          scheduleLiveUpdate();
+        });
+
+        function finishDrag(e) {
+          const s = getSide(sideKey);
+          if (!s.dragType) return;
+          s.dragType = null;
+          s.dragIdx = -1;
+          s.dragLast = null;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          rebuildPreviewSide(sideKey);
+          checkOrientationWarning(sideKey);
+          renderCropper(sideKey);
+          renderA4Preview();
+        }
+
+        canvas.addEventListener('pointerup', finishDrag);
+        canvas.addEventListener('pointercancel', finishDrag);
+      }
+
+      // =========================================================================
+      // 6. SHEET COMPOSITOR (LIVE PREVIEW + 300 DPI EXPORT/PRINT FOR A4 & 4x6)
+      // =========================================================================
+      function updatePrintPageStyle() {
+        const p = PRESETS[state.preset];
+        elDynPrintStyle.textContent =
+          `@page { size: ${p.cssW} ${p.cssH}; margin: 0; }\n` +
+          `@media print { html, body, #print-sheet-container, #print-sheet-img { width: ${p.cssW} !important; height: ${p.cssH} !important; } }`;
+      }
+
+      function computeMaxPairs() {
+        const offMm = state.cut === 'offset' ? state.cutOffset : 0;
+        if (state.layout === 'side-by-side') {
+          const usableH = state.paperH - state.topMargin - offMm - 4;
+          const rows = Math.floor((usableH + state.gap) / (state.cardH + state.gap));
+          return Math.max(1, Math.min(MAX_PAIR_SLOTS, rows));
+        } else {
+          const pairH = state.cardH * 2 + state.gap;
+          const pairGap = state.gap + 4;
+          const usableH = state.paperH - state.topMargin - offMm - 4;
+          const rows = Math.floor((usableH + pairGap) / (pairH + pairGap));
+          return Math.max(1, Math.min(MAX_PAIR_SLOTS, rows));
+        }
+      }
+
+      function drawOffsetFrame(ctx, x, y, w, h, mmPx) {
+        const off = state.cutOffset * mmPx;
+        const ch = Math.max(2, Math.min(off * 0.85, 2.2 * mmPx));
+        const x1 = x - off, y1 = y - off;
+        const x2 = x + w + off, y2 = y + h + off;
+        ctx.save();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = Math.max(1, 0.32 * mmPx);
+        ctx.beginPath();
+        ctx.moveTo(x1 + ch, y1);
+        ctx.lineTo(x2 - ch, y1);
+        ctx.lineTo(x2, y1 + ch);
+        ctx.lineTo(x2, y2 - ch);
+        ctx.lineTo(x2 - ch, y2);
+        ctx.lineTo(x1 + ch, y2);
+        ctx.lineTo(x1, y2 - ch);
+        ctx.lineTo(x1, y1 + ch);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCropMarks(ctx, x, y, w, h, mmPx) {
+        const gap = 1.5 * mmPx;
+        const len = 4.0 * mmPx;
+        ctx.save();
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = Math.max(1, 0.25 * mmPx);
+        ctx.beginPath();
+        // Top-Left
+        ctx.moveTo(x - gap - len, y); ctx.lineTo(x - gap, y);
+        ctx.moveTo(x, y - gap - len); ctx.lineTo(x, y - gap);
+        // Top-Right
+        ctx.moveTo(x + w + gap, y); ctx.lineTo(x + w + gap + len, y);
+        ctx.moveTo(x + w, y - gap - len); ctx.lineTo(x + w, y - gap);
+        // Bottom-Right
+        ctx.moveTo(x + w + gap, y + h); ctx.lineTo(x + w + gap + len, y + h);
+        ctx.moveTo(x + w, y + h + gap); ctx.lineTo(x + w, y + h + gap + len);
+        // Bottom-Left
+        ctx.moveTo(x - gap - len, y + h); ctx.lineTo(x - gap, y + h);
+        ctx.moveTo(x, y + h + gap); ctx.lineTo(x, y + h + gap + len);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function computeSheetSlots(mmPx) {
+        const cw = state.cardW * mmPx;
+        const ch = state.cardH * mmPx;
+        const gapPx = state.gap * mmPx;
+        const topPx = state.topMargin * mmPx;
+        const sheetW = state.paperW * mmPx;
+        const sheetH = state.paperH * mmPx;
+        const offPx = state.cut === 'offset' ? state.cutOffset * mmPx : 0;
+
+        const slots = [];
+        let overflow = false;
+
+        if (state.layout === 'side-by-side') {
+          const totalW = cw * 2 + gapPx;
+          const startX = (sheetW - totalW) * 0.5;
+          if (startX - offPx < 0 || startX + totalW + offPx > sheetW) overflow = true;
+
+          for (let i = 0; i < state.copies; i++) {
+            const y = topPx + i * (ch + gapPx);
+            if (y - offPx < 0 || y + ch + offPx > sheetH) overflow = true;
+            slots.push({ pairIdx: i, sideKey: 'front', x: startX, y, w: cw, h: ch });
+            slots.push({ pairIdx: i, sideKey: 'back', x: startX + cw + gapPx, y, w: cw, h: ch });
+          }
+        } else {
+          const startX = (sheetW - cw) * 0.5;
+          if (startX - offPx < 0 || startX + cw + offPx > sheetW) overflow = true;
+          const pairH = ch * 2 + gapPx;
+          const pairGapPx = (state.gap + 4) * mmPx;
+
+          for (let i = 0; i < state.copies; i++) {
+            const y1 = topPx + i * (pairH + pairGapPx);
+            const y2 = y1 + ch + gapPx;
+            if (y1 - offPx < 0 || y2 + ch + offPx > sheetH) overflow = true;
+            slots.push({ pairIdx: i, sideKey: 'front', x: startX, y: y1, w: cw, h: ch });
+            slots.push({ pairIdx: i, sideKey: 'back', x: startX, y: y2, w: cw, h: ch });
+          }
+        }
+
+        return { slots, overflow };
+      }
+
+      function drawSlot(ctx, imgCanvas, x, y, w, h, label, mmPx, isPreview, isActiveRow) {
+        if (imgCanvas) {
+          ctx.drawImage(imgCanvas, x, y, w, h);
+        } else if (isPreview) {
+          // Clean dashed placeholder box on preview canvas only
+          ctx.save();
+          ctx.fillStyle = isActiveRow ? '#eff6ff' : '#f8fafc';
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeStyle = isActiveRow ? '#3b82f6' : '#94a3b8';
+          ctx.lineWidth = isActiveRow ? 1.5 : 1;
+          ctx.setLineDash([5, 4]);
+          ctx.strokeRect(x, y, w, h);
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = isActiveRow ? '#1d4ed8' : '#64748b';
+          ctx.font = `700 ${Math.max(9, Math.round(Math.min(w, h) * 0.095))}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x + w * 0.5, y + h * 0.45);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = `600 ${Math.max(8, Math.round(Math.min(w, h) * 0.075))}px system-ui, sans-serif`;
+          ctx.fillText(`${state.cardW} × ${state.cardH} mm`, x + w * 0.5, y + h * 0.62);
+          ctx.restore();
+        }
+
+        // Draw Cut Guides (on uploaded cards for print, and on all slots for preview)
+        const shouldDrawGuide = !!imgCanvas || isPreview;
+        if (shouldDrawGuide) {
+          if (state.cut === 'border') {
+            ctx.save();
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = Math.max(0.8, 0.22 * mmPx);
+            ctx.strokeRect(x, y, w, h);
+            ctx.restore();
+          } else if (state.cut === 'dashed') {
+            ctx.save();
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = Math.max(0.9, 0.25 * mmPx);
+            ctx.setLineDash([2.2 * mmPx, 1.6 * mmPx]);
+            ctx.strokeRect(x, y, w, h);
+            ctx.restore();
+          } else if (state.cut === 'offset') {
+            drawOffsetFrame(ctx, x, y, w, h, mmPx);
+          } else if (state.cut === 'crop') {
+            drawCropMarks(ctx, x, y, w, h, mmPx);
+          }
+        }
+
+        // Highlight currently selected card row on preview when printing multiple different cards
+        if (isPreview && state.copies > 1 && isActiveRow) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(37, 99, 235, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - 2, y - 2, w + 4, h + 4);
+          ctx.restore();
+        }
+      }
+
+      function renderA4Preview() {
+        const aspect = state.paperW / state.paperH;
+        const prevW = aspect < 0.7 ? 420 : 460;
+        const prevH = Math.round(prevW / aspect);
+        if (elA4Prev.width !== prevW || elA4Prev.height !== prevH) {
+          elA4Prev.width = prevW;
+          elA4Prev.height = prevH;
+        }
+
+        const mmPx = prevW / state.paperW;
+        const ctx = elA4Prev.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, prevW, prevH);
+
+        // Subtle millimeter ruler ticks along top and left edge (preview only)
+        ctx.save();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.fillStyle = '#94a3b8';
+        ctx.lineWidth = 1;
+        ctx.font = '600 8px system-ui, sans-serif';
+        for (let mm = 10; mm < state.paperW; mm += 10) {
+          const x = mm * mmPx;
+          const major = mm % 50 === 0;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, major ? 7 : 4);
+          ctx.stroke();
+          if (major) ctx.fillText(`${mm}`, x + 2, 10);
+        }
+        for (let mm = 10; mm < state.paperH; mm += 10) {
+          const y = mm * mmPx;
+          const major = mm % 50 === 0;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(major ? 7 : 4, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        const p = PRESETS[state.preset];
+        const { slots, overflow } = computeSheetSlots(mmPx);
+        previewSlotRects = [];
+
+        for (const slot of slots) {
+          const s = getSide(slot.sideKey, slot.pairIdx);
+          const prefix = state.copies > 1 ? `C${slot.pairIdx + 1} ` : '';
+          const ph = slot.sideKey === 'front' ? p.frontPh : p.backPh;
+          drawSlot(
+            ctx,
+            s.previewEnhanced,
+            slot.x,
+            slot.y,
+            slot.w,
+            slot.h,
+            `${prefix}${ph}`,
+            mmPx,
+            true,
+            slot.pairIdx === state.activePair
+          );
+          previewSlotRects.push(slot);
+        }
+
+        elA4Prev.classList.toggle('clickable', state.copies > 1);
+        elFitWarn.classList.toggle('hidden', !overflow);
+        elFitWarn.textContent = `Warning: Selected card dimensions or spacing exceed ${p.paperLabel}. Reduce size, copies, or margin.`;
+      }
+
+      function buildFull300DpiSheet() {
+        const sheet = document.createElement('canvas');
+        sheet.width = Math.round(state.paperW * PRINT_MM_PX);
+        sheet.height = Math.round(state.paperH * PRINT_MM_PX);
+        const ctx = sheet.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, sheet.width, sheet.height);
+
+        const cardPxW = Math.round(state.cardW * PRINT_MM_PX);
+        const cardPxH = Math.round(state.cardH * PRINT_MM_PX);
+        const { slots } = computeSheetSlots(PRINT_MM_PX);
+
+        for (const slot of slots) {
+          const s = getSide(slot.sideKey, slot.pairIdx);
+          if (!s.srcCanvas) continue;
+          const warped = warpCanvasToSize(s.srcCanvas, s.corners, cardPxW, cardPxH);
+          const enhanced = enhanceCanvas(warped);
+          drawSlot(ctx, enhanced, slot.x, slot.y, slot.w, slot.h, '', PRINT_MM_PX, false, false);
+        }
+
+        return sheet;
+      }
+
+      // =========================================================================
+      // 7. IMAGE LOADING, ROTATION, MULTI-CARD SWITCHER & SAMPLE GENERATORS
+      // =========================================================================
+      function setPasteTarget(sideKey) {
+        state.pasteTarget = sideKey;
+        dom.front.card.classList.toggle('active-target', sideKey === 'front');
+        dom.back.card.classList.toggle('active-target', sideKey === 'back');
+        const p = PRESETS[state.preset];
+        const sideLabel = sideKey === 'front' ? p.frontTitle : p.backTitle;
+        const cardPrefix = state.copies > 1 ? `Card ${state.activePair + 1} — ` : '';
+        elPasteLabel.textContent = `${cardPrefix}${sideLabel}`;
+      }
+
+      function loadCanvasIntoSide(sideKey, rawCanvas, pairIdx = state.activePair, silent = false) {
+        const maxDim = 2000;
+        let src = rawCanvas;
+        if (rawCanvas.width > maxDim || rawCanvas.height > maxDim) {
+          const sc = maxDim / Math.max(rawCanvas.width, rawCanvas.height);
+          const resized = document.createElement('canvas');
+          resized.width = Math.round(rawCanvas.width * sc);
+          resized.height = Math.round(rawCanvas.height * sc);
+          resized.getContext('2d').drawImage(rawCanvas, 0, 0, resized.width, resized.height);
+          src = resized;
+        }
+
+        const s = getSide(sideKey, pairIdx);
+        s.srcCanvas = src;
+        s.tapMode = false;
+        s.tapPts = [];
+        s.candidates = detectCandidates(src);
+        s.candIdx = 0;
+        s.corners = cloneQuad(s.candidates[0].quad);
+
+        rebuildPreviewSide(sideKey, pairIdx);
+        if (pairIdx === state.activePair) {
+          syncSideVisibility(sideKey);
+        }
+        renderPairTabs();
+        renderA4Preview();
+
+        if (!silent) {
+          showToast(`Edges auto-detected (${s.candidates[0].label}) — drag corners or click Next Fit if needed.`);
+        }
+      }
+
+      function loadFileIntoSide(sideKey, file, pairIdx = state.activePair) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file (JPG, PNG, WebP).');
+          return;
+        }
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth || img.width;
+            c.height = img.naturalHeight || img.height;
+            c.getContext('2d').drawImage(img, 0, 0);
+            loadCanvasIntoSide(sideKey, c, pairIdx);
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Could not read image file.');
+        };
+        img.src = url;
+      }
+
+      function rotateSide(sideKey, dir) {
+        const s = getSide(sideKey);
+        if (!s.srcCanvas) return;
+        const old = s.srcCanvas;
+        const rot = document.createElement('canvas');
+        rot.width = old.height;
+        rot.height = old.width;
+        const rctx = rot.getContext('2d');
+        rctx.translate(rot.width / 2, rot.height / 2);
+        rctx.rotate(dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+        rctx.drawImage(old, -old.width / 2, -old.height / 2);
+
+        // Rotate existing corners along with the image so manual edits aren't lost
+        const rotPt = (p) => dir > 0
+          ? { x: old.height - p.y, y: p.x }
+          : { x: p.y, y: old.width - p.x };
+
+        s.srcCanvas = rot;
+        s.corners = orderQuad(s.corners.map(rotPt));
+        s.candidates = s.candidates.map(c => ({
+          label: c.label,
+          quad: orderQuad(c.quad.map(rotPt))
+        }));
+
+        rebuildPreviewSide(sideKey);
+        syncSideVisibility(sideKey);
+        renderA4Preview();
+      }
+
+      function clearSide(sideKey) {
+        const pair = currentPair();
+        pair[sideKey] = createSide();
+        dom[sideKey].file.value = '';
+        syncSideVisibility(sideKey);
+        renderPairTabs();
+        renderA4Preview();
+        showToast(`${sideKey === 'front' ? 'Front' : 'Back'} side cleared.`);
+      }
+
+      function swapFrontBack() {
+        const pair = currentPair();
+        const tmp = pair.front;
+        pair.front = pair.back;
+        pair.back = tmp;
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        renderPairTabs();
+        renderA4Preview();
+        showToast('Swapped Front ↔ Back!');
+      }
+
+      function cloneSideData(srcSide) {
+        const copy = createSide();
+        if (!srcSide.srcCanvas) return copy;
+        const c = document.createElement('canvas');
+        c.width = srcSide.srcCanvas.width;
+        c.height = srcSide.srcCanvas.height;
+        c.getContext('2d').drawImage(srcSide.srcCanvas, 0, 0);
+        copy.srcCanvas = c;
+        copy.corners = cloneQuad(srcSide.corners);
+        copy.candidates = srcSide.candidates.map(item => ({ label: item.label, quad: cloneQuad(item.quad) }));
+        copy.candIdx = srcSide.candIdx;
+        return copy;
+      }
+
+      function setActivePair(idx) {
+        state.activePair = clamp(idx, 0, state.copies - 1);
+        updateCardHeadings();
+        renderPairTabs();
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        setPasteTarget(state.pasteTarget);
+        renderA4Preview();
+      }
+
+      function renderPairTabs() {
+        const maxPairs = computeMaxPairs();
+        elPairTabs.innerHTML = '';
+
+        for (let i = 0; i < state.copies; i++) {
+          const pair = state.pairs[i];
+          const hasF = !!pair.front.srcCanvas;
+          const hasB = !!pair.back.srcCanvas;
+          const dotClass = (hasF && hasB) ? 'done' : ((hasF || hasB) ? 'partial' : '');
+          const statusTxt = (hasF && hasB) ? 'F+B' : (hasF ? 'Front' : (hasB ? 'Back' : 'Empty'));
+          const hint = state.preset === 'standard' ? ` • ${PAIR_HINTS[i]}` : '';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pair-tab${i === state.activePair ? ' active' : ''}`;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', i === state.activePair ? 'true' : 'false');
+          btn.innerHTML =
+            `<span class="pair-dot ${dotClass}"></span>` +
+            `<span>Card ${i + 1}${hint}</span>` +
+            `<span class="pair-tab-sub">(${statusTxt})</span>`;
+          btn.addEventListener('click', () => setActivePair(i));
+          elPairTabs.appendChild(btn);
+        }
+
+        elBtnAddPair.disabled = state.copies >= maxPairs;
+        elBtnAddPair.classList.toggle('hidden', maxPairs <= 1);
+        elBtnCopyPair1.classList.toggle('hidden', state.copies <= 1);
+        elPairHint.textContent = maxPairs <= 1
+          ? '1 card pair fits on this sheet size'
+          : (state.copies === 1
+              ? 'Click "+ Add Another Card" to print Aadhaar, PAN, License together'
+              : `Editing Card ${state.activePair + 1} of ${state.copies} — click any tab or sheet card to switch`);
+      }
+
+      function updateCardHeadings() {
+        const p = PRESETS[state.preset];
+        const suffix = state.copies > 1 ? ` — Card ${state.activePair + 1}` : '';
+        dom.front.title.textContent = `${p.frontTitle}${suffix}`;
+        dom.back.title.textContent = `${p.backTitle}${suffix}`;
+        dom.front.dropTitle.textContent = `Upload ${p.frontTitle.replace(/^\d+\.\s*/, '')}${suffix}`;
+        dom.back.dropTitle.textContent = `Upload ${p.backTitle.replace(/^\d+\.\s*/, '')}${suffix}`;
+      }
+
+      function updateUI() {
+        const p = PRESETS[state.preset];
+
+        document.querySelectorAll('.preset-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.preset === state.preset);
+        });
+
+        elCustomBar.classList.toggle('hidden', state.preset !== 'custom');
+        if (state.preset === 'custom') {
+          elCustomTag.textContent = `${state.cardW}×${state.cardH} mm`;
+        } else {
+          elCustomTag.textContent = 'Edit mm';
+        }
+        elInputW.value = state.cardW;
+        elInputH.value = state.cardH;
+
+        document.getElementById('btn-arr-side').classList.toggle('active', state.layout === 'side-by-side');
+        document.getElementById('btn-arr-top').classList.toggle('active', state.layout === 'top-bottom');
+
+        // Cap copies dropdown to what physically fits on the sheet
+        const maxPairs = computeMaxPairs();
+        if (state.copies > maxPairs) state.copies = maxPairs;
+        if (state.activePair >= state.copies) state.activePair = Math.max(0, state.copies - 1);
+
+        Array.from(elSelCopies.options).forEach(opt => {
+          const val = Number(opt.value);
+          opt.disabled = val > maxPairs;
+        });
+        elSelCopies.value = String(state.copies);
+
+        elSlTop.value = state.topMargin;
+        elValTop.textContent = `${state.topMargin} mm`;
+        elSlGap.value = state.gap;
+        elValGap.textContent = `${state.gap} mm`;
+
+        document.querySelectorAll('[data-cut]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cut === state.cut);
+        });
+        elOffsetWrap.classList.toggle('hidden', state.cut !== 'offset');
+        elSlOffset.value = state.cutOffset;
+        elValOffset.textContent = `${state.cutOffset.toFixed(1)} mm`;
+
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filter === state.enhance.filter);
+        });
+        elSlBright.value = state.enhance.brightness;
+        elValBright.textContent = String(state.enhance.brightness);
+        elSlContrast.value = state.enhance.contrast;
+        elValContrast.textContent = String(state.enhance.contrast);
+        elSlSharp.value = state.enhance.sharpness;
+        elValSharp.textContent = String(state.enhance.sharpness);
+
+        elPrevTitle.textContent = `Live ${p.paperLabel}`;
+        elPrevBadge.textContent = `${state.cardW} × ${state.cardH} mm`;
+        elBtnQuickPrint.textContent = `Direct Print (${p.paperName})`;
+        elBtnPrintMain.textContent = `Direct Print (${p.paperName} 1:1)`;
+        elBtnDlJpg.textContent = `Download JPG (${p.paperName} 300 DPI)`;
+        elBtnDlPdf.textContent = `Download PDF (${p.paperName} 300 DPI)`;
+        elPrintTip.innerHTML =
+          `Print Tip: Print dialog-la <strong>Paper Size: ${p.printTipPaper}</strong>, ` +
+          `<strong>Margins: None</strong>, <strong>Scale: 100% (Actual Size)</strong> set pannunga.`;
+
+        updateCardHeadings();
+        renderPairTabs();
+        setPasteTarget(state.pasteTarget);
+      }
+
+      function setPreset(presetKey) {
+        const p = PRESETS[presetKey] || PRESETS.standard;
+        state.preset = presetKey;
+        state.paperW = p.paperW;
+        state.paperH = p.paperH;
+        state.cardW = p.w;
+        state.cardH = p.h;
+        state.layout = p.layout;
+        state.cut = p.cut;
+        state.cutOffset = p.cutOffset;
+        state.topMargin = p.topMargin;
+        state.gap = p.gap;
+        if (state.copies > computeMaxPairs()) {
+          state.copies = computeMaxPairs();
+        }
+        if (state.activePair >= state.copies) {
+          state.activePair = Math.max(0, state.copies - 1);
+        }
+
+        updatePrintPageStyle();
+        updateUI();
+        rebuildAllPairsPreview();
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+      }
+
+      // Realistic Tilted WhatsApp Photo Sample Generators (No External Images)
+      function makeSampleStandardCard(kind, side) {
+        const W = 900, H = 640;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Textured wooden desk background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#7c5534');
+        bg.addColorStop(0.5, '#684426');
+        bg.addColorStop(1, '#52341c');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        for (let y = 0; y < H; y += 14) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + 6); ctx.stroke();
+        }
+
+        // Draw slightly tilted card with soft drop shadow
+        const themes = {
+          aadhaar: { bar1: '#f97316', bar2: '#16a34a', title: 'UNIQUE IDENTIFICATION AUTHORITY', sub: 'AADHAAR SAMPLE CARD', num: '4829 7310 9245', bg: '#ffffff' },
+          pan:     { bar1: '#0284c7', bar2: '#38bdf8', title: 'INCOME TAX DEPARTMENT', sub: 'PERMANENT ACCOUNT NUMBER', num: 'ABCDE1234F', bg: '#e0f2fe' },
+          license: { bar1: '#1d4ed8', bar2: '#eab308', title: 'TAMIL NADU DRIVING LICENCE', sub: 'MOTOR VEHICLES DEPT', num: 'TN72 20210048219', bg: '#fefce8' },
+          voter:   { bar1: '#0f766e', bar2: '#14b8a6', title: 'ELECTION COMMISSION OF INDIA', sub: 'ELECTOR PHOTO ID CARD', num: 'TNV8492014', bg: '#f0fdfa' }
+        };
+        const t = themes[kind] || themes.aadhaar;
+
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(side === 'front' ? -0.055 : 0.048);
+
+        const cw = 640, ch = 404;
+        ctx.shadowColor = 'rgba(0,0,0,0.36)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = t.bg;
+        ctx.beginPath();
+        ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 18);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 18);
+        ctx.clip();
+
+        // Top header band
+        ctx.fillStyle = t.bar1;
+        ctx.fillRect(-cw / 2, -ch / 2, cw, 38);
+        ctx.fillStyle = t.bar2;
+        ctx.fillRect(-cw / 2, -ch / 2 + 38, cw, 10);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 17px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t.title, 0, -ch / 2 + 25);
+
+        ctx.textAlign = 'left';
+        if (side === 'front') {
+          // Mock passport photo box
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(-cw / 2 + 28, -ch / 2 + 78, 128, 160);
+          ctx.fillStyle = '#475569';
+          ctx.beginPath(); ctx.arc(-cw / 2 + 92, -ch / 2 + 132, 30, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(-cw / 2 + 92, -ch / 2 + 216, 48, Math.PI, 0); ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 20px system-ui, sans-serif';
+          ctx.fillText('KARTHIK SUBRAMANIAN', -cw / 2 + 180, -ch / 2 + 112);
+          ctx.font = '600 15px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('DOB: 14/08/1996   |   Male', -cw / 2 + 180, -ch / 2 + 148);
+          ctx.fillText(`Type: ${t.sub}`, -cw / 2 + 180, -ch / 2 + 182);
+          ctx.fillText('Baby Xerox Sample Preview', -cw / 2 + 180, -ch / 2 + 214);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 28px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(t.num, 0, ch / 2 - 42);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 18px system-ui, sans-serif';
+          ctx.fillText('Address:', -cw / 2 + 32, -ch / 2 + 102);
+          ctx.font = '600 16px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('S/O Subramanian, 24 Main Bazaar Street,', -cw / 2 + 32, -ch / 2 + 136);
+          ctx.fillText('Tirunelveli District, Tamil Nadu - 627117', -cw / 2 + 32, -ch / 2 + 166);
+          ctx.fillText('Baby Xerox & Online Services Sample', -cw / 2 + 32, -ch / 2 + 206);
+
+          // Mock QR square
+          const qx = cw / 2 - 156, qy = -ch / 2 + 86;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(qx, qy, 120, 120);
+          ctx.fillStyle = '#ffffff';
+          for (let r = 0; r < 6; r++) {
+            for (let col = 0; col < 6; col++) {
+              if ((r + col) % 2 === 0) ctx.fillRect(qx + 10 + col * 17, qy + 10 + r * 17, 13, 13);
+            }
+          }
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 24px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(t.num, 0, ch / 2 - 38);
+        }
+
+        ctx.fillStyle = t.bar1;
+        ctx.fillRect(-cw / 2, ch / 2 - 14, cw, 14);
+        ctx.restore();
+        ctx.restore();
+        return c;
+      }
+
+      function makeSamplePassportSpread(side) {
+        const W = 1040, H = 760;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Light gray scanner glass background
+        ctx.fillStyle = '#d1d5db';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(side === 'front' ? -0.02 : 0.02);
+
+        const cw = 840, ch = 596;
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 4;
+        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+
+        // Center spine crease
+        const crease = ctx.createLinearGradient(-16, 0, 16, 0);
+        crease.addColorStop(0, 'rgba(15,23,42,0)');
+        crease.addColorStop(0.5, 'rgba(15,23,42,0.18)');
+        crease.addColorStop(1, 'rgba(15,23,42,0)');
+        ctx.fillStyle = crease;
+        ctx.fillRect(-16, -ch / 2, 32, ch);
+
+        // Left page content
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.fillText('REPUBLIC OF INDIA  •  PASSPORT', -cw / 2 + 28, -ch / 2 + 46);
+
+        if (side === 'front') {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(-cw / 2 + 28, -ch / 2 + 76, 130, 168);
+          ctx.fillStyle = '#475569';
+          ctx.beginPath(); ctx.arc(-cw / 2 + 93, -ch / 2 + 132, 30, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(-cw / 2 + 93, -ch / 2 + 220, 48, Math.PI, 0); ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 17px system-ui, sans-serif';
+          ctx.fillText('Surname: CHANDRAN', -cw / 2 + 176, -ch / 2 + 106);
+          ctx.fillText('Given Name: PARTHIBAN', -cw / 2 + 176, -ch / 2 + 138);
+          ctx.font = '600 15px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('Nationality: INDIAN', -cw / 2 + 176, -ch / 2 + 172);
+          ctx.fillText('DOB: 20/08/1995   Sex: M', -cw / 2 + 176, -ch / 2 + 204);
+          ctx.fillText('Passport No: AM720538', -cw / 2 + 176, -ch / 2 + 236);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 15px monospace';
+          ctx.fillText('P<INDCHANDRAN<<PARTHIBAN<<<<<<<<<<<<<<<<<<<<', -cw / 2 + 24, ch / 2 - 58);
+          ctx.fillText('AM720538<7IND9508200M36010512076195725226<82', -cw / 2 + 24, ch / 2 - 30);
+
+          // Right page (Visa Page 3)
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 16px system-ui, sans-serif';
+          ctx.fillText('VISA / वीज़ा', 42, -ch / 2 + 46);
+          ctx.fillText('Page 3', cw / 2 - 90, ch / 2 - 26);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 17px system-ui, sans-serif';
+          ctx.fillText('Name of Father: CHANDRAN', -cw / 2 + 28, -ch / 2 + 104);
+          ctx.fillText('Name of Mother: MUTHU LAKSHMI', -cw / 2 + 28, -ch / 2 + 136);
+          ctx.font = '600 16px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('Address:', -cw / 2 + 28, -ch / 2 + 188);
+          ctx.fillText('174B/1, RADHAPURAM ROAD', -cw / 2 + 28, -ch / 2 + 220);
+          ctx.fillText('VALLIYOOR, TIRUNELVELI RURAL', -cw / 2 + 28, -ch / 2 + 250);
+          ctx.fillText('PIN: 627117, TAMIL NADU, INDIA', -cw / 2 + 28, -ch / 2 + 280);
+          ctx.fillText('File No: MD2076195725226', -cw / 2 + 28, ch / 2 - 54);
+
+          // Right page (Visa Page 34)
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 16px system-ui, sans-serif';
+          ctx.fillText('Page 34', 42, -ch / 2 + 46);
+          ctx.fillText('VISA / वीज़ा', cw / 2 - 140, ch / 2 - 26);
+        }
+
+        ctx.restore();
+        return c;
+      }
+
+      // =========================================================================
+      // 8. ALL EVENT LISTENERS & EXPORT HANDLERS (DIRECT PRINT, JPG, OFFLINE PDF)
+      // =========================================================================
+      // Preset pill clicks
+      document.querySelectorAll('.preset-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setPreset(btn.dataset.preset);
+          showToast(`Preset: ${PRESETS[btn.dataset.preset].name}`);
+        });
+      });
+
+      // Custom mm inputs
+      function applyCustomDims() {
+        const w = clamp(parseFloat(elInputW.value) || 85.6, 25, 206);
+        const h = clamp(parseFloat(elInputH.value) || 54, 25, 290);
+        state.cardW = Math.round(w * 10) / 10;
+        state.cardH = Math.round(h * 10) / 10;
+        updateUI();
+        rebuildAllPairsPreview();
+      }
+      elInputW.addEventListener('change', applyCustomDims);
+      elInputH.addEventListener('change', applyCustomDims);
+      document.getElementById('btn-swap-wh').addEventListener('click', () => {
+        const tmp = state.cardW;
+        state.cardW = state.cardH;
+        state.cardH = tmp;
+        updateUI();
+        rebuildAllPairsPreview();
+      });
+
+      // Multi-card switcher actions
+      elBtnAddPair.addEventListener('click', () => {
+        const maxPairs = computeMaxPairs();
+        if (state.copies >= maxPairs) {
+          showToast(`Maximum ${maxPairs} card pair(s) fit on this sheet.`);
+          return;
+        }
+        state.copies++;
+        state.activePair = state.copies - 1;
+        updateUI();
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        setPasteTarget('front');
+        renderA4Preview();
+        showToast(`Added Card ${state.copies}! Upload or paste Front & Back for Card ${state.copies}.`);
+      });
+
+      elBtnCopyPair1.addEventListener('click', () => {
+        const p0 = state.pairs[0];
+        if (!p0.front.srcCanvas && !p0.back.srcCanvas) {
+          showToast('Upload Card 1 first to copy it to all slots.');
+          return;
+        }
+        for (let i = 1; i < state.copies; i++) {
+          state.pairs[i].front = cloneSideData(p0.front);
+          state.pairs[i].back = cloneSideData(p0.back);
+          rebuildPreviewSide('front', i);
+          rebuildPreviewSide('back', i);
+        }
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        renderPairTabs();
+        renderA4Preview();
+        showToast(`Copied Card 1 into all ${state.copies} pairs on this sheet!`);
+      });
+
+      // Click directly on A4 Preview cards to switch active card pair & paste target
+      elA4Prev.addEventListener('click', (e) => {
+        if (!previewSlotRects.length) return;
+        const rect = elA4Prev.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (elA4Prev.width / Math.max(1, rect.width));
+        const y = (e.clientY - rect.top) * (elA4Prev.height / Math.max(1, rect.height));
+        for (const slot of previewSlotRects) {
+          if (x >= slot.x && x <= slot.x + slot.w && y >= slot.y && y <= slot.y + slot.h) {
+            if (slot.pairIdx !== state.activePair) {
+              setActivePair(slot.pairIdx);
+            }
+            setPasteTarget(slot.sideKey);
+            showToast(`Selected Card ${slot.pairIdx + 1} (${slot.sideKey === 'front' ? 'Front' : 'Back'})`);
+            break;
+          }
+        }
+      });
+
+      // Card focus sets Ctrl+V paste target
+      dom.front.card.addEventListener('click', () => setPasteTarget('front'));
+      dom.back.card.addEventListener('click', () => setPasteTarget('back'));
+
+      // File pickers & drag-and-drop for Front and Back
+      for (const sideKey of ['front', 'back']) {
+        const d = dom[sideKey];
+        d.file.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) loadFileIntoSide(sideKey, f);
+          e.target.value = '';
+        });
+
+        d.dropzone.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          setPasteTarget(sideKey);
+          d.file.click();
+        });
+
+        d.dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          d.dropzone.classList.add('drag-over');
+        });
+        d.dropzone.addEventListener('dragleave', () => {
+          d.dropzone.classList.remove('drag-over');
+        });
+        d.dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          d.dropzone.classList.remove('drag-over');
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) {
+            setPasteTarget(sideKey);
+            loadFileIntoSide(sideKey, f);
+          }
+        });
+      }
+
+      // Global WhatsApp Web Ctrl+V Paste with smart auto-advance across cards
+      document.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type && item.type.startsWith('image/')) {
+            e.preventDefault();
+            const file = item.getAsFile();
+            if (!file) return;
+            const targetSide = state.pasteTarget;
+            const targetPair = state.activePair;
+            loadFileIntoSide(targetSide, file, targetPair);
+
+            // Auto-advance paste target for speedy WhatsApp workflow
+            if (targetSide === 'front' && !getSide('back', targetPair).srcCanvas) {
+              setPasteTarget('back');
+            } else if (targetSide === 'back' && targetPair + 1 < state.copies && !getSide('front', targetPair + 1).srcCanvas) {
+              setActivePair(targetPair + 1);
+              setPasteTarget('front');
+            }
+            return;
+          }
+        }
+      });
+
+      // Delegated Toolbar Actions (Auto Edges, Next Fit, Tap 4, Rotate, Reset Box, Browse, Clear)
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const sideKey = btn.dataset.side;
+        if (!sideKey || !dom[sideKey]) return;
+
+        setPasteTarget(sideKey);
+        const s = getSide(sideKey);
+
+        if (action === 'browse') {
+          dom[sideKey].file.click();
+        } else if (action === 'auto-edges') {
+          if (!s.srcCanvas) return;
+          s.tapMode = false;
+          s.candidates = detectCandidates(s.srcCanvas);
+          s.candIdx = 0;
+          s.corners = cloneQuad(s.candidates[0].quad);
+          rebuildPreviewSide(sideKey);
+          syncSideVisibility(sideKey);
+          renderA4Preview();
+          showToast(`Auto Edges: ${s.candidates[0].label}`);
+        } else if (action === 'next-fit') {
+          if (!s.srcCanvas || s.candidates.length < 2) return;
+          s.tapMode = false;
+          s.candIdx = (s.candIdx + 1) % s.candidates.length;
+          s.corners = cloneQuad(s.candidates[s.candIdx].quad);
+          rebuildPreviewSide(sideKey);
+          syncSideVisibility(sideKey);
+          renderA4Preview();
+          showToast(`Switched to Fit ${s.candIdx + 1}/${s.candidates.length}: ${s.candidates[s.candIdx].label}`);
+        } else if (action === 'tap4') {
+          if (!s.srcCanvas) return;
+          s.tapMode = !s.tapMode;
+          s.tapPts = [];
+          updateSideStatus(sideKey);
+          renderCropper(sideKey);
+          if (s.tapMode) showToast('Tap the 4 corners of the card in order (TL, TR, BR, BL).');
+        } else if (action === 'rot-left') {
+          rotateSide(sideKey, -1);
+        } else if (action === 'rot-right') {
+          rotateSide(sideKey, 1);
+        } else if (action === 'reset-box') {
+          if (!s.srcCanvas) return;
+          s.tapMode = false;
+          s.corners = smartInsetQuad(s.srcCanvas.width, s.srcCanvas.height);
+          rebuildPreviewSide(sideKey);
+          syncSideVisibility(sideKey);
+          renderA4Preview();
+          showToast('Reset corners to preset aspect ratio.');
+        } else if (action === 'clear') {
+          clearSide(sideKey);
+        }
+      });
+
+      // Header Quick Sample & Swap Buttons
+      document.getElementById('btn-sample-id').addEventListener('click', () => {
+        if (state.preset !== 'standard' && state.preset !== 'id-4x6') {
+          setPreset('standard');
+        }
+        const kinds = ['aadhaar', 'pan', 'license', 'voter'];
+        for (let i = 0; i < state.copies; i++) {
+          const k = kinds[i % kinds.length];
+          loadCanvasIntoSide('front', makeSampleStandardCard(k, 'front'), i, true);
+          loadCanvasIntoSide('back', makeSampleStandardCard(k, 'back'), i, true);
+        }
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        renderPairTabs();
+        renderA4Preview();
+        showToast(state.copies > 1
+          ? `Loaded ${state.copies} different sample IDs (Aadhaar, PAN, License...) on one sheet!`
+          : 'Loaded sample tilted Standard ID — edges auto-detected!');
+      });
+
+      document.getElementById('btn-sample-passport').addEventListener('click', () => {
+        setPreset('passport-open');
+        loadCanvasIntoSide('front', makeSamplePassportSpread('front'), 0, true);
+        loadCanvasIntoSide('back', makeSamplePassportSpread('back'), 0, true);
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        renderA4Preview();
+        showToast('Loaded Open 2-Page Passport Spread (Top & Bottom on A4)!');
+      });
+
+      document.getElementById('btn-swap-sides').addEventListener('click', swapFrontBack);
+
+      // Enhancement Controls
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.enhance.filter = btn.dataset.filter;
+          updateUI();
+          reapplyEnhancementAll();
+        });
+      });
+
+      elSlBright.addEventListener('input', () => {
+        state.enhance.brightness = Number(elSlBright.value);
+        elValBright.textContent = String(state.enhance.brightness);
+        reapplyEnhancementAll();
+      });
+
+      elSlContrast.addEventListener('input', () => {
+        state.enhance.contrast = Number(elSlContrast.value);
+        elValContrast.textContent = String(state.enhance.contrast);
+        reapplyEnhancementAll();
+      });
+
+      elSlSharp.addEventListener('input', () => {
+        state.enhance.sharpness = Number(elSlSharp.value);
+        elValSharp.textContent = String(state.enhance.sharpness);
+        reapplyEnhancementAll();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.enhance = { filter: 'original', brightness: 0, contrast: 0, sharpness: 15 };
+        updateUI();
+        reapplyEnhancementAll();
+        showToast('Filters reset to default.');
+      });
+
+      // Sheet Layout Controls
+      document.getElementById('btn-arr-side').addEventListener('click', () => {
+        state.layout = 'side-by-side';
+        updateUI();
+        renderA4Preview();
+      });
+
+      document.getElementById('btn-arr-top').addEventListener('click', () => {
+        state.layout = 'top-bottom';
+        updateUI();
+        renderA4Preview();
+      });
+
+      elSelCopies.addEventListener('change', () => {
+        state.copies = Number(elSelCopies.value);
+        if (state.activePair >= state.copies) {
+          state.activePair = Math.max(0, state.copies - 1);
+        }
+        updateUI();
+        syncSideVisibility('front');
+        syncSideVisibility('back');
+        renderA4Preview();
+        if (state.copies > 1) {
+          showToast(`${state.copies} different cards ready on this sheet! Switch tabs to upload each card.`);
+        }
+      });
+
+      elSlTop.addEventListener('input', () => {
+        state.topMargin = Number(elSlTop.value);
+        elValTop.textContent = `${state.topMargin} mm`;
+        renderA4Preview();
+      });
+
+      elSlGap.addEventListener('input', () => {
+        state.gap = Number(elSlGap.value);
+        elValGap.textContent = `${state.gap} mm`;
+        renderA4Preview();
+      });
+
+      document.querySelectorAll('[data-cut]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cut = btn.dataset.cut;
+          updateUI();
+          renderA4Preview();
+        });
+      });
+
+      elSlOffset.addEventListener('input', () => {
+        state.cutOffset = parseFloat(elSlOffset.value) || 2.0;
+        elValOffset.textContent = `${state.cutOffset.toFixed(1)} mm`;
+        renderA4Preview();
+      });
+
+      // Print & 300 DPI Downloads (JPG + Pure-JS Offline PDF)
+      function hasAnyUploadedSide() {
+        for (let i = 0; i < state.copies; i++) {
+          if (state.pairs[i].front.srcCanvas || state.pairs[i].back.srcCanvas) return true;
+        }
+        return false;
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const base64 = dataUrl.split(',')[1];
+        const bin = atob(base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function buildPdfFromJpeg(jpegBytes, imgW, imgH, pageWmm, pageHmm) {
+        const enc = new TextEncoder();
+        const ptW = ((pageWmm / 25.4) * 72).toFixed(2);
+        const ptH = ((pageHmm / 25.4) * 72).toFixed(2);
+        const contentStream = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
+        const contentBytes = enc.encode(contentStream);
+
+        const chunks = [];
+        const offsets = [0];
+        let pos = 0;
+
+        function pushStr(str) {
+          const b = enc.encode(str);
+          chunks.push(b);
+          pos += b.length;
+        }
+
+        function pushBytes(b) {
+          chunks.push(b);
+          pos += b.length;
+        }
+
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+        offsets.push(pos);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets.push(pos);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        offsets.push(pos);
+        pushStr(
+          `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] ` +
+          `/Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`
+        );
+
+        offsets.push(pos);
+        pushStr(
+          `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+        );
+        pushBytes(jpegBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        offsets.push(pos);
+        pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr('endstream\nendobj\n');
+
+        const xrefPos = pos;
+        pushStr(`xref\n0 ${offsets.length}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function triggerDirectPrint() {
+        if (!hasAnyUploadedSide()) {
+          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          return;
+        }
+        const p = PRESETS[state.preset];
+        showToast(`Preparing exact 1:1 ${p.paperName} print sheet (300 DPI)...`);
+        setTimeout(() => {
+          try {
+            updatePrintPageStyle();
+            const sheet = buildFull300DpiSheet();
+            const dataUrl = sheet.toDataURL('image/jpeg', 0.96);
+            const img = document.getElementById('print-sheet-img');
+            img.onload = () => {
+              window.print();
+            };
+            img.src = dataUrl;
+          } catch (err) {
+            showToast('Could not generate print sheet.');
+          }
+        }, 30);
+      }
+
+      function downloadJpg() {
+        if (!hasAnyUploadedSide()) {
+          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          return;
+        }
+        const p = PRESETS[state.preset];
+        showToast(`Generating 300 DPI ${p.paperName} JPG...`);
+        setTimeout(() => {
+          try {
+            const sheet = buildFull300DpiSheet();
+            const a = document.createElement('a');
+            a.href = sheet.toDataURL('image/jpeg', 0.96);
+            a.download = `Baby-Xerox-${p.slug}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(`Downloaded Baby-Xerox-${p.slug}.jpg`);
+          } catch (err) {
+            showToast('Failed to export JPG.');
+          }
+        }, 30);
+      }
+
+      function downloadPdf() {
+        if (!hasAnyUploadedSide()) {
+          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          return;
+        }
+        const p = PRESETS[state.preset];
+        showToast(`Generating exact-size ${p.paperName} PDF (300 DPI)...`);
+        setTimeout(() => {
+          try {
+            const sheet = buildFull300DpiSheet();
+            const jpegDataUrl = sheet.toDataURL('image/jpeg', 0.95);
+            const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+            const pdfBlob = buildPdfFromJpeg(jpegBytes, sheet.width, sheet.height, state.paperW, state.paperH);
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Baby-Xerox-${p.slug}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            showToast(`Downloaded Baby-Xerox-${p.slug}.pdf`);
+          } catch (err) {
+            showToast('Failed to export PDF.');
+          }
+        }, 30);
+      }
+
+      elBtnQuickPrint.addEventListener('click', triggerDirectPrint);
+      elBtnPrintMain.addEventListener('click', triggerDirectPrint);
+      elBtnDlJpg.addEventListener('click', downloadJpg);
+      elBtnDlPdf.addEventListener('click', downloadPdf);
+
+      window.addEventListener('resize', () => {
+        const pair = currentPair();
+        if (pair.front.srcCanvas) renderCropper('front');
+        if (pair.back.srcCanvas) renderCropper('back');
+      });
+
+      // Business WhatsApp Copy Button (iFrame-safe execCommand copy)
+      const btnCopyWa = document.getElementById('btn-copy-wa');
+      if (btnCopyWa) {
+        btnCopyWa.addEventListener('click', () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = '9585351755';
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('WhatsApp Number 9585351755 copied!');
+          } catch (_) {
+            showToast('WhatsApp Number: 9585351755');
+          }
+        });
+      }
+
+      // Interactive Occasion Selector for Baby Gifts Customized Song WhatsApp Order
+      const songWaBtn = document.getElementById('btn-order-song-wa');
+      const songWaLabel = document.getElementById('song-wa-label');
+      document.querySelectorAll('.occasion-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.occasion-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const occ = pill.dataset.occasion || 'Custom';
+          const msg = `Hi Baby Gifts! I would like to order a Customized ${occ} Song (Rs. 499/-).`;
+          if (songWaBtn) {
+            songWaBtn.href = `https://wa.me/919585351755?text=${encodeURIComponent(msg)}`;
+          }
+          if (songWaLabel) {
+            songWaLabel.textContent = `Order ${occ} Song on WhatsApp`;
+          }
+        });
+      });
+
+      // Smooth Scroll-Reveal Observer for Promo Section & Footer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // =========================================================================
+      // 9. INITIALIZE APPLICATION
+      // =========================================================================
+      bindCropperEvents('front');
+      bindCropperEvents('back');
+      setPreset('standard');
+      setPasteTarget('front');
+    })();
+  </script>
+</body>
+</html>
