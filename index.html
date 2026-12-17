@@ -6,32 +6,35 @@
   <title>Baby Xerox &amp; Online Services — ID Card Xerox Studio &amp; Baby Gifts</title>
   <style>
     /* =========================================================================
-       1. STRICT LIGHT THEME & ZERO-DEPENDENCY SYSTEM STYLES
+       1. STRICT LIGHT CHRISTMAS THEME & ZERO-DEPENDENCY SYSTEM STYLES
        ========================================================================= */
     :root {
       color-scheme: light only;
-      --bg: #f1f5f9;
+      --bg: #f5f9f6;
       --panel: #ffffff;
-      --subtle: #f8fafc;
-      --border: #cbd5e1;
-      --border-light: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
-      --green: #16a34a;
-      --green-hover: #15803d;
+      --subtle: #f9fbfa;
+      --border: #d5e2da;
+      --border-light: #e6eee9;
+      --text: #14221b;
+      --muted: #5b6e63;
+      --primary: #c81e1e;
+      --primary-hover: #9f1212;
+      --primary-soft: #fef2f2;
+      --primary-border: #fecaca;
+      --green: #15803d;
+      --green-hover: #166534;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
       --amber-bg: #fef3c7;
       --amber-border: #f59e0b;
       --amber-text: #92400e;
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --radius: 12px;
       --radius-sm: 8px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-paper: 0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      --shadow: 0 2px 6px rgba(20, 34, 27, 0.07);
+      --shadow-paper: 0 10px 25px -5px rgba(20, 34, 27, 0.16), 0 4px 10px -4px rgba(20, 34, 27, 0.08);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -39,7 +42,12 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(200, 30, 30, 0.04) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(21, 128, 61, 0.05) 0%, transparent 34%),
+        radial-gradient(rgba(21, 128, 61, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
@@ -49,6 +57,75 @@
     }
 
     button, input, select { font-family: inherit; font-size: inherit; }
+
+    /* =========================================================================
+       CHRISTMAS SNOWFALL & TWINKLING LIGHTS (LIGHTWEIGHT, NON-BLOCKING)
+       ========================================================================= */
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.78; }
+      90% { opacity: 0.65; }
+      100% { transform: translate3d(26px, 108vh, 0) rotate(240deg); opacity: 0; }
+    }
+
+    @keyframes twinkleBulb {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+
+    .xmas-snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+
+    .xmas-snow.snow-off {
+      opacity: 0;
+    }
+
+    .xmas-snow.snow-off .flake {
+      animation-play-state: paused;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10vh;
+      color: #dc2626;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+      user-select: none;
+      will-change: transform;
+      animation: snowFall linear infinite;
+    }
+
+    .flake.f-white { color: #94a3b8; }
+    .flake.f-gold { color: #d97706; }
+    .flake.f-green { color: #16a34a; }
+
+    .xmas-lights {
+      height: 12px;
+      background: linear-gradient(90deg, #991b1b 0%, #166534 25%, #b91c1c 50%, #15803d 75%, #991b1b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 12px;
+      overflow: hidden;
+    }
+
+    .xmas-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      animation: twinkleBulb 1.9s ease-in-out infinite;
+    }
+
+    .xmas-bulb:nth-child(4n+1) { background: #fde047; box-shadow: 0 0 7px #fde047; animation-delay: 0s; }
+    .xmas-bulb:nth-child(4n+2) { background: #ffffff; box-shadow: 0 0 7px #ffffff; animation-delay: 0.45s; }
+    .xmas-bulb:nth-child(4n+3) { background: #fca5a5; box-shadow: 0 0 7px #fca5a5; animation-delay: 0.9s; }
+    .xmas-bulb:nth-child(4n+4) { background: #86efac; box-shadow: 0 0 7px #86efac; animation-delay: 1.35s; }
 
     /* =========================================================================
        SMOOTH SITE-WIDE ANIMATIONS & MICRO-INTERACTIONS
@@ -69,8 +146,8 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.38); }
-      50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.36); }
+      50% { box-shadow: 0 0 0 8px rgba(200, 30, 30, 0); }
     }
 
     @keyframes livePulse {
@@ -135,17 +212,29 @@
     }
 
     .brand-icon {
+      position: relative;
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      background: linear-gradient(135deg, #dc2626, #991b1b);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 6px 14px rgba(200, 30, 30, 0.28);
+      border: 1.5px solid #fde68a;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-icon::after {
+      content: "🎄";
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      font-size: 13px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
     }
 
     .brand:hover .brand-icon {
@@ -168,8 +257,8 @@
     }
 
     .biz-strip {
-      background: linear-gradient(90deg, #eff6ff 0%, #faf5ff 50%, #fdf2f8 100%);
-      border-bottom: 1px solid var(--border-light);
+      background: linear-gradient(90deg, #fef2f2 0%, #fffbeb 50%, #f0fdf4 100%);
+      border-bottom: 1px solid #f3d5d5;
     }
 
     .biz-strip-inner {
@@ -219,22 +308,28 @@
     }
 
     .biz-chip-ig {
-      color: #be185d;
-      border-color: #fbcfe8;
-      background: #fdf2f8;
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
     }
 
     .biz-chip-song {
       color: #ffffff;
-      border-color: transparent;
-      background: linear-gradient(135deg, #9333ea, #ec4899);
+      border-color: #fde68a;
+      background: linear-gradient(135deg, #c81e1e, #15803d);
       animation: pulseGlow 2.4s infinite;
     }
 
-    .biz-chip-traffic {
-      color: #0f172a;
-      border-color: #cbd5e1;
+    .biz-chip-snow {
+      color: #166534;
+      border-color: #bbf7d0;
       background: #ffffff;
+    }
+
+    .biz-chip-traffic {
+      color: #14221b;
+      border-color: #fde68a;
+      background: #fffbeb;
       cursor: default;
     }
 
@@ -289,7 +384,7 @@
       border-color: var(--primary);
       background: var(--primary-soft);
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 4px 10px rgba(200, 30, 30, 0.14);
     }
 
     .preset-pill:active {
@@ -297,21 +392,10 @@
     }
 
     .preset-pill.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: #991b1b;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
-    }
-
-    .preset-pill:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .preset-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(200, 30, 30, 0.28);
     }
 
     .preset-pill .dim-tag {
@@ -407,22 +491,17 @@
     }
 
     .card:hover {
-      box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 8px 22px -6px rgba(20, 34, 27, 0.11);
     }
 
     .card.active-target {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16), 0 8px 20px -6px rgba(37, 99, 235, 0.14);
-    }
-
-    .card.active-target {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14), var(--shadow);
+      box-shadow: 0 0 0 2px rgba(200, 30, 30, 0.18), 0 8px 20px -6px rgba(200, 30, 30, 0.14);
     }
 
     .card-head {
       padding: 10px 14px;
-      background: var(--subtle);
+      background: linear-gradient(90deg, #fffafa 0%, #f8fbf9 100%);
       border-bottom: 1px solid var(--border-light);
       display: flex;
       flex-wrap: wrap;
@@ -444,7 +523,7 @@
 
     /* Multi-Card Pair Switcher Bar (Different IDs on Same A4 Sheet) */
     .pair-switcher {
-      background: var(--panel);
+      background: linear-gradient(135deg, #ffffff 0%, #fef9f9 100%);
       border: 1px solid var(--primary-border);
       border-radius: var(--radius);
       padding: 10px 12px;
@@ -465,7 +544,7 @@
     .pair-switcher-title {
       font-size: 12.5px;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #991b1b;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -500,10 +579,10 @@
     }
 
     .pair-tab.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #dc2626, #991b1b);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 4px 10px rgba(200, 30, 30, 0.26);
     }
 
     .pair-dot {
@@ -539,11 +618,11 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 12px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
+      background: linear-gradient(90deg, #fef2f2 0%, #f0fdf4 100%);
+      border: 1px solid #fecaca;
       border-radius: var(--radius-sm);
       font-size: 12.5px;
-      color: #1e3a8a;
+      color: #991b1b;
       font-weight: 600;
     }
 
@@ -591,11 +670,6 @@
       transform: translateY(0) scale(0.97);
     }
 
-    .btn:hover:not(:disabled) {
-      background: var(--subtle);
-      border-color: #94a3b8;
-    }
-
     .btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
@@ -624,7 +698,7 @@
     }
 
     .btn-soft:hover:not(:disabled) {
-      background: #dbeafe;
+      background: #fee2e2;
     }
 
     .btn-green {
@@ -639,14 +713,14 @@
     }
 
     .btn-slate {
-      background: #1e293b;
-      border-color: #1e293b;
+      background: #14532d;
+      border-color: #14532d;
       color: #ffffff;
     }
 
     .btn-slate:hover:not(:disabled) {
-      background: #0f172a;
-      border-color: #0f172a;
+      background: #052e16;
+      border-color: #052e16;
     }
 
     .btn-print-big {
@@ -655,8 +729,9 @@
       font-size: 15px;
       font-weight: 800;
       border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 60%, #991b1b 100%);
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 6px 16px rgba(200, 30, 30, 0.28);
     }
 
     .btn-print-big::after {
@@ -666,7 +741,7 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent);
       transform: translateX(-140%) skewX(-20deg);
       animation: shimmerSweep 3.4s infinite;
       pointer-events: none;
@@ -676,9 +751,9 @@
       margin-top: 8px;
       padding: 7px 10px;
       border-radius: 8px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: #1e3a8a;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
       font-size: 11.5px;
       font-weight: 600;
       line-height: 1.35;
@@ -728,17 +803,12 @@
       border-color: var(--primary);
       background: var(--primary-soft);
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 8px 18px -8px rgba(200, 30, 30, 0.22);
     }
 
     .dropzone svg {
       transition: transform 0.25s ease;
       animation: floatSoft 3s ease-in-out infinite;
-    }
-
-    .dropzone:hover, .dropzone.drag-over {
-      border-color: var(--primary);
-      background: var(--primary-soft);
     }
 
     .dropzone h3 {
@@ -793,12 +863,12 @@
 
     .tap-banner {
       padding: 6px 12px;
-      background: #dbeafe;
-      color: #1e40af;
+      background: #fee2e2;
+      color: #991b1b;
       font-size: 12px;
       font-weight: 700;
       text-align: center;
-      border-bottom: 1px solid #93c5fd;
+      border-bottom: 1px solid #fca5a5;
     }
 
     /* =========================================================================
@@ -874,7 +944,7 @@
        7. A4 LIVE PREVIEW & PRINT SHEET
        ========================================================================= */
     .a4-wrap {
-      background: #e2e8f0;
+      background: #e6efe9;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px;
@@ -919,9 +989,14 @@
       margin-top: 10px;
       padding: 11px 12px;
       border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #fffafa 0%, #f6fbf8 100%);
+      border: 1px solid #e2d5d5;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .compressor-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(200, 30, 30, 0.14);
     }
 
     .compressor-box:focus-within {
@@ -949,9 +1024,9 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
     }
 
     .comp-input-row {
@@ -1030,9 +1105,25 @@
     }
 
     .btn-teal {
-      background: #0d9488;
-      border-color: #0d9488;
+      background: #15803d;
+      border-color: #15803d;
       color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: #166534;
+      border-color: #166534;
+    }
+
+    .btn-indigo {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    .btn-indigo:hover:not(:disabled) {
+      background: #92400e;
+      border-color: #92400e;
     }
 
     .btn-teal:hover:not(:disabled) {
@@ -1088,13 +1179,14 @@
       bottom: 16px;
       right: 16px;
       z-index: 60;
-      background: #0f172a;
+      background: #14532d;
+      border: 1px solid #fde68a;
       color: #ffffff;
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.28);
       opacity: 0;
       transform: translateY(12px) scale(0.96);
       pointer-events: none;
@@ -1107,7 +1199,7 @@
     }
 
     /* =========================================================================
-       8. BABY GIFTS CUSTOMIZED SONG SHOWCASE & BUSINESS FOOTER
+       8. BABY GIFTS CUSTOMIZED SONG SHOWCASE & BUSINESS FOOTER (CHRISTMAS)
        ========================================================================= */
     .promo-section {
       max-width: 1400px;
@@ -1116,11 +1208,11 @@
     }
 
     .promo-wrapper {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 52%, #fdf2f8 100%);
-      border: 1px solid #e9d5ff;
+      background: linear-gradient(135deg, #ffffff 0%, #fef2f2 48%, #f0fdf4 100%);
+      border: 1.5px solid #fecaca;
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 14px 32px -12px rgba(109, 40, 217, 0.14);
+      box-shadow: 0 14px 32px -12px rgba(185, 28, 28, 0.14);
       display: grid;
       grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 0.95fr);
       gap: 24px;
@@ -1147,9 +1239,9 @@
       align-self: flex-start;
       padding: 5px 12px;
       border-radius: 999px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1d4ed8;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
       font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.03em;
@@ -1194,8 +1286,20 @@
 
     .service-tile:hover {
       transform: translateY(-3px);
-      border-color: #c4b5fd;
-      box-shadow: 0 10px 20px -10px rgba(109, 40, 217, 0.22);
+      border-color: #fca5a5;
+      box-shadow: 0 10px 20px -10px rgba(200, 30, 30, 0.20);
+    }
+
+    .service-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      background: #fef2f2;
     }
 
     .service-ico {
@@ -1251,16 +1355,15 @@
       box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
       border-color: var(--primary);
     }
-
-    /* Vibrant Baby Gifts Custom Song Card (faithful to flyer design) */
+    /* Festive Christmas Baby Gifts Custom Song Card */
     .song-card {
       position: relative;
       border-radius: 22px;
       padding: 26px 22px 22px;
       color: #ffffff;
-      background: radial-gradient(circle at 50% 0%, #3b1363 0%, #1c0c36 55%, #120824 100%);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      box-shadow: 0 20px 40px -12px rgba(49, 16, 86, 0.45);
+      background: radial-gradient(circle at 50% 0%, #991b1b 0%, #5b1016 48%, #143622 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.48);
+      box-shadow: 0 20px 40px -12px rgba(127, 29, 29, 0.45);
       text-align: center;
       overflow: hidden;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
@@ -1268,7 +1371,7 @@
 
     .song-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 26px 48px -12px rgba(88, 28, 135, 0.52);
+      box-shadow: 0 26px 48px -12px rgba(153, 27, 27, 0.52);
     }
 
     .song-icon-box {
@@ -1276,13 +1379,14 @@
       height: 64px;
       margin: 0 auto 14px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #ec4899 0%, #9333ea 55%, #6366f1 100%);
+      background: linear-gradient(135deg, #ef4444 0%, #d97706 55%, #16a34a 100%);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       gap: 5px;
       padding-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(217, 70, 239, 0.48);
+      box-shadow: 0 10px 26px rgba(239, 68, 68, 0.45);
+      border: 1.5px solid rgba(254, 240, 138, 0.6);
       animation: floatSoft 3.2s ease-in-out infinite;
     }
 
@@ -1305,8 +1409,8 @@
     }
 
     .song-price-box {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.30), rgba(236, 72, 153, 0.24));
-      border: 1px solid rgba(216, 180, 254, 0.38);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(245, 158, 11, 0.24));
+      border: 1px solid rgba(253, 230, 138, 0.48);
       border-radius: 16px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -1316,7 +1420,7 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: #f0abfc;
+      color: #fde68a;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
@@ -1344,8 +1448,8 @@
     }
 
     .song-details-box {
-      background: rgba(15, 23, 42, 0.56);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(12, 32, 20, 0.58);
+      border: 1px solid rgba(253, 230, 138, 0.24);
       border-radius: 16px;
       padding: 14px 16px;
       text-align: left;
@@ -1355,7 +1459,7 @@
     .song-details-title {
       font-size: 12px;
       font-weight: 800;
-      color: #f472b6;
+      color: #fde047;
       letter-spacing: 0.05em;
       margin: 0 0 10px;
       display: flex;
@@ -1415,8 +1519,8 @@
     }
 
     .occasion-pill:hover, .occasion-pill.active {
-      background: rgba(236, 72, 153, 0.32);
-      border-color: #f472b6;
+      background: rgba(245, 158, 11, 0.34);
+      border-color: #fde047;
       transform: translateY(-2px);
     }
 
@@ -1473,7 +1577,7 @@
     }
 
     .traffic-card {
-      background: #ffffff;
+      background: linear-gradient(135deg, #ffffff 0%, #f9fdf9 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px 20px;
@@ -1564,10 +1668,10 @@
       margin-top: 2px;
     }
 
-    /* Clean Light Business Footer */
+    /* Clean Light Christmas Business Footer */
     .site-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      background: linear-gradient(90deg, #ffffff 0%, #fef9f9 50%, #f6fbf8 100%);
+      border-top: 2px solid #fecaca;
       padding: 18px 16px;
     }
 
@@ -1614,9 +1718,13 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
+        background-image: none !important;
         overflow: hidden !important;
       }
       body > *:not(#print-sheet-container) {
+        display: none !important;
+      }
+      #xmas-snow {
         display: none !important;
       }
       #print-sheet-container {
@@ -1644,8 +1752,33 @@
 </head>
 <body>
 
+  <!-- GENTLE PURE-CSS CHRISTMAS SNOWFALL OVERLAY (NON-BLOCKING & HIDDEN ON PRINT) -->
+  <div id="xmas-snow" class="xmas-snow" aria-hidden="true">
+    <span class="flake f-white" style="left:4%; font-size:14px; animation-duration:11s; animation-delay:-2s;">❄</span>
+    <span class="flake" style="left:11%; font-size:11px; animation-duration:14s; animation-delay:-7s;">❅</span>
+    <span class="flake f-gold" style="left:18%; font-size:12px; animation-duration:12s; animation-delay:-4s;">✦</span>
+    <span class="flake f-white" style="left:25%; font-size:16px; animation-duration:15s; animation-delay:-9s;">❄</span>
+    <span class="flake f-green" style="left:33%; font-size:11px; animation-duration:13s; animation-delay:-1s;">❅</span>
+    <span class="flake f-white" style="left:42%; font-size:13px; animation-duration:10s; animation-delay:-6s;">❄</span>
+    <span class="flake" style="left:50%; font-size:12px; animation-duration:14.5s; animation-delay:-3s;">❅</span>
+    <span class="flake f-gold" style="left:58%; font-size:11px; animation-duration:11.5s; animation-delay:-8s;">✦</span>
+    <span class="flake f-white" style="left:66%; font-size:15px; animation-duration:13.5s; animation-delay:-5s;">❄</span>
+    <span class="flake f-green" style="left:74%; font-size:12px; animation-duration:12.5s; animation-delay:-10s;">❅</span>
+    <span class="flake f-white" style="left:82%; font-size:14px; animation-duration:10.5s; animation-delay:-2.5s;">❄</span>
+    <span class="flake" style="left:90%; font-size:11px; animation-duration:15.5s; animation-delay:-6.5s;">❅</span>
+    <span class="flake f-gold" style="left:96%; font-size:13px; animation-duration:12s; animation-delay:-1.5s;">✦</span>
+  </div>
+
   <!-- TOP STICKY HEADER -->
   <header class="header">
+    <!-- Festive Twinkling Christmas Lights Bar -->
+    <div class="xmas-lights" aria-hidden="true">
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+    </div>
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -1657,8 +1790,8 @@
           </svg>
         </div>
         <div>
-          <h1>Baby Xerox &amp; Online Services</h1>
-          <p>Exact-Size ID Card &amp; Passport Print Studio • Baby Gifts Customized Songs</p>
+          <h1>Baby Xerox &amp; Online Services 🎄</h1>
+          <p>Merry Christmas! Exact-Size ID Card, A4 &amp; Passport Print Studio • Baby Gifts Songs</p>
         </div>
       </div>
 
@@ -1674,14 +1807,17 @@
     <!-- BUSINESS CONTACT & BABY GIFTS QUICK BAR -->
     <div class="biz-strip">
       <div class="biz-strip-inner">
-        <span style="font-weight:700; color:#334155;">
-          Welcome to <strong style="color:#1e3a8a;">Baby Xerox &amp; Online Services</strong> — Send ID / A4 photos on WhatsApp for quick print!
+        <span style="font-weight:700; color:#14532d;">
+          🎅 <strong style="color:#b91c1c;">Merry Christmas from Baby Xerox &amp; Online Services!</strong> — Send ID / A4 photos on WhatsApp for quick print!
         </span>
         <div class="biz-links">
+          <button id="btn-toggle-snow" type="button" class="biz-chip biz-chip-snow" title="Toggle Christmas Snowfall">
+            ❄️ Snow: ON
+          </button>
           <a href="#traffic-counter-section" class="biz-chip biz-chip-traffic" title="Live Website Visitor Counter">
             <span class="live-dot" aria-hidden="true"></span> Visitors: <strong id="hdr-visit-count">--</strong>
           </a>
-          <a href="https://wa.me/919585351755?text=Hi%20Baby%20Xerox%20%26%20Online%20Services!%20I%20need%20ID%20Card%20Xerox%20%2F%20Print%20service." target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
+          <a href="https://wa.me/919585351755?text=Hi%20Baby%20Xerox%20%26%20Online%20Services!%20Merry%20Christmas!%20I%20need%20ID%20Card%20Xerox%20%2F%20Print%20service." target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
             💬 WhatsApp: 9585351755
           </a>
           <button id="btn-copy-wa" type="button" class="biz-chip" title="Copy WhatsApp Number">
@@ -1691,7 +1827,7 @@
             📸 @babygifts_2021
           </a>
           <a href="#custom-song-section" class="biz-chip biz-chip-song">
-            🎵 Custom Song ₹499/-
+            🎁 Christmas Song ₹499/-
           </a>
         </div>
       </div>
@@ -1760,7 +1896,7 @@
       <!-- Ctrl+V Paste Status Banner -->
       <div class="paste-banner">
         <span>WhatsApp Web Quick Paste (<span class="kbd">Ctrl + V</span>): <strong id="paste-target-label">Front Side</strong></span>
-        <span style="font-size:11.5px; color:#3b82f6;">Click either card below to switch paste target</span>
+        <span style="font-size:11.5px; color:#15803d;">Click either card below to switch paste target</span>
       </div>
 
       <!-- CARD 1: FRONT SIDE -->
@@ -1786,7 +1922,7 @@
 
         <div id="upload-front" class="card-body">
           <div id="dropzone-front" class="dropzone" data-side="front">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c81e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -1804,7 +1940,7 @@
           </div>
           <div class="crop-footer">
             <span>Drag corners (<strong>1-TL</strong>–<strong>4-BL</strong>), white edge bars, or inside box to move.</span>
-            <span id="status-front" style="font-weight:700; color:#2563eb;"></span>
+            <span id="status-front" style="font-weight:700; color:#c81e1e;"></span>
           </div>
         </div>
       </section>
@@ -1832,7 +1968,7 @@
 
         <div id="upload-back" class="card-body">
           <div id="dropzone-back" class="dropzone" data-side="back">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c81e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -1850,7 +1986,7 @@
           </div>
           <div class="crop-footer">
             <span>Drag corners (<strong>1-TL</strong>–<strong>4-BL</strong>), white edge bars, or inside box to move.</span>
-            <span id="status-back" style="font-weight:700; color:#2563eb;"></span>
+            <span id="status-back" style="font-weight:700; color:#c81e1e;"></span>
           </div>
         </div>
       </section>
@@ -1892,7 +2028,7 @@
       <section class="card">
         <div class="card-head">
           <h2 id="preview-title" class="card-title">Live A4 Sheet Preview (210 × 297 mm)</h2>
-          <span id="preview-badge" style="font-size:11.5px; font-weight:700; color:#2563eb;">85.6 × 54 mm</span>
+          <span id="preview-badge" style="font-size:11.5px; font-weight:700; color:#c81e1e;">85.6 × 54 mm</span>
         </div>
 
         <div class="card-body">
@@ -2004,11 +2140,11 @@
 
       <!-- Left Column: Business Details & Services -->
       <div class="biz-info-pane">
-        <span class="biz-badge">✨ Baby Xerox &amp; Online Services • Baby Gifts</span>
-        <h2>All Xerox, Online Services &amp; Personalized Gift Songs in One Place!</h2>
+        <span class="biz-badge">🎄 Christmas Special • Baby Xerox &amp; Online Services • Baby Gifts</span>
+        <h2>Merry Christmas! All Xerox, Online Services &amp; Gift Songs in One Place!</h2>
         <p>
-          Fast, crisp exact-size ID card prints, passport spreads, 4×6 laminated photo cards, online e-services, and heartfelt
-          <strong>Customized Songs by Baby Gifts</strong> crafted specially for your loved ones.
+          Celebrate this festive season with fast, crisp exact-size ID card prints, A4 document scans, passport spreads, 4×6 photo cards, online e-services, and heartfelt
+          <strong>Customized Christmas &amp; Gift Songs by Baby Gifts</strong>!
         </p>
 
         <div class="service-grid">
@@ -2082,14 +2218,14 @@
         </div>
 
         <div class="occasion-row" role="group" aria-label="Select Song Occasion">
-          <button type="button" class="occasion-pill active" data-occasion="Birthday">🎂 Birthday</button>
+          <button type="button" class="occasion-pill active" data-occasion="Christmas">🎄 Christmas</button>
+          <button type="button" class="occasion-pill" data-occasion="Birthday">🎂 Birthday</button>
           <button type="button" class="occasion-pill" data-occasion="Wedding">💍 Wedding</button>
           <button type="button" class="occasion-pill" data-occasion="Anniversary">💗 Anniversary</button>
           <button type="button" class="occasion-pill" data-occasion="Baby Shower">👶 Baby Shower</button>
         </div>
 
-        <a id="btn-order-song-wa" href="https://wa.me/919585351755?text=Hi%20Baby%20Gifts!%20I%20would%20like%20to%20order%20a%20Customized%20Birthday%20Song%20(Rs.%20499%2F-)." target="_blank" rel="noopener noreferrer" class="song-cta song-cta-wa">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <a id="btn-order-song-wa" href="https://wa.me/919585351755?text=Hi%20Baby%20Gifts!%20I%20would%20like%20to%20order%20a%20Customized%20Christmas%20Song%20(Rs.%20499%2F-)." target="_blank" rel="noopener noreferrer" class="song-cta song-cta-wa">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 13.97c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.41z"/>
           </svg>
           <span id="song-wa-label">Order Custom Song on WhatsApp</span>
@@ -2148,12 +2284,12 @@
   <footer class="site-footer reveal">
     <div class="footer-inner">
       <div>
-        <span class="footer-brand">Baby Xerox &amp; Online Services</span> • Fast ID Card Xerox, Passport Print &amp; Baby Gifts Custom Songs
+        <span class="footer-brand">🎄 Baby Xerox &amp; Online Services</span> • Wishing You a Merry Christmas &amp; Happy New Year!
       </div>
       <div class="footer-links">
         <a href="https://wa.me/919585351755" target="_blank" rel="noopener noreferrer">WhatsApp: 9585351755</a>
         <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer">Instagram: @babygifts_2021</a>
-        <a href="#custom-song-section">Custom Song Package (₹499/-)</a>
+        <a href="#custom-song-section">Christmas Song Gift (₹499/-)</a>
       </div>
     </div>
   </footer>
@@ -5893,6 +6029,17 @@
       // =========================================================================
       // 10. INITIALIZE APPLICATION
       // =========================================================================
+      // 10. INITIALIZE APPLICATION & CHRISTMAS SNOW TOGGLE
+      // =========================================================================
+      const elXmasSnow = document.getElementById('xmas-snow');
+      const elBtnToggleSnow = document.getElementById('btn-toggle-snow');
+      if (elXmasSnow && elBtnToggleSnow) {
+        elBtnToggleSnow.addEventListener('click', () => {
+          const isOff = elXmasSnow.classList.toggle('snow-off');
+          elBtnToggleSnow.textContent = isOff ? '❄️ Snow: OFF' : '❄️ Snow: ON';
+        });
+      }
+
       bindCropperEvents('front');
       bindCropperEvents('back');
       setPreset('standard');
