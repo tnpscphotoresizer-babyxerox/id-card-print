@@ -73,6 +73,11 @@
       50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
     }
 
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
     @keyframes shimmerSweep {
       0% { transform: translateX(-140%) skewX(-20deg); }
       100% { transform: translateX(240%) skewX(-20deg); }
@@ -224,6 +229,23 @@
       border-color: transparent;
       background: linear-gradient(135deg, #9333ea, #ec4899);
       animation: pulseGlow 2.4s infinite;
+    }
+
+    .biz-chip-traffic {
+      color: #0f172a;
+      border-color: #cbd5e1;
+      background: #ffffff;
+      cursor: default;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+      animation: livePulse 1.8s ease-in-out infinite;
     }
 
     .header-actions {
@@ -1294,6 +1316,105 @@
       box-shadow: 0 8px 20px rgba(244, 63, 94, 0.34);
     }
 
+    /* Live Website Traffic & Usage Counter Bar */
+    .traffic-section {
+      max-width: 1400px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+    }
+
+    .traffic-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .traffic-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .traffic-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .traffic-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .traffic-grid { grid-template-columns: 1fr; }
+    }
+
+    .traffic-stat {
+      background: var(--subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .traffic-stat:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+    }
+
+    .traffic-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+    }
+
+    .traffic-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .traffic-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     /* Clean Light Business Footer */
     .site-footer {
       background: #ffffff;
@@ -1394,6 +1515,7 @@
 
       <div class="header-actions">
         <button id="btn-sample-id" type="button" class="btn btn-soft">Sample Standard ID</button>
+        <button id="btn-sample-a4" type="button" class="btn btn-soft">Sample A4 Doc</button>
         <button id="btn-sample-passport" type="button" class="btn btn-soft">Sample Passport 2-Page</button>
         <button id="btn-swap-sides" type="button" class="btn">Swap Front ↔ Back</button>
         <button id="btn-quick-print" type="button" class="btn btn-primary">Direct Print (A4)</button>
@@ -1404,9 +1526,12 @@
     <div class="biz-strip">
       <div class="biz-strip-inner">
         <span style="font-weight:700; color:#334155;">
-          Welcome to <strong style="color:#1e3a8a;">Baby Xerox &amp; Online Services</strong> — Send ID photos on WhatsApp for quick print!
+          Welcome to <strong style="color:#1e3a8a;">Baby Xerox &amp; Online Services</strong> — Send ID / A4 photos on WhatsApp for quick print!
         </span>
         <div class="biz-links">
+          <a href="#traffic-counter-section" class="biz-chip biz-chip-traffic" title="Live Website Visitor Counter">
+            <span class="live-dot" aria-hidden="true"></span> Visitors: <strong id="hdr-visit-count">--</strong>
+          </a>
           <a href="https://wa.me/919585351755?text=Hi%20Baby%20Xerox%20%26%20Online%20Services!%20I%20need%20ID%20Card%20Xerox%20%2F%20Print%20service." target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
             💬 WhatsApp: 9585351755
           </a>
@@ -1421,14 +1546,14 @@
           </a>
         </div>
       </div>
-    </div>
-  </header>
-
-  <!-- 1-CLICK INDIAN ID PRESET BAR -->
-  <section class="preset-strip" aria-label="Card Size Presets">
+  <!-- 1-CLICK INDIAN ID & A4 DOCUMENT PRESET BAR -->
+  <section class="preset-strip" aria-label="Card & Document Size Presets">
     <div class="preset-inner">
       <button type="button" class="preset-pill active" data-preset="standard">
         Standard ID <span class="dim-tag">85.6×54 mm</span>
+      </button>
+      <button type="button" class="preset-pill" data-preset="a4-doc">
+        A4 Document Scan <span class="dim-tag">210×297 mm</span>
       </button>
       <button type="button" class="preset-pill" data-preset="id-4x6">
         ID Card (4×6 Photo) <span class="dim-tag">4×6 in</span>
@@ -1644,14 +1769,16 @@
           <hr style="border:none; border-top:1px solid var(--border-light); margin:14px 0;" />
 
           <!-- Sheet Layout Controls -->
-          <span class="field-label">Arrangement</span>
-          <div class="seg-row seg-2">
-            <button id="btn-arr-side" type="button" class="seg-btn active">Side-by-Side</button>
-            <button id="btn-arr-top" type="button" class="seg-btn">Top &amp; Bottom (Stacked)</button>
+          <div id="arr-section">
+            <span class="field-label">Arrangement</span>
+            <div class="seg-row seg-2">
+              <button id="btn-arr-side" type="button" class="seg-btn active">Side-by-Side</button>
+              <button id="btn-arr-top" type="button" class="seg-btn">Top &amp; Bottom (Stacked)</button>
+            </div>
           </div>
 
           <div class="slider-grid-2">
-            <div>
+            <div id="copies-wrap">
               <label class="field-label" for="sel-copies">Cards (Pairs) per Sheet</label>
               <select id="sel-copies" class="select-box">
                 <option value="1" selected>1 Pair (1 Card — Front &amp; Back)</option>
@@ -1661,12 +1788,12 @@
               </select>
             </div>
             <div>
-              <div class="slider-head"><label for="sl-top">Top Margin (mm)</label><span id="val-top">12 mm</span></div>
-              <input id="sl-top" type="range" min="4" max="60" value="12" />
+              <div class="slider-head"><label id="lbl-top-margin" for="sl-top">Top Margin (mm)</label><span id="val-top">12 mm</span></div>
+              <input id="sl-top" type="range" min="0" max="60" value="12" />
             </div>
           </div>
 
-          <div style="margin-bottom:12px;">
+          <div id="gap-wrap" style="margin-bottom:12px;">
             <div class="slider-head"><label for="sl-gap">Card Gap (mm)</label><span id="val-gap">8 mm</span></div>
             <input id="sl-gap" type="range" min="2" max="30" value="8" />
           </div>
@@ -1800,6 +1927,42 @@
     </div>
   </section>
 
+  <!-- LIVE WEBSITE TRAFFIC & USAGE COUNTER -->
+  <section id="traffic-counter-section" class="traffic-section reveal" aria-label="Website Visitor Traffic Counter">
+    <div class="traffic-card">
+      <div class="traffic-head">
+        <h3 class="traffic-title">
+          <span class="live-dot" aria-hidden="true"></span>
+          Live Website Traffic Counter — Baby Xerox &amp; Online Services
+        </h3>
+        <span id="traffic-status-badge" class="traffic-status">Connecting live counter...</span>
+      </div>
+      <div class="traffic-grid">
+        <div class="traffic-stat">
+          <div class="traffic-ico" aria-hidden="true">👥</div>
+          <div>
+            <div id="stat-total-visits" class="traffic-num">--</div>
+            <div class="traffic-lbl">Total Website Visitors</div>
+          </div>
+        </div>
+        <div class="traffic-stat">
+          <div class="traffic-ico" style="background:#f0fdf4;" aria-hidden="true">📈</div>
+          <div>
+            <div id="stat-today-visits" class="traffic-num">--</div>
+            <div class="traffic-lbl">Today's Visitors (<span id="stat-today-date">Today</span>)</div>
+          </div>
+        </div>
+        <div class="traffic-stat">
+          <div class="traffic-ico" style="background:#faf5ff;" aria-hidden="true">🖨️</div>
+          <div>
+            <div id="stat-total-prints" class="traffic-num">--</div>
+            <div class="traffic-lbl">Total Sheets Printed / Exported</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLEAN LIGHT BUSINESS FOOTER -->
   <footer class="site-footer reveal">
     <div class="footer-inner">
@@ -1859,6 +2022,30 @@
           backTitle: '2. Back Side',
           frontPh: 'FRONT SIDE',
           backPh: 'BACK SIDE'
+        },
+        'a4-doc': {
+          name: 'A4 Document Scan (Full Page A4)',
+          slug: 'A4-Document-Scan',
+          paperName: 'A4',
+          paperLabel: 'A4 Document (210 × 297 mm)',
+          printTipPaper: 'A4',
+          paperW: 210,
+          paperH: 297,
+          cssW: '210mm',
+          cssH: '297mm',
+          w: 210,
+          h: 297,
+          singleSide: true,
+          layout: 'single',
+          cut: 'none',
+          cutOffset: 2.0,
+          topMargin: 0,
+          gap: 0,
+          copies: 1,
+          frontTitle: '1. A4 Document Photo (Full Page)',
+          backTitle: '2. Back Side',
+          frontPh: 'A4 DOCUMENT',
+          backPh: ''
         },
         'id-4x6': {
           name: 'ID Card (4×6 Photo Sheet)',
@@ -2094,6 +2281,11 @@
       const elFitWarn = document.getElementById('fit-warning');
       const elPrevTitle = document.getElementById('preview-title');
       const elPrevBadge = document.getElementById('preview-badge');
+      const elArrSection = document.getElementById('arr-section');
+      const elCopiesWrap = document.getElementById('copies-wrap');
+      const elGapWrap = document.getElementById('gap-wrap');
+      const elLblTopMargin = document.getElementById('lbl-top-margin');
+      const elBtnSwapSides = document.getElementById('btn-swap-sides');
       const elSelCopies = document.getElementById('sel-copies');
       const elSlTop = document.getElementById('sl-top');
       const elValTop = document.getElementById('val-top');
@@ -3253,8 +3445,11 @@
           s.previewEnhanced = null;
           return;
         }
-        const dstW = Math.max(40, Math.round(state.cardW * PREV_MM_PX));
-        const dstH = Math.max(40, Math.round(state.cardH * PREV_MM_PX));
+        // Keep preview warp fast & responsive even on full A4 documents (cap ~420k px)
+        const maxPrevPx = 420000;
+        const mmScale = Math.min(PREV_MM_PX, Math.sqrt(maxPrevPx / Math.max(1, state.cardW * state.cardH)));
+        const dstW = Math.max(40, Math.round(state.cardW * mmScale));
+        const dstH = Math.max(40, Math.round(state.cardH * mmScale));
         s.previewWarped = warpCanvasToSize(s.srcCanvas, s.corners, dstW, dstH);
         s.previewEnhanced = enhanceCanvas(s.previewWarped);
       }
@@ -3720,6 +3915,7 @@
       }
 
       function computeMaxPairs() {
+        if (PRESETS[state.preset].singleSide) return 1;
         const offMm = state.cut === 'offset' ? state.cutOffset : 0;
         if (state.layout === 'side-by-side') {
           const usableH = state.paperH - state.topMargin - offMm - 4;
@@ -3780,12 +3976,30 @@
       }
 
       function computeSheetSlots(mmPx) {
+        const p = PRESETS[state.preset];
+        const sheetW = state.paperW * mmPx;
+        const sheetH = state.paperH * mmPx;
+
+        // Single Full-Page A4 Document Scan mode (edge-to-edge 210 × 297 mm or inset by Page Margin)
+        if (p.singleSide) {
+          const m = clamp(state.topMargin, 0, 25);
+          const availW = Math.max(40, state.paperW - m * 2);
+          const availH = Math.max(40, state.paperH - m * 2);
+          const sc = Math.min(availW / state.cardW, availH / state.cardH);
+          const dw = state.cardW * sc * mmPx;
+          const dh = state.cardH * sc * mmPx;
+          const x = (sheetW - dw) * 0.5;
+          const y = (sheetH - dh) * 0.5;
+          return {
+            slots: [{ pairIdx: 0, sideKey: 'front', x, y, w: dw, h: dh }],
+            overflow: false
+          };
+        }
+
         const cw = state.cardW * mmPx;
         const ch = state.cardH * mmPx;
         const gapPx = state.gap * mmPx;
         const topPx = state.topMargin * mmPx;
-        const sheetW = state.paperW * mmPx;
-        const sheetH = state.paperH * mmPx;
         const offPx = state.cut === 'offset' ? state.cutOffset * mmPx : 0;
 
         const slots = [];
@@ -3954,6 +4168,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, sheet.width, sheet.height);
 
+        const p = PRESETS[state.preset];
         const cardPxW = Math.round(state.cardW * PRINT_MM_PX);
         const cardPxH = Math.round(state.cardH * PRINT_MM_PX);
         const { slots } = computeSheetSlots(PRINT_MM_PX);
@@ -3961,7 +4176,9 @@
         for (const slot of slots) {
           const s = getSide(slot.sideKey, slot.pairIdx);
           if (!s.srcCanvas) continue;
-          const warped = warpCanvasToSize(s.srcCanvas, s.corners, cardPxW, cardPxH);
+          const dstW = p.singleSide ? Math.max(100, Math.round(slot.w)) : cardPxW;
+          const dstH = p.singleSide ? Math.max(100, Math.round(slot.h)) : cardPxH;
+          const warped = warpCanvasToSize(s.srcCanvas, s.corners, dstW, dstH);
           const enhanced = enhanceCanvas(warped);
           drawSlot(ctx, enhanced, slot.x, slot.y, slot.w, slot.h, '', PRINT_MM_PX, false, false);
         }
@@ -4160,10 +4377,23 @@
 
       function updateUI() {
         const p = PRESETS[state.preset];
+        const isSingle = !!p.singleSide;
 
         document.querySelectorAll('.preset-pill').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.preset === state.preset);
         });
+
+        // Toggle single-page A4 Document UI vs front/back ID card UI
+        dom.back.card.classList.toggle('hidden', isSingle);
+        elPairSwitcher.classList.toggle('hidden', isSingle);
+        elArrSection.classList.toggle('hidden', isSingle);
+        elCopiesWrap.classList.toggle('hidden', isSingle);
+        elGapWrap.classList.toggle('hidden', isSingle);
+        elBtnSwapSides.classList.toggle('hidden', isSingle);
+        if (isSingle) {
+          state.pasteTarget = 'front';
+          state.activePair = 0;
+        }
 
         elCustomBar.classList.toggle('hidden', state.preset !== 'custom');
         if (state.preset === 'custom') {
@@ -4188,6 +4418,9 @@
         });
         elSelCopies.value = String(state.copies);
 
+        elLblTopMargin.textContent = isSingle ? 'Page Margin (mm)' : 'Top Margin (mm)';
+        elSlTop.min = isSingle ? '0' : '4';
+        elSlTop.max = isSingle ? '20' : '60';
         elSlTop.value = state.topMargin;
         elValTop.textContent = `${state.topMargin} mm`;
         elSlGap.value = state.gap;
@@ -4364,87 +4597,108 @@
         return c;
       }
 
-      function makeSamplePassportSpread(side) {
-        const W = 1040, H = 760;
+      function makeSampleA4Document() {
+        const W = 840, H = 1120;
         const c = document.createElement('canvas');
         c.width = W; c.height = H;
         const ctx = c.getContext('2d');
 
-        // Light gray scanner glass background
-        ctx.fillStyle = '#d1d5db';
+        // Dark wooden desk background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#6b472b');
+        bg.addColorStop(1, '#472d18');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
+        // Slightly tilted A4 white paper sheet with soft shadow
         ctx.save();
         ctx.translate(W * 0.5, H * 0.5);
-        ctx.rotate(side === 'front' ? -0.02 : 0.02);
+        ctx.rotate(-0.045);
 
-        const cw = 840, ch = 596;
-        ctx.fillStyle = '#f8fafc';
-        ctx.strokeStyle = '#94a3b8';
-        ctx.lineWidth = 4;
-        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
-        ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+        const pw = 620, ph = 876;
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = '#fdfcf8';
+        ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+        ctx.shadowColor = 'transparent';
 
-        // Center spine crease
-        const crease = ctx.createLinearGradient(-16, 0, 16, 0);
-        crease.addColorStop(0, 'rgba(15,23,42,0)');
-        crease.addColorStop(0.5, 'rgba(15,23,42,0.18)');
-        crease.addColorStop(1, 'rgba(15,23,42,0)');
-        ctx.fillStyle = crease;
-        ctx.fillRect(-16, -ch / 2, 32, ch);
+        // Document Header & Official Border
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-pw / 2 + 28, -ph / 2 + 28, pw - 56, ph - 56);
 
-        // Left page content
         ctx.fillStyle = '#1e3a8a';
-        ctx.font = 'bold 20px system-ui, sans-serif';
-        ctx.fillText('REPUBLIC OF INDIA  •  PASSPORT', -cw / 2 + 28, -ch / 2 + 46);
+        ctx.font = '900 22px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GOVERNMENT OF TAMIL NADU', 0, -ph / 2 + 86);
+        ctx.font = 'bold 16px system-ui, sans-serif';
+        ctx.fillStyle = '#334155';
+        ctx.fillText('SAMPLE A4 DOCUMENT / CERTIFICATE SCAN', 0, -ph / 2 + 116);
 
-        if (side === 'front') {
-          ctx.fillStyle = '#cbd5e1';
-          ctx.fillRect(-cw / 2 + 28, -ch / 2 + 76, 130, 168);
-          ctx.fillStyle = '#475569';
-          ctx.beginPath(); ctx.arc(-cw / 2 + 93, -ch / 2 + 132, 30, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(-cw / 2 + 93, -ch / 2 + 220, 48, Math.PI, 0); ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-pw / 2 + 54, -ph / 2 + 138);
+        ctx.lineTo(pw / 2 - 54, -ph / 2 + 138);
+        ctx.stroke();
 
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 17px system-ui, sans-serif';
-          ctx.fillText('Surname: CHANDRAN', -cw / 2 + 176, -ch / 2 + 106);
-          ctx.fillText('Given Name: PARTHIBAN', -cw / 2 + 176, -ch / 2 + 138);
-          ctx.font = '600 15px system-ui, sans-serif';
-          ctx.fillStyle = '#334155';
-          ctx.fillText('Nationality: INDIAN', -cw / 2 + 176, -ch / 2 + 172);
-          ctx.fillText('DOB: 20/08/1995   Sex: M', -cw / 2 + 176, -ch / 2 + 204);
-          ctx.fillText('Passport No: AM720538', -cw / 2 + 176, -ch / 2 + 236);
+        // Body lines & sample table
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px system-ui, sans-serif';
+        const lx = -pw / 2 + 56;
+        ctx.fillText('Certificate No: TN-2026-BX-009585', lx, -ph / 2 + 180);
+        ctx.fillText('Applicant Name: KARTHIK SUBRAMANIAN', lx, -ph / 2 + 214);
+        ctx.fillText('Service Center: Baby Xerox & Online Services', lx, -ph / 2 + 248);
 
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '700 15px monospace';
-          ctx.fillText('P<INDCHANDRAN<<PARTHIBAN<<<<<<<<<<<<<<<<<<<<', -cw / 2 + 24, ch / 2 - 58);
-          ctx.fillText('AM720538<7IND9508200M36010512076195725226<82', -cw / 2 + 24, ch / 2 - 30);
+        // Mock marks / details table
+        let ty = -ph / 2 + 296;
+        ctx.fillStyle = '#eff6ff';
+        ctx.fillRect(lx, ty, pw - 112, 34);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(lx, ty, pw - 112, 230);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText('S.No     Description / Subject', lx + 14, ty + 22);
+        ctx.fillText('Status / Score', lx + 350, ty + 22);
 
-          // Right page (Visa Page 3)
-          ctx.fillStyle = '#64748b';
-          ctx.font = '700 16px system-ui, sans-serif';
-          ctx.fillText('VISA / वीज़ा', 42, -ch / 2 + 46);
-          ctx.fillText('Page 3', cw / 2 - 90, ch / 2 - 26);
-        } else {
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 17px system-ui, sans-serif';
-          ctx.fillText('Name of Father: CHANDRAN', -cw / 2 + 28, -ch / 2 + 104);
-          ctx.fillText('Name of Mother: MUTHU LAKSHMI', -cw / 2 + 28, -ch / 2 + 136);
-          ctx.font = '600 16px system-ui, sans-serif';
-          ctx.fillStyle = '#334155';
-          ctx.fillText('Address:', -cw / 2 + 28, -ch / 2 + 188);
-          ctx.fillText('174B/1, RADHAPURAM ROAD', -cw / 2 + 28, -ch / 2 + 220);
-          ctx.fillText('VALLIYOOR, TIRUNELVELI RURAL', -cw / 2 + 28, -ch / 2 + 250);
-          ctx.fillText('PIN: 627117, TAMIL NADU, INDIA', -cw / 2 + 28, -ch / 2 + 280);
-          ctx.fillText('File No: MD2076195725226', -cw / 2 + 28, ch / 2 - 54);
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 14px system-ui, sans-serif';
+        const rows = [
+          ['01.', 'Auto 4-Corner Edge Detection', 'VERIFIED'],
+          ['02.', 'Perspective Straightening (A4)', '210 × 297 mm'],
+          ['03.', 'Magic Scan / Crisp B&W Xerox', '300 DPI'],
+          ['04.', 'Direct 1:1 A4 Print & PDF Export', 'READY']
+        ];
+        rows.forEach((r, idx) => {
+          const ry = ty + 62 + idx * 42;
+          ctx.beginPath(); ctx.moveTo(lx, ry - 26); ctx.lineTo(lx + pw - 112, ry - 26); ctx.stroke();
+          ctx.fillText(`${r[0]}       ${r[1]}`, lx + 14, ry);
+          ctx.fillText(r[2], lx + 350, ry);
+        });
 
-          // Right page (Visa Page 34)
-          ctx.fillStyle = '#64748b';
-          ctx.font = '700 16px system-ui, sans-serif';
-          ctx.fillText('Page 34', 42, -ch / 2 + 46);
-          ctx.fillText('VISA / वीज़ा', cw / 2 - 140, ch / 2 - 26);
-        }
+        // Paragraph lines
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 13.5px system-ui, sans-serif';
+        ctx.fillText('This is a sample tilted WhatsApp photo of an A4 paper document.', lx, ty + 276);
+        ctx.fillText('Try "Magic Scan" or "Crisp B&W Xerox" filter below for a clean white', lx, ty + 300);
+        ctx.fillText('photocopy finish, then click Direct Print (A4 1:1) or Download PDF.', lx, ty + 324);
 
+        // Stamp & signature block
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(lx + 80, ph / 2 - 120, 44, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#2563eb';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BABY XEROX', lx + 80, ph / 2 - 122);
+        ctx.fillText('VERIFIED', lx + 80, ph / 2 - 108);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText('Authorized Signatory', pw / 2 - 135, ph / 2 - 96);
         ctx.restore();
         return c;
       }
@@ -4579,16 +4833,19 @@
             e.preventDefault();
             const file = item.getAsFile();
             if (!file) return;
-            const targetSide = state.pasteTarget;
-            const targetPair = state.activePair;
+            const isSingle = !!PRESETS[state.preset].singleSide;
+            const targetSide = isSingle ? 'front' : state.pasteTarget;
+            const targetPair = isSingle ? 0 : state.activePair;
             loadFileIntoSide(targetSide, file, targetPair);
 
             // Auto-advance paste target for speedy WhatsApp workflow
-            if (targetSide === 'front' && !getSide('back', targetPair).srcCanvas) {
-              setPasteTarget('back');
-            } else if (targetSide === 'back' && targetPair + 1 < state.copies && !getSide('front', targetPair + 1).srcCanvas) {
-              setActivePair(targetPair + 1);
-              setPasteTarget('front');
+            if (!isSingle) {
+              if (targetSide === 'front' && !getSide('back', targetPair).srcCanvas) {
+                setPasteTarget('back');
+              } else if (targetSide === 'back' && targetPair + 1 < state.copies && !getSide('front', targetPair + 1).srcCanvas) {
+                setActivePair(targetPair + 1);
+                setPasteTarget('front');
+              }
             }
             return;
           }
@@ -4679,6 +4936,14 @@
         syncSideVisibility('back');
         renderA4Preview();
         showToast('Loaded Open 2-Page Passport Spread (Top & Bottom on A4)!');
+      });
+
+      document.getElementById('btn-sample-a4').addEventListener('click', () => {
+        setPreset('a4-doc');
+        loadCanvasIntoSide('front', makeSampleA4Document(), 0, true);
+        syncSideVisibility('front');
+        renderA4Preview();
+        showToast('Loaded tilted A4 Document — try Magic Scan or Crisp B&W Xerox, then Print A4!');
       });
 
       document.getElementById('btn-swap-sides').addEventListener('click', swapFrontBack);
@@ -4772,6 +5037,9 @@
 
       // Print & 300 DPI Downloads (JPG + Pure-JS Offline PDF)
       function hasAnyUploadedSide() {
+        if (PRESETS[state.preset].singleSide) {
+          return !!state.pairs[0].front.srcCanvas;
+        }
         for (let i = 0; i < state.copies; i++) {
           if (state.pairs[i].front.srcCanvas || state.pairs[i].back.srcCanvas) return true;
         }
@@ -4850,9 +5118,10 @@
 
       function triggerDirectPrint() {
         if (!hasAnyUploadedSide()) {
-          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          showToast('Please upload at least one photo (or click Sample) first.');
           return;
         }
+        recordSheetPrint();
         const p = PRESETS[state.preset];
         showToast(`Preparing exact 1:1 ${p.paperName} print sheet (300 DPI)...`);
         setTimeout(() => {
@@ -4873,9 +5142,10 @@
 
       function downloadJpg() {
         if (!hasAnyUploadedSide()) {
-          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          showToast('Please upload at least one photo (or click Sample) first.');
           return;
         }
+        recordSheetPrint();
         const p = PRESETS[state.preset];
         showToast(`Generating 300 DPI ${p.paperName} JPG...`);
         setTimeout(() => {
@@ -4896,9 +5166,10 @@
 
       function downloadPdf() {
         if (!hasAnyUploadedSide()) {
-          showToast('Please upload at least one ID card photo (or click Sample) first.');
+          showToast('Please upload at least one photo (or click Sample) first.');
           return;
         }
+        recordSheetPrint();
         const p = PRESETS[state.preset];
         showToast(`Generating exact-size ${p.paperName} PDF (300 DPI)...`);
         setTimeout(() => {
@@ -4988,12 +5259,169 @@
       }
 
       // =========================================================================
-      // 9. INITIALIZE APPLICATION
+      // 9. LIVE GLOBAL VISITOR & SHEET PRINT TRAFFIC COUNTER
+      // =========================================================================
+      const elHdrVisit = document.getElementById('hdr-visit-count');
+      const elStatTotal = document.getElementById('stat-total-visits');
+      const elStatToday = document.getElementById('stat-today-visits');
+      const elStatDate = document.getElementById('stat-today-date');
+      const elStatPrints = document.getElementById('stat-total-prints');
+      const elTrafficBadge = document.getElementById('traffic-status-badge');
+
+      const COUNTER_NS = 'babyxerox-online-services-idstudio';
+      let currentPrintCount = 0;
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function animateNumber(el, targetVal) {
+        if (!el || !isFinite(targetVal)) return;
+        const start = Math.max(0, parseInt(el.dataset.val || '0', 10));
+        const end = Math.max(0, Math.round(targetVal));
+        el.dataset.val = String(end);
+        if (start === end) {
+          el.textContent = end.toLocaleString('en-IN');
+          return;
+        }
+        const t0 = performance.now();
+        const dur = 520;
+        function step(now) {
+          const prog = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - prog, 3);
+          const val = Math.round(start + (end - start) * eased);
+          el.textContent = val.toLocaleString('en-IN');
+          if (prog < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      async function fetchCounterVal(key, shouldHit) {
+        // Primary: CounterAPI.dev (free, CORS-friendly global counter)
+        const action = shouldHit ? '/up' : '';
+        try {
+          const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/${key}${action}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.count === 'number') return data.count;
+          }
+        } catch (_) {}
+
+        // Backup: Abacus global counter API
+        try {
+          const ep = shouldHit ? 'hit' : 'get';
+          const res = await fetch(`https://abacus.jasoncameron.dev/${ep}/${COUNTER_NS}/${key}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.value === 'number') return data.value;
+          }
+        } catch (_) {}
+
+        return null;
+      }
+
+      function getLocalNum(k) {
+        try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch (_) { return 0; }
+      }
+
+      function setLocalNum(k, v) {
+        try { localStorage.setItem(k, String(v)); } catch (_) {}
+      }
+
+      function recordSheetPrint() {
+        currentPrintCount += 1;
+        setLocalNum('bx_local_prints', Math.max(getLocalNum('bx_local_prints') + 1, currentPrintCount));
+        animateNumber(elStatPrints, currentPrintCount);
+        fetchCounterVal('total-prints', true).then((val) => {
+          if (typeof val === 'number') {
+            currentPrintCount = val;
+            setLocalNum('bx_local_prints', val);
+            animateNumber(elStatPrints, val);
+          }
+        });
+      }
+
+      async function initTrafficCounter() {
+        const todayKey = getTodayKey();
+        if (elStatDate) {
+          elStatDate.textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        }
+
+        // Count once per browser session so F5 refreshes don't inflate visitor count
+        let isNewSession = true;
+        try {
+          if (sessionStorage.getItem('bx_visited_session') === todayKey) {
+            isNewSession = false;
+          } else {
+            sessionStorage.setItem('bx_visited_session', todayKey);
+          }
+        } catch (_) {}
+
+        // Show instant cached values while global API responds
+        let localTotal = getLocalNum('bx_local_total_visits');
+        let localToday = getLocalNum(`bx_local_today_${todayKey}`);
+        let localPrints = getLocalNum('bx_local_prints');
+        if (isNewSession) {
+          localTotal += 1;
+          localToday += 1;
+          setLocalNum('bx_local_total_visits', localTotal);
+          setLocalNum(`bx_local_today_${todayKey}`, localToday);
+        }
+        currentPrintCount = localPrints;
+        animateNumber(elHdrVisit, localTotal);
+        animateNumber(elStatTotal, localTotal);
+        animateNumber(elStatToday, localToday);
+        animateNumber(elStatPrints, localPrints);
+
+        // Sync with live global counter APIs
+        const [globalTotal, globalToday, globalPrints] = await Promise.all([
+          fetchCounterVal('total-visits', isNewSession),
+          fetchCounterVal(`visits-${todayKey}`, isNewSession),
+          fetchCounterVal('total-prints', false)
+        ]);
+
+        if (typeof globalTotal === 'number') {
+          setLocalNum('bx_local_total_visits', globalTotal);
+          animateNumber(elHdrVisit, globalTotal);
+          animateNumber(elStatTotal, globalTotal);
+          if (elTrafficBadge) elTrafficBadge.textContent = 'Live Global Counter Active';
+        } else if (elTrafficBadge) {
+          elTrafficBadge.textContent = 'Local Device Counter (Offline / Preview)';
+          elTrafficBadge.style.background = '#eff6ff';
+          elTrafficBadge.style.color = '#1d4ed8';
+          elTrafficBadge.style.borderColor = '#bfdbfe';
+        }
+
+        if (typeof globalToday === 'number') {
+          setLocalNum(`bx_local_today_${todayKey}`, globalToday);
+          animateNumber(elStatToday, globalToday);
+        }
+
+        if (typeof globalPrints === 'number') {
+          currentPrintCount = globalPrints;
+          setLocalNum('bx_local_prints', globalPrints);
+          animateNumber(elStatPrints, globalPrints);
+        }
+      }
+
+      // =========================================================================
+      // 10. INITIALIZE APPLICATION
       // =========================================================================
       bindCropperEvents('front');
       bindCropperEvents('back');
       setPreset('standard');
       setPasteTarget('front');
+      initTrafficCounter();
     })();
   </script>
 </body>
