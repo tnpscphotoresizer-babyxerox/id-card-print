@@ -914,6 +914,155 @@
       margin-top: 8px;
     }
 
+    /* Custom KB File Compressor Panel */
+    .compressor-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .compressor-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    .comp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .comp-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .comp-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .comp-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .comp-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .comp-input-wrap:focus-within {
+      border-color: var(--primary);
+    }
+
+    .comp-num {
+      width: 80px;
+      border: none;
+      border-radius: 0;
+      padding: 5px 8px;
+      outline: none;
+      text-align: right;
+    }
+
+    .comp-unit {
+      padding: 5px 8px;
+      background: #f1f5f9;
+      border-left: 1px solid var(--border-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .comp-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .comp-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .comp-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .comp-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-teal {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .btn-indigo {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .btn-indigo:hover:not(:disabled) {
+      background: #4338ca;
+      border-color: #4338ca;
+    }
+
+    .comp-result {
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
     .field-label {
       display: block;
       font-size: 11.5px;
@@ -1546,6 +1695,9 @@
           </a>
         </div>
       </div>
+    </div>
+  </header>
+
   <!-- 1-CLICK INDIAN ID & A4 DOCUMENT PRESET BAR -->
   <section class="preset-strip" aria-label="Card & Document Size Presets">
     <div class="preset-inner">
@@ -1761,6 +1913,35 @@
               <button id="btn-dl-jpg" type="button" class="btn btn-green">Download JPG (300 DPI)</button>
               <button id="btn-dl-pdf" type="button" class="btn btn-slate">Download PDF (A4 300 DPI)</button>
             </div>
+
+            <!-- File Compressor (Custom Target KB Size Download) -->
+            <div class="compressor-box">
+              <div class="comp-head">
+                <span class="comp-title">📦 File Compressor (Custom KB Size)</span>
+                <span id="comp-size-badge" class="comp-badge">Max 200 KB</span>
+              </div>
+              <div class="comp-input-row">
+                <label for="input-target-kb" class="comp-label">Target KB:</label>
+                <div class="comp-input-wrap">
+                  <input id="input-target-kb" type="number" class="num-input comp-num" min="15" max="10000" step="5" value="200" />
+                  <span class="comp-unit">KB</span>
+                </div>
+                <div class="comp-presets" role="group" aria-label="Quick KB Presets">
+                  <button type="button" class="comp-chip" data-kb="50">50 KB</button>
+                  <button type="button" class="comp-chip" data-kb="100">100 KB</button>
+                  <button type="button" class="comp-chip active" data-kb="200">200 KB</button>
+                  <button type="button" class="comp-chip" data-kb="300">300 KB</button>
+                  <button type="button" class="comp-chip" data-kb="500">500 KB</button>
+                  <button type="button" class="comp-chip" data-kb="1024">1 MB</button>
+                </div>
+              </div>
+              <div class="dl-grid" style="margin-top:8px;">
+                <button id="btn-comp-jpg" type="button" class="btn btn-teal">Compress JPG (<span id="lbl-comp-jpg-kb">200</span> KB)</button>
+                <button id="btn-comp-pdf" type="button" class="btn btn-indigo">Compress PDF (<span id="lbl-comp-pdf-kb">200</span> KB)</button>
+              </div>
+              <div id="comp-result-info" class="comp-result hidden"></div>
+            </div>
+
             <div id="print-tip-box" class="print-tip">
               Print Tip: Print dialog-la <strong>Paper Size: A4</strong>, <strong>Margins: None</strong>, <strong>Scale: 100% (Actual Size)</strong> set pannunga.
             </div>
@@ -2304,6 +2485,13 @@
       const elBtnPrintMain = document.getElementById('btn-print-main');
       const elBtnDlJpg = document.getElementById('btn-dl-jpg');
       const elBtnDlPdf = document.getElementById('btn-dl-pdf');
+      const elInputTargetKb = document.getElementById('input-target-kb');
+      const elBtnCompJpg = document.getElementById('btn-comp-jpg');
+      const elBtnCompPdf = document.getElementById('btn-comp-pdf');
+      const elLblCompJpgKb = document.getElementById('lbl-comp-jpg-kb');
+      const elLblCompPdfKb = document.getElementById('lbl-comp-pdf-kb');
+      const elCompSizeBadge = document.getElementById('comp-size-badge');
+      const elCompResultInfo = document.getElementById('comp-result-info');
       const elPrintTip = document.getElementById('print-tip-box');
       const elToast = document.getElementById('toast');
 
@@ -4703,6 +4891,99 @@
         return c;
       }
 
+      function makeSamplePassportSpread(side) {
+        const W = 1040, H = 760;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Clean light scanner bed background
+        ctx.fillStyle = '#eef2f7';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(side === 'front' ? -0.025 : 0.022);
+
+        const sw = 880, sh = 625;
+        ctx.shadowColor = 'rgba(15,23,42,0.22)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(-sw / 2, -sh / 2, sw, sh, 10);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Center spine fold shadow
+        const spine = ctx.createLinearGradient(-22, 0, 22, 0);
+        spine.addColorStop(0, 'rgba(148,163,184,0)');
+        spine.addColorStop(0.5, 'rgba(148,163,184,0.38)');
+        spine.addColorStop(1, 'rgba(148,163,184,0)');
+        ctx.fillStyle = spine;
+        ctx.fillRect(-22, -sh / 2 + 4, 44, sh - 8);
+
+        // Left page (Bio / Address page)
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(-sw / 2 + 14, -sh / 2 + 14, sw / 2 - 28, sh - 28);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 17px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('REPUBLIC OF INDIA — PASSPORT', -sw / 4, -sh / 2 + 52);
+
+        ctx.textAlign = 'left';
+        if (side === 'front') {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(-sw / 2 + 34, -sh / 2 + 86, 124, 156);
+          ctx.fillStyle = '#475569';
+          ctx.beginPath(); ctx.arc(-sw / 2 + 96, -sh / 2 + 138, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(-sw / 2 + 96, -sh / 2 + 216, 44, Math.PI, 0); ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 16px system-ui, sans-serif';
+          ctx.fillText('Surname: SUBRAMANIAN', -sw / 2 + 174, -sh / 2 + 114);
+          ctx.fillText('Given Name: KARTHIK', -sw / 2 + 174, -sh / 2 + 148);
+          ctx.font = '600 14px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('Nationality: INDIAN', -sw / 2 + 174, -sh / 2 + 184);
+          ctx.fillText('Passport No: Z4829104', -sw / 2 + 174, -sh / 2 + 214);
+          ctx.fillText('Place of Issue: MADURAI', -sw / 2 + 174, -sh / 2 + 244);
+
+          // Mock MRZ strip at bottom of left bio page
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 13.5px monospace';
+          ctx.fillText('P<INDSUBRAMANIAN<<KARTHIK<<<<<<<<<<<<', -sw / 2 + 32, sh / 2 - 76);
+          ctx.fillText('Z4829104<7IND9608141M3401052<<<<<<<<04', -sw / 2 + 32, sh / 2 - 48);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 15px system-ui, sans-serif';
+          ctx.fillText('Name of Father: SUBRAMANIAN R', -sw / 2 + 36, -sh / 2 + 110);
+          ctx.fillText('Name of Mother: LAKSHMI S', -sw / 2 + 36, -sh / 2 + 144);
+          ctx.fillText('Address:', -sw / 2 + 36, -sh / 2 + 194);
+          ctx.font = '600 14px system-ui, sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('24 MAIN BAZAAR ROAD,', -sw / 2 + 36, -sh / 2 + 224);
+          ctx.fillText('TIRUNELVELI, TAMIL NADU - 627117', -sw / 2 + 36, -sh / 2 + 252);
+          ctx.fillText('File No: MD2076195725226', -sw / 2 + 36, -sh / 2 + 306);
+        }
+
+        // Right page (Visa page)
+        ctx.fillStyle = '#fefefe';
+        ctx.fillRect(14, -sh / 2 + 14, sw / 2 - 28, sh - 28);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(30, -sh / 2 + 30, sw / 2 - 60, sh - 60);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(side === 'front' ? 'VISA / PAGE 3' : 'VISA / PAGE 34', sw / 4, -sh / 2 + 64);
+
+        ctx.restore();
+        return c;
+      }
+
       // =========================================================================
       // 8. ALL EVENT LISTENERS & EXPORT HANDLERS (DIRECT PRINT, JPG, OFFLINE PDF)
       // =========================================================================
@@ -5193,6 +5474,201 @@
         }, 30);
       }
 
+      // =========================================================================
+      // 8B. EXACT TARGET-KB FILE COMPRESSOR ENGINE (JPG & 1:1 PHYSICAL PDF)
+      // =========================================================================
+      function getTargetKb() {
+        const raw = parseFloat(elInputTargetKb.value);
+        const kb = clamp(Math.round(isFinite(raw) ? raw : 200), 15, 10000);
+        return kb;
+      }
+
+      function syncCompressorUi(fromPreset) {
+        const kb = getTargetKb();
+        if (fromPreset) elInputTargetKb.value = String(kb);
+        const labelTxt = kb >= 1024 && kb % 1024 === 0 ? `${kb / 1024} MB` : `${kb} KB`;
+        elLblCompJpgKb.textContent = String(kb);
+        elLblCompPdfKb.textContent = String(kb);
+        elCompSizeBadge.textContent = `Max ${labelTxt}`;
+        document.querySelectorAll('.comp-chip').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.kb) === kb);
+        });
+      }
+
+      function renderScaledCanvas(srcCanvas, scale) {
+        if (scale >= 0.999) return srcCanvas;
+        const c = document.createElement('canvas');
+        c.width = Math.max(240, Math.round(srcCanvas.width * scale));
+        c.height = Math.max(240, Math.round(srcCanvas.height * scale));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+        return c;
+      }
+
+      function encodeCanvasJpeg(canvas, quality) {
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const bytes = dataUrlToUint8Array(dataUrl);
+        return { dataUrl, bytes, size: bytes.length, width: canvas.width, height: canvas.height, quality };
+      }
+
+      // Smart 2-stage resolution + binary-search quality compressor to fit strictly under targetKB
+      function compressSheetToTargetKb(sheetCanvas, targetKb, isPdf) {
+        const targetBytes = Math.round(targetKb * 1024);
+        // Reserve exact overhead bytes for PDF wrapper headers/xref so final PDF stays <= targetKb
+        const maxJpegBytes = isPdf ? Math.max(4096, targetBytes - 800) : targetBytes;
+
+        // 1. Check full 300 DPI at high quality first (no unnecessary downscaling!)
+        const hiFull = encodeCanvasJpeg(sheetCanvas, 0.94);
+        if (hiFull.size <= maxJpegBytes) {
+          return hiFull;
+        }
+
+        // 2. Find highest resolution scale where acceptable JPEG quality fits inside maxJpegBytes
+        let scale = 1.0;
+        let workCanvas = sheetCanvas;
+        let bestFloor = null;
+        const minScale = Math.max(0.14, 280 / Math.max(sheetCanvas.width, sheetCanvas.height));
+
+        for (let step = 0; step < 10; step++) {
+          workCanvas = renderScaledCanvas(sheetCanvas, scale);
+          const floorQ = scale > 0.65 ? 0.42 : (scale > 0.35 ? 0.30 : 0.16);
+          const probe = encodeCanvasJpeg(workCanvas, floorQ);
+          bestFloor = probe;
+          if (probe.size <= maxJpegBytes || scale <= minScale + 0.001) {
+            break;
+          }
+          // Step down smoothly based on empirical sqrt(ratio)
+          const ratio = Math.sqrt(maxJpegBytes / Math.max(1, probe.size));
+          const factor = clamp(ratio * 0.93, 0.52, 0.86);
+          scale = Math.max(minScale, scale * factor);
+        }
+
+        // 3. Binary search for the HIGHEST quality at this resolution that stays <= maxJpegBytes
+        let lo = bestFloor.size <= maxJpegBytes ? bestFloor.quality : 0.08;
+        let hi = 0.94;
+        let best = bestFloor.size <= maxJpegBytes ? bestFloor : encodeCanvasJpeg(workCanvas, 0.08);
+
+        for (let iter = 0; iter < 9; iter++) {
+          const mid = (lo + hi) * 0.5;
+          const res = encodeCanvasJpeg(workCanvas, mid);
+          if (res.size <= maxJpegBytes) {
+            best = res;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+
+        // Extra safeguard if target is ultra-small
+        if (best.size > maxJpegBytes) {
+          const tinyCanvas = renderScaledCanvas(sheetCanvas, minScale);
+          best = encodeCanvasJpeg(tinyCanvas, 0.12);
+        }
+
+        return best;
+      }
+
+      function showCompressedResult(format, finalBytes, targetKb, width, height, quality) {
+        const finalKb = (finalBytes / 1024).toFixed(1);
+        const qPct = Math.round(quality * 100);
+        elCompResultInfo.textContent =
+          `✓ ${format} Ready: ${finalKb} KB (Target: ${targetKb} KB • Quality ${qPct}% • ${width}×${height} px)`;
+        elCompResultInfo.classList.remove('hidden');
+        showToast(`Downloaded compressed ${format} (${finalKb} KB / Target ${targetKb} KB)`);
+      }
+
+      function downloadCompressedJpg() {
+        if (!hasAnyUploadedSide()) {
+          showToast('Please upload at least one photo (or click Sample) first.');
+          return;
+        }
+        const targetKb = getTargetKb();
+        elInputTargetKb.value = String(targetKb);
+        syncCompressorUi(false);
+        recordSheetPrint();
+        const p = PRESETS[state.preset];
+        showToast(`Compressing ${p.paperName} JPG to under ${targetKb} KB...`);
+
+        setTimeout(() => {
+          try {
+            const sheet = buildFull300DpiSheet();
+            const res = compressSheetToTargetKb(sheet, targetKb, false);
+            const finalKbInt = Math.max(1, Math.round(res.size / 1024));
+            const a = document.createElement('a');
+            a.href = res.dataUrl;
+            a.download = `Baby-Xerox-${p.slug}-${finalKbInt}KB.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showCompressedResult('JPG', res.size, targetKb, res.width, res.height, res.quality);
+          } catch (err) {
+            showToast('Failed to compress JPG.');
+          }
+        }, 30);
+      }
+
+      function downloadCompressedPdf() {
+        if (!hasAnyUploadedSide()) {
+          showToast('Please upload at least one photo (or click Sample) first.');
+          return;
+        }
+        const targetKb = getTargetKb();
+        elInputTargetKb.value = String(targetKb);
+        syncCompressorUi(false);
+        recordSheetPrint();
+        const p = PRESETS[state.preset];
+        showToast(`Compressing exact-size ${p.paperName} PDF to under ${targetKb} KB...`);
+
+        setTimeout(() => {
+          try {
+            const sheet = buildFull300DpiSheet();
+            let res = compressSheetToTargetKb(sheet, targetKb, true);
+            let pdfBlob = buildPdfFromJpeg(res.bytes, res.width, res.height, state.paperW, state.paperH);
+
+            // Final strict check: if PDF wrapper nudged over targetKb, trim quality slightly once
+            const maxBytes = targetKb * 1024;
+            if (pdfBlob.size > maxBytes && res.quality > 0.14) {
+              const trimCanvas = renderScaledCanvas(sheet, res.width / sheet.width);
+              res = encodeCanvasJpeg(trimCanvas, Math.max(0.10, res.quality - 0.06));
+              pdfBlob = buildPdfFromJpeg(res.bytes, res.width, res.height, state.paperW, state.paperH);
+            }
+
+            const finalKbInt = Math.max(1, Math.round(pdfBlob.size / 1024));
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Baby-Xerox-${p.slug}-${finalKbInt}KB.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            showCompressedResult('PDF', pdfBlob.size, targetKb, res.width, res.height, res.quality);
+          } catch (err) {
+            showToast('Failed to compress PDF.');
+          }
+        }, 30);
+      }
+
+      elInputTargetKb.addEventListener('input', () => syncCompressorUi(false));
+      elInputTargetKb.addEventListener('change', () => {
+        elInputTargetKb.value = String(getTargetKb());
+        syncCompressorUi(false);
+      });
+
+      document.querySelectorAll('.comp-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          elInputTargetKb.value = btn.dataset.kb;
+          syncCompressorUi(true);
+        });
+      });
+
+      elBtnCompJpg.addEventListener('click', downloadCompressedJpg);
+      elBtnCompPdf.addEventListener('click', downloadCompressedPdf);
+
       elBtnQuickPrint.addEventListener('click', triggerDirectPrint);
       elBtnPrintMain.addEventListener('click', triggerDirectPrint);
       elBtnDlJpg.addEventListener('click', downloadJpg);
@@ -5421,6 +5897,7 @@
       bindCropperEvents('back');
       setPreset('standard');
       setPasteTarget('front');
+      syncCompressorUi(false);
       initTrafficCounter();
     })();
   </script>
