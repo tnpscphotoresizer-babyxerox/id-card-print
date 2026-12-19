@@ -151,6 +151,11 @@
       50% { box-shadow: 0 0 0 8px rgba(200, 30, 30, 0); }
     }
 
+    @keyframes pulseBlueGlow {
+      0%, 100% { box-shadow: 0 4px 14px rgba(37, 99, 235, 0.34), 0 0 0 0 rgba(37, 99, 235, 0.42); }
+      50% { box-shadow: 0 6px 18px rgba(37, 99, 235, 0.44), 0 0 0 7px rgba(37, 99, 235, 0); }
+    }
+
     @keyframes livePulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.45; }
@@ -412,15 +417,204 @@
     }
 
     .biz-chip-resizer {
+      position: relative;
+      overflow: hidden;
       color: #ffffff;
-      border-color: #93c5fd;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+      border: 1.5px solid #93c5fd;
+      padding: 5px 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
+      animation: pulseBlueGlow 2.4s ease-in-out infinite;
+    }
+
+    .biz-chip-resizer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 2.8s infinite;
+      pointer-events: none;
     }
 
     .biz-chip-resizer:hover {
-      background: linear-gradient(135deg, #1d4ed8, #1e40af);
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.30);
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0369a1 100%);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .resizer-mini-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fde047;
+      color: #1e3a8a;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Prominent TNPSC Photo Resizer Spotlight Banner */
+    .tnpsc-banner-wrap {
+      max-width: 1400px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      animation: fadeUpIn 0.42s ease-out;
+    }
+
+    .tnpsc-banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 48%, #0284c7 100%);
+      border: 1.5px solid #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 12px 26px -10px rgba(37, 99, 235, 0.48);
+      text-decoration: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+
+    .tnpsc-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(253, 224, 71, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 80%, rgba(56, 189, 248, 0.28) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .tnpsc-banner:hover {
+      transform: translateY(-2.5px);
+      box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.58);
+    }
+
+    .tnpsc-banner-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .tnpsc-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+      animation: floatSoft 2.8s ease-in-out infinite;
+    }
+
+    .tnpsc-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tnpsc-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tnpsc-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .tnpsc-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #facc15);
+      color: #1e3a8a;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .tnpsc-sub {
+      font-size: 12.5px;
+      color: #dbeafe;
+      font-weight: 600;
+    }
+
+    .tnpsc-cta-btn {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 900;
+      border: 2px solid #fde047;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .tnpsc-cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.24), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3s infinite;
+      pointer-events: none;
+    }
+
+    .tnpsc-banner:hover .tnpsc-cta-btn {
+      background: #fef9c3;
+      color: #1e3a8a;
+      transform: scale(1.04);
+    }
+
+    .tnpsc-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .tnpsc-banner:hover .tnpsc-arrow {
+      transform: translate(3px, -2px);
+    }
+
+    @media (max-width: 640px) {
+      .tnpsc-banner {
+        padding: 12px 14px;
+      }
+      .tnpsc-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
 
     .biz-chip-snow {
@@ -1425,90 +1619,122 @@
       box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
       border-color: var(--primary);
     }
+
+    .contact-btn-tnpsc {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
+      border-color: #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.42);
+    }
+
+    .contact-btn-tnpsc::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3.1s infinite;
+      pointer-events: none;
+    }
+
+    .contact-btn-tnpsc:hover {
+      border-color: #fde047;
+      box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.56);
+    }
+
+    /* Sticky Header Container */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 14px -6px rgba(20, 34, 27, 0.1);
+    }
+
     /* Festive Christmas Baby Gifts Custom Song Card */
     .song-card {
       position: relative;
-      border-radius: 22px;
-      padding: 26px 22px 22px;
-      color: #ffffff;
-      background: radial-gradient(circle at 50% 0%, #991b1b 0%, #5b1016 48%, #143622 100%);
-      border: 1.5px solid rgba(253, 224, 71, 0.48);
-      box-shadow: 0 20px 40px -12px rgba(127, 29, 29, 0.45);
-      text-align: center;
       overflow: hidden;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      background: linear-gradient(160deg, #450a0a 0%, #7f1d1d 42%, #14532d 100%);
+      border: 2px solid #facc15;
+      border-radius: 20px;
+      padding: 24px 20px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 18px 36px -12px rgba(127, 29, 29, 0.48);
     }
 
-    .song-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 26px 48px -12px rgba(153, 27, 27, 0.52);
-    }
-
-    .song-logo-medallion {
-      position: relative;
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #000000;
-      border: 2.5px solid #fde047;
-      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35), 0 0 0 5px rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: floatSoft 3.2s ease-in-out infinite;
-    }
-
-    .song-eq-badge {
+    .song-card::before {
+      content: "";
       position: absolute;
-      bottom: -4px;
-      right: -6px;
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ef4444 0%, #d97706 55%, #16a34a 100%);
-      border: 1.5px solid #fef08a;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.24) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .song-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .song-icon-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #f59e0b);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 2.5px;
-      padding-bottom: 6px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      z-index: 2;
+      gap: 5px;
+      padding-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.35);
+      animation: floatSoft 3s ease-in-out infinite;
     }
 
     .eq-bar {
-      width: 3px;
+      width: 6px;
       border-radius: 999px;
       background: #ffffff;
+      display: inline-block;
     }
-    .eq-bar:nth-child(1) { height: 14px; animation: eqBar1 1.1s ease-in-out infinite; }
-    .eq-bar:nth-child(2) { height: 9px; animation: eqBar2 0.9s ease-in-out infinite; }
-    .eq-bar:nth-child(3) { height: 7px; animation: eqBar3 1.25s ease-in-out infinite; }
-    .eq-bar:nth-child(4) { height: 11px; animation: eqBar4 1.0s ease-in-out infinite; }
+
+    .eq-bar:nth-child(1) { animation: eqBar1 0.9s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation: eqBar2 0.75s ease-in-out infinite; }
+    .eq-bar:nth-child(3) { animation: eqBar3 1.05s ease-in-out infinite; }
+    .eq-bar:nth-child(4) { animation: eqBar4 0.85s ease-in-out infinite; }
 
     .song-heading {
-      margin: 0 0 16px;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.3;
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.28;
       color: #ffffff;
     }
 
     .song-price-box {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(245, 158, 11, 0.24));
-      border: 1px solid rgba(253, 230, 138, 0.48);
-      border-radius: 16px;
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
     }
 
     .song-price-label {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #fde68a;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: #fde68a;
       margin-bottom: 4px;
     }
 
@@ -1520,38 +1746,35 @@
     }
 
     .song-price-now {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.02em;
     }
 
     .song-price-old {
-      font-size: 15px;
-      font-weight: 600;
-      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fecaca;
       text-decoration: line-through;
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
     .song-details-box {
-      background: rgba(12, 32, 20, 0.58);
-      border: 1px solid rgba(253, 230, 138, 0.24);
-      border-radius: 16px;
-      padding: 14px 16px;
       text-align: left;
+      background: rgba(15, 23, 42, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 15px;
       margin-bottom: 14px;
     }
 
     .song-details-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
+      letter-spacing: 0.06em;
       color: #fde047;
-      letter-spacing: 0.05em;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .song-list {
@@ -1560,28 +1783,28 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       font-size: 13px;
-      color: #e2e8f0;
+      color: #f8fafc;
     }
 
     .song-list li {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
     .song-check {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.22);
-      color: #34d399;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
       flex-shrink: 0;
     }
 
@@ -1589,43 +1812,47 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .occasion-pill {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.30);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.42);
       color: #f8fafc;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: all 0.2s ease;
     }
 
-    .occasion-pill:hover, .occasion-pill.active {
-      background: rgba(245, 158, 11, 0.34);
-      border-color: #fde047;
-      transform: translateY(-2px);
+    .occasion-pill:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .occasion-pill.active {
+      background: #facc15;
+      border-color: #fef08a;
+      color: #450a0a;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
     }
 
     .song-cta {
-      position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 13px;
-      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #ffffff;
       text-decoration: none;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      color: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .song-cta:hover {
@@ -1633,30 +1860,17 @@
     }
 
     .song-cta-wa {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.38);
-      margin-bottom: 10px;
-    }
-
-    .song-cta-wa::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: translateX(-140%) skewX(-20deg);
-      animation: shimmerSweep 3.2s infinite;
-      pointer-events: none;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.55);
+      margin-bottom: 9px;
     }
 
     .song-cta-ig {
-      background: linear-gradient(90deg, #ec4899 0%, #f43f5e 50%, #f97316 100%);
-      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.34);
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #f97316 100%);
+      box-shadow: 0 8px 20px -6px rgba(236, 72, 153, 0.5);
     }
 
-    /* Live Website Traffic & Usage Counter Bar */
+    /* Live Website Traffic Counter Section */
     .traffic-section {
       max-width: 1400px;
       margin: 0 auto 24px;
@@ -1664,14 +1878,11 @@
     }
 
     .traffic-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f9fdf9 100%);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
     }
 
     .traffic-head {
@@ -1680,11 +1891,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 12px;
     }
 
     .traffic-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
       display: inline-flex;
@@ -1695,7 +1907,7 @@
     .traffic-status {
       font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: #f0fdf4;
       color: #15803d;
@@ -1708,58 +1920,51 @@
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .traffic-grid { grid-template-columns: 1fr; }
     }
 
     .traffic-stat {
-      background: var(--subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 14px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .traffic-stat:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary-border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border-light);
     }
 
     .traffic-ico {
       width: 42px;
       height: 42px;
       border-radius: 11px;
+      background: #fef2f2;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
       flex-shrink: 0;
-      background: var(--primary-soft);
     }
 
     .traffic-num {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--text);
       line-height: 1.1;
-      letter-spacing: -0.02em;
     }
 
     .traffic-lbl {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    /* Clean Light Christmas Business Footer */
+    /* Footer */
     .site-footer {
-      background: linear-gradient(90deg, #ffffff 0%, #fef9f9 50%, #f6fbf8 100%);
-      border-top: 2px solid #fecaca;
-      padding: 18px 16px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 16px;
     }
 
     .footer-inner {
@@ -1769,35 +1974,14 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       font-size: 12.5px;
       color: var(--muted);
     }
 
     .footer-brand {
       font-weight: 800;
-      color: var(--text);
-      font-size: 13.5px;
-    }
-
-    .footer-brand-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .footer-logo-wrap {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #000000;
-      border: 1.5px solid #facc15;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
+      color: var(--primary);
     }
 
     .footer-links {
@@ -1808,101 +1992,66 @@
     }
 
     .footer-links a {
-      color: var(--primary);
+      color: var(--text);
       font-weight: 700;
       text-decoration: none;
     }
 
     .footer-links a:hover {
+      color: var(--primary);
       text-decoration: underline;
     }
 
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(20, 34, 27, 0.06);
-    }
-
-    .song-icon-box {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #ef4444 0%, #d97706 50%, #16a34a 100%);
-      border: 2px solid #fde047;
-      box-shadow: 0 10px 26px rgba(239, 68, 68, 0.35);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 5px;
-      padding-bottom: 18px;
-      animation: floatSoft 3.2s ease-in-out infinite;
-    }
-
-    .song-icon-box .eq-bar {
-      width: 6px;
-    }
-
-    /* Dedicated Print-Only Container (Hidden on Screen, Exact 1:1 on Print) */
+    /* Print-Only Sheet Container */
     #print-sheet-container {
       display: none;
     }
 
     @media print {
-      @page {
-        margin: 0;
+      body > *:not(#print-sheet-container) {
+        display: none !important;
       }
       html, body {
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
         background-image: none !important;
-        overflow: visible !important;
-      }
-      body > *:not(#print-sheet-container) {
-        display: none !important;
       }
       #print-sheet-container {
         display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
       }
       #print-sheet-img {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
+        display: block;
         object-fit: contain;
-        page-break-after: avoid;
+        margin: 0;
+        padding: 0;
       }
     }
   </style>
   <style id="dynamic-print-style"></style>
 </head>
 <body>
-  <!-- GENTLE CHRISTMAS SNOWFALL OVERLAY (NON-BLOCKING & TOGGLEABLE) -->
+  <!-- GENTLE CHRISTMAS SNOWFALL OVERLAY (NON-BLOCKING, HIDDEN ON PRINT) -->
   <div id="xmas-snow" class="xmas-snow" aria-hidden="true">
-    <span class="flake f-white" style="left:4%; font-size:15px; animation-duration:11s; animation-delay:0s;">❄</span>
-    <span class="flake" style="left:11%; font-size:12px; animation-duration:14s; animation-delay:2s;">✦</span>
-    <span class="flake f-green" style="left:19%; font-size:16px; animation-duration:12s; animation-delay:4s;">❄</span>
-    <span class="flake f-gold" style="left:28%; font-size:13px; animation-duration:15s; animation-delay:1s;">✧</span>
-    <span class="flake f-white" style="left:37%; font-size:17px; animation-duration:13s; animation-delay:3.5s;">❄</span>
-    <span class="flake" style="left:46%; font-size:12px; animation-duration:16s; animation-delay:0.5s;">✦</span>
-    <span class="flake f-gold" style="left:55%; font-size:15px; animation-duration:12.5s; animation-delay:5s;">❄</span>
-    <span class="flake f-white" style="left:64%; font-size:14px; animation-duration:14.5s; animation-delay:2.5s;">❄</span>
-    <span class="flake f-green" style="left:73%; font-size:13px; animation-duration:11.5s; animation-delay:6s;">✧</span>
-    <span class="flake f-white" style="left:82%; font-size:16px; animation-duration:13.5s; animation-delay:1.5s;">❄</span>
-    <span class="flake" style="left:90%; font-size:14px; animation-duration:15.5s; animation-delay:4.5s;">❄</span>
-    <span class="flake f-gold" style="left:96%; font-size:12px; animation-duration:12s; animation-delay:3s;">✦</span>
+    <span class="flake f-white" style="left:4%; font-size:15px; animation-duration:11s; animation-delay:-2s;">❄</span>
+    <span class="flake" style="left:13%; font-size:12px; animation-duration:14s; animation-delay:-6s;">❅</span>
+    <span class="flake f-gold" style="left:23%; font-size:14px; animation-duration:12s; animation-delay:-4s;">✦</span>
+    <span class="flake f-green" style="left:34%; font-size:13px; animation-duration:15s; animation-delay:-9s;">❆</span>
+    <span class="flake f-white" style="left:46%; font-size:16px; animation-duration:10.5s; animation-delay:-1s;">❄</span>
+    <span class="flake" style="left:58%; font-size:12px; animation-duration:13.5s; animation-delay:-7s;">❅</span>
+    <span class="flake f-gold" style="left:69%; font-size:14px; animation-duration:12.5s; animation-delay:-3s;">✦</span>
+    <span class="flake f-green" style="left:80%; font-size:15px; animation-duration:14.5s; animation-delay:-8s;">❆</span>
+    <span class="flake f-white" style="left:91%; font-size:13px; animation-duration:11.5s; animation-delay:-5s;">❄</span>
   </div>
 
-  <!-- STICKY HEADER WITH CHRISTMAS LIGHTS -->
+  <!-- STICKY HEADER WITH CHRISTMAS LIGHTS, BRAND LOGO & QUICK ACTIONS -->
   <header class="header">
     <div class="xmas-lights" aria-hidden="true">
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
       <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
       <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
       <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
@@ -1911,61 +2060,55 @@
 
     <div class="header-inner">
       <div class="brand">
-        <div id="brand-icon-wrap" class="brand-icon" aria-hidden="true">
+        <div id="brand-icon-wrap" class="brand-icon">
           <img class="brand-logo-img logo-sync hidden" src="logo.jpg" alt="Baby Gifts Logo" />
-          <svg id="brand-fallback-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <circle cx="8.5" cy="11.5" r="2"></circle>
-            <line x1="13" y1="10" x2="18" y2="10"></line>
-            <line x1="13" y1="14" x2="17" y2="14"></line>
+          <svg id="brand-fallback-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="9" cy="10" r="2"></circle>
+            <path d="M15 9h2"></path>
+            <path d="M15 13h2"></path>
+            <path d="M6 16c.8-1.5 2-2 3-2s2.2.5 3 2"></path>
           </svg>
         </div>
         <div>
-          <h1>Baby Xerox &amp; Online Services 🎄</h1>
-          <p>Merry Christmas! Exact-Size ID Card, A4 &amp; Passport Print Studio • Baby Gifts Songs</p>
+          <h1>Baby Xerox &amp; Online Services</h1>
+          <p>🎄 Exact-Size ID Card, Passport &amp; A4 Scan Studio • 100% Free &amp; Offline</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="btn-sample-id" type="button" class="btn btn-soft">Sample Standard ID</button>
-        <button id="btn-sample-a4" type="button" class="btn btn-soft">Sample A4 Doc</button>
-        <button id="btn-sample-passport" type="button" class="btn btn-soft">Sample Passport 2-Page</button>
-        <button id="btn-swap-sides" type="button" class="btn">Swap Front ↔ Back</button>
-        <button id="btn-quick-print" type="button" class="btn btn-primary">Direct Print (A4)</button>
+        <button id="btn-preview-logo" type="button" class="btn btn-sm btn-amber" title="Preview your Baby Gifts logo locally">🖼️ Preview My Logo</button>
+        <input id="logo-preview-input" type="file" accept="image/*" class="hidden" />
+        <button id="btn-sample-id" type="button" class="btn btn-sm">Sample ID</button>
+        <button id="btn-sample-passport" type="button" class="btn btn-sm">Sample Passport</button>
+        <button id="btn-sample-a4" type="button" class="btn btn-sm">Sample A4 Doc</button>
+        <button id="btn-swap-sides" type="button" class="btn btn-sm">Swap F ↔ B</button>
+        <button id="btn-quick-print" type="button" class="btn btn-sm btn-primary">Direct Print (A4)</button>
       </div>
     </div>
 
-    <!-- BUSINESS CONTACT & BABY GIFTS QUICK BAR -->
     <div class="biz-strip">
       <div class="biz-strip-inner">
-        <span style="font-weight:700; color:#14532d;">
-          🎅 <strong style="color:#b91c1c;">Merry Christmas from Baby Xerox &amp; Online Services!</strong> — Send ID / A4 photos on WhatsApp for quick print!
-        </span>
         <div class="biz-links">
-          <button id="btn-preview-logo" type="button" class="biz-chip" title="Preview your Baby Gifts Logo here before uploading logo.jpg to GitHub">
-            🖼️ Preview My Logo
-          </button>
-          <input id="logo-preview-input" type="file" accept="image/*" class="hidden" />
-          <button id="btn-toggle-snow" type="button" class="biz-chip biz-chip-snow" title="Toggle Christmas Snowfall">
-            ❄️ Snow: ON
-          </button>
-          <a href="#traffic-counter-section" class="biz-chip biz-chip-traffic" title="Live Website Visitor Counter">
-            <span class="live-dot" aria-hidden="true"></span> Visitors: <strong id="hdr-visit-count">--</strong>
-          </a>
-          <a href="https://wa.me/919585351755?text=Hi%20Baby%20Xerox%20%26%20Online%20Services!%20Merry%20Christmas!%20I%20need%20ID%20Card%20Xerox%20%2F%20Print%20service." target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
+          <a href="https://wa.me/919585351755" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-wa">
             💬 WhatsApp: 9585351755
           </a>
-          <button id="btn-copy-wa" type="button" class="biz-chip" title="Copy WhatsApp Number">
-            📋 Copy No.
-          </button>
+          <button id="btn-copy-wa" type="button" class="biz-chip" title="Copy WhatsApp Number">📋 Copy No.</button>
           <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-ig">
             📸 @babygifts_2021
           </a>
+          <span class="biz-chip biz-chip-traffic" title="Live Website Visitors">
+            <span class="live-dot" aria-hidden="true"></span>
+            Visitors: <strong id="hdr-visit-count">--</strong>
+          </span>
+          <button id="btn-toggle-snow" type="button" class="biz-chip biz-chip-snow">❄️ Snow: ON</button>
+        </div>
+        <div class="biz-links">
           <a href="#custom-song-section" class="biz-chip biz-chip-song">
             🎁 Christmas Song ₹499/-
           </a>
           <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-resizer" title="Open TNPSC Photo Resizer Website">
-            📷 TNPSC Photo Resizer ↗
+            📷 TNPSC Photo Resizer <span class="resizer-mini-tag">FREE</span> ↗
           </a>
         </div>
       </div>
@@ -2010,6 +2153,25 @@
       <button id="btn-swap-wh" type="button" class="btn btn-sm">Swap W ↔ H</button>
     </div>
   </div>
+
+  <!-- PROMINENT TNPSC PHOTO RESIZER SPOTLIGHT BANNER -->
+  <section class="tnpsc-banner-wrap" aria-label="TNPSC Photo Resizer Free Tool">
+    <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="tnpsc-banner">
+      <div class="tnpsc-banner-left">
+        <div class="tnpsc-icon-box" aria-hidden="true">📷</div>
+        <div class="tnpsc-text-group">
+          <div class="tnpsc-title-row">
+            <span class="tnpsc-title">TNPSC Photo &amp; Signature Resizer</span>
+            <span class="tnpsc-badge">✨ Free Online Tool</span>
+          </div>
+          <span class="tnpsc-sub">TNPSC, SSC &amp; Govt Exam Photo + Signature resize with Name, Date &amp; exact KB size — 1 Click-la ready!</span>
+        </div>
+      </div>
+      <span class="tnpsc-cta-btn">
+        Open TNPSC Photo Resizer <span class="tnpsc-arrow">↗</span>
+      </span>
+    </a>
+  </section>
 
   <!-- MAIN TWO-COLUMN WORKSPACE -->
   <main class="workspace">
@@ -2323,8 +2485,8 @@
           <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="contact-btn">
             <span style="color:#db2777;">📸</span> Instagram: @babygifts_2021
           </a>
-          <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="contact-btn" style="border-color:#93c5fd; background:#eff6ff; color:#1d4ed8;">
-            <span>📷</span> TNPSC Photo Resizer ↗
+          <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-tnpsc">
+            <span>📷</span> Open TNPSC Photo Resizer <span class="resizer-mini-tag">FREE</span> ↗
           </a>
         </div>
       </div>
