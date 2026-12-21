@@ -409,11 +409,51 @@
       background: #fef2f2;
     }
 
+    .biz-chip-yt {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fff1f2;
+    }
+
+    .biz-chip-yt:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
     .biz-chip-song {
       color: #ffffff;
       border-color: #fde68a;
       background: linear-gradient(135deg, #c81e1e, #15803d);
       animation: pulseGlow 2.4s infinite;
+    }
+
+    .biz-chip-biodata {
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      border: 1.5px solid #fbcfe8;
+      padding: 5px 12px;
+      background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #ea580c 100%);
+      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.32);
+    }
+
+    .biz-chip-biodata::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3.2s infinite;
+      pointer-events: none;
+    }
+
+    .biz-chip-biodata:hover {
+      background: linear-gradient(135deg, #9d174d 0%, #be185d 55%, #c2410c 100%);
+      transform: translateY(-2px) scale(1.03);
     }
 
     .biz-chip-resizer {
@@ -453,15 +493,24 @@
       font-size: 9.5px;
       font-weight: 900;
       letter-spacing: 0.04em;
-      text-transform: uppercase;
+      line-height: 1.3;
     }
 
-    /* Prominent TNPSC Photo Resizer Spotlight Banner */
+    /* Prominent TNPSC Photo Resizer & Marriage Biodata Spotlight Banners */
     .tnpsc-banner-wrap {
       max-width: 1400px;
       margin: 12px auto 0;
       padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       animation: fadeUpIn 0.42s ease-out;
+    }
+
+    @media (max-width: 960px) {
+      .tnpsc-banner-wrap {
+        grid-template-columns: 1fr;
+      }
     }
 
     .tnpsc-banner {
@@ -495,6 +544,30 @@
     .tnpsc-banner:hover {
       transform: translateY(-2.5px);
       box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.58);
+    }
+
+    .biodata-banner {
+      background: linear-gradient(120deg, #831843 0%, #be185d 48%, #d97706 100%);
+      border-color: #fbcfe8;
+      box-shadow: 0 12px 26px -10px rgba(190, 24, 93, 0.45);
+    }
+
+    .biodata-banner:hover {
+      box-shadow: 0 18px 34px -10px rgba(190, 24, 93, 0.58);
+    }
+
+    .biodata-banner .tnpsc-sub {
+      color: #fce7f3;
+    }
+
+    .biodata-banner .tnpsc-cta-btn {
+      color: #9d174d;
+      border-color: #fde047;
+    }
+
+    .biodata-banner:hover .tnpsc-cta-btn {
+      background: #fef9c3;
+      color: #831843;
     }
 
     .tnpsc-banner-left {
@@ -1647,6 +1720,45 @@
       box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.56);
     }
 
+    .contact-btn-biodata {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #ea580c 100%);
+      border-color: #fbcfe8;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(219, 39, 119, 0.40);
+    }
+
+    .contact-btn-biodata::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 3.4s infinite;
+      pointer-events: none;
+    }
+
+    .contact-btn-biodata:hover {
+      border-color: #fde047;
+      box-shadow: 0 12px 24px -6px rgba(219, 39, 119, 0.54);
+    }
+
+    .contact-btn-yt {
+      background: #fff1f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .contact-btn-yt:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
     /* Sticky Header Container */
     .header {
       position: sticky;
@@ -1868,6 +1980,12 @@
     .song-cta-ig {
       background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #f97316 100%);
       box-shadow: 0 8px 20px -6px rgba(236, 72, 153, 0.5);
+      margin-bottom: 9px;
+    }
+
+    .song-cta-yt {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%);
+      box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.5);
     }
 
     /* Live Website Traffic Counter Section */
@@ -2097,6 +2215,9 @@
           <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-ig">
             📸 @babygifts_2021
           </a>
+          <a href="https://www.youtube.com/@Vathanitunes" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-yt" title="Visit our YouTube Channel @Vathanitunes">
+            ▶️ @Vathanitunes
+          </a>
           <span class="biz-chip biz-chip-traffic" title="Live Website Visitors">
             <span class="live-dot" aria-hidden="true"></span>
             Visitors: <strong id="hdr-visit-count">--</strong>
@@ -2109,6 +2230,9 @@
           </a>
           <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-resizer" title="Open TNPSC Photo Resizer Website">
             📷 TNPSC Photo Resizer <span class="resizer-mini-tag">FREE</span> ↗
+          </a>
+          <a href="https://tnpscphotoresizer-babyxerox.github.io/marriage-biodata-maker/" target="_blank" rel="noopener noreferrer" class="biz-chip biz-chip-biodata" title="Open Marriage Biodata Maker Website">
+            💍 Marriage Biodata Maker <span class="resizer-mini-tag">FREE</span> ↗
           </a>
         </div>
       </div>
@@ -2140,35 +2264,58 @@
         Passport (Single Page) <span class="dim-tag">125×88 mm</span>
       </button>
       <button type="button" class="preset-pill" data-preset="custom">
-        Custom Size <span class="dim-tag" id="custom-tag">Edit mm</span>
+        Custom Size <span id="custom-tag" class="dim-tag">Edit mm</span>
       </button>
     </div>
   </section>
 
-  <!-- CUSTOM SIZE BAR (Visible when Custom Size is active) -->
+  <!-- CUSTOM MILLIMETER DIMENSIONS BAR (SHOWN WHEN CUSTOM PRESET IS ACTIVE) -->
   <div id="custom-dim-bar" class="custom-dim-bar hidden">
     <div class="custom-dim-box">
-      <label>Width (mm): <input id="input-w" type="number" class="num-input" min="25" max="206" step="0.1" value="85.6" /></label>
-      <label>Height (mm): <input id="input-h" type="number" class="num-input" min="25" max="290" step="0.1" value="54" /></label>
-      <button id="btn-swap-wh" type="button" class="btn btn-sm">Swap W ↔ H</button>
+      <label for="input-w">
+        Width (mm):
+        <input id="input-w" type="number" class="num-input" min="25" max="206" step="0.5" value="85.6" />
+      </label>
+      <label for="input-h">
+        Height (mm):
+        <input id="input-h" type="number" class="num-input" min="25" max="290" step="0.5" value="54" />
+      </label>
+      <button id="btn-swap-wh" type="button" class="btn btn-sm btn-soft">Swap W ↔ H</button>
+      <span style="font-size:12px; color:var(--muted);">Enter exact card size in millimeters (1 inch = 25.4 mm).</span>
     </div>
   </div>
 
-  <!-- PROMINENT TNPSC PHOTO RESIZER SPOTLIGHT BANNER -->
-  <section class="tnpsc-banner-wrap" aria-label="TNPSC Photo Resizer Free Tool">
+  <!-- PROMINENT FREE TOOLS SPOTLIGHT BANNERS (TNPSC RESIZER & MARRIAGE BIODATA MAKER) -->
+  <section class="tnpsc-banner-wrap" aria-label="Free Online Tools by Baby Xerox">
     <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="tnpsc-banner">
       <div class="tnpsc-banner-left">
         <div class="tnpsc-icon-box" aria-hidden="true">📷</div>
         <div class="tnpsc-text-group">
           <div class="tnpsc-title-row">
             <span class="tnpsc-title">TNPSC Photo &amp; Signature Resizer</span>
-            <span class="tnpsc-badge">✨ Free Online Tool</span>
+            <span class="tnpsc-badge">✨ Free Tool</span>
           </div>
-          <span class="tnpsc-sub">TNPSC, SSC &amp; Govt Exam Photo + Signature resize with Name, Date &amp; exact KB size — 1 Click-la ready!</span>
+          <span class="tnpsc-sub">TNPSC, SSC &amp; Govt Exam Photo + Signature resize with Name, Date &amp; exact KB size!</span>
         </div>
       </div>
       <span class="tnpsc-cta-btn">
-        Open TNPSC Photo Resizer <span class="tnpsc-arrow">↗</span>
+        Open Resizer <span class="tnpsc-arrow">↗</span>
+      </span>
+    </a>
+
+    <a href="https://tnpscphotoresizer-babyxerox.github.io/marriage-biodata-maker/" target="_blank" rel="noopener noreferrer" class="tnpsc-banner biodata-banner">
+      <div class="tnpsc-banner-left">
+        <div class="tnpsc-icon-box" aria-hidden="true">💍</div>
+        <div class="tnpsc-text-group">
+          <div class="tnpsc-title-row">
+            <span class="tnpsc-title">Marriage Biodata Maker</span>
+            <span class="tnpsc-badge">✨ Free Tool</span>
+          </div>
+          <span class="tnpsc-sub">Create attractive Tamil &amp; English Marriage Biodata with Photo — Instant PDF Download!</span>
+        </div>
+      </div>
+      <span class="tnpsc-cta-btn">
+        Create Biodata <span class="tnpsc-arrow">↗</span>
       </span>
     </a>
   </section>
@@ -2485,8 +2632,14 @@
           <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer" class="contact-btn">
             <span style="color:#db2777;">📸</span> Instagram: @babygifts_2021
           </a>
+          <a href="https://www.youtube.com/@Vathanitunes" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-yt">
+            <span>▶️</span> YouTube: @Vathanitunes ↗
+          </a>
           <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-tnpsc">
-            <span>📷</span> Open TNPSC Photo Resizer <span class="resizer-mini-tag">FREE</span> ↗
+            <span>📷</span> TNPSC Photo Resizer <span class="resizer-mini-tag">FREE</span> ↗
+          </a>
+          <a href="https://tnpscphotoresizer-babyxerox.github.io/marriage-biodata-maker/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-biodata">
+            <span>💍</span> Marriage Biodata Maker <span class="resizer-mini-tag">FREE</span> ↗
           </a>
         </div>
       </div>
@@ -2546,6 +2699,13 @@
           </svg>
           Listen Samples on @babygifts_2021
         </a>
+
+        <a href="https://www.youtube.com/@Vathanitunes" target="_blank" rel="noopener noreferrer" class="song-cta song-cta-yt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.55V8.45L15.85 12 9.6 15.55z"/>
+          </svg>
+          Watch Songs on YouTube (@Vathanitunes)
+        </a>
       </div>
 
     </div>
@@ -2596,6 +2756,8 @@
       </div>
       <div class="footer-links">
         <a href="https://tnpscphotoresizer-babyxerox.github.io/" target="_blank" rel="noopener noreferrer">TNPSC Photo Resizer ↗</a>
+        <a href="https://tnpscphotoresizer-babyxerox.github.io/marriage-biodata-maker/" target="_blank" rel="noopener noreferrer">Marriage Biodata Maker ↗</a>
+        <a href="https://www.youtube.com/@Vathanitunes" target="_blank" rel="noopener noreferrer">YouTube: @Vathanitunes ↗</a>
         <a href="https://wa.me/919585351755" target="_blank" rel="noopener noreferrer">WhatsApp: 9585351755</a>
         <a href="https://www.instagram.com/babygifts_2021/" target="_blank" rel="noopener noreferrer">Instagram: @babygifts_2021</a>
         <a href="#custom-song-section">Christmas Song Gift (₹499/-)</a>
